@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio · Anushka</title>
+<meta name="description" content="Selected work by Anushka, freelance designer and marketer. Case studies coming soon.">
+<meta name="theme-color" content="#0e0a0c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio · Anushka">
+<meta property="og:description" content="Selected work by Anushka, freelance designer and marketer. Case studies coming soon.">
+<meta property="og:image" content="https://anushka-j24.github.io/portfolio/assets/og-image.png">
+<meta property="og:url" content="https://anushka-j24.github.io/portfolio/portfolio.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav"><div class="wrap">
+  <a class="logo wide" href="index.html">Anushka</a>
+  <div class="mid"><a href="services.html">Services</a><a href="portfolio.html" class="cur" aria-current="page">Portfolio</a><a href="about.html">About</a><a href="#contact">Contact</a></div>
+  <a class="pill hide-s" href="#contact">Book a call <span aria-hidden="true">→</span></a>
+</div></nav>
+<main id="main">
+<header class="phead"><div class="wrap">
+  <p class="eyebrow">Portfolio</p>
+  <h1 class="ptitle wide"><span data-split>Selected work,</span><br><span class="g" data-split>coming soon.</span></h1>
+  <p class="lead fade">I'm putting together my first case studies, starting with Pet R Pals, a concept brand I'm designing end to end. Each project will open into a full story of the thinking, design and results.</p>
+  <div class="filters rv" role="group" aria-label="Filter projects"><button class="on" data-f="all">All</button><button data-f="web">Website</button><button data-f="app">App</button><button data-f="brand">Brand</button><button data-f="social">Social media</button><button data-f="ads">Performance marketing</button></div>
+</div></header>
+<section style="padding-bottom:clamp(60px,8vw,120px)"><div class="wrap pgrid"><article class="proj rv" data-cat="web brand app social" style="transition-delay:0.0s"><div class="art" style="background:linear-gradient(135deg,#f3cfc4,#b9776b)"><div class="soon"><div><b>Pet R Pals</b><small>Coming soon</small></div></div></div>
+<div class="meta"><div><h3>Pet R Pals</h3><p>Concept project · Brand, website, app and campaigns</p></div><span class="tag">Concept</span></div></article><article class="proj rv" data-cat="web" style="transition-delay:0.08s"><div class="art" style="background:linear-gradient(135deg,#e8b4a8,#6e2d3d)"><div class="soon"><div><b>This could be yours</b><small>Open for work</small></div></div></div>
+<div class="meta"><div><h3>Your next project</h3><p>Website design &amp; build</p></div><span class="tag">Available</span></div></article><article class="proj rv" data-cat="app" style="transition-delay:0.16s"><div class="art" style="background:linear-gradient(135deg,#4e1d2b,#1a0f13)"><div class="soon"><div><b>This could be yours</b><small>Open for work</small></div></div></div>
+<div class="meta"><div><h3>Your next project</h3><p>App design</p></div><span class="tag">Available</span></div></article><article class="proj rv" data-cat="social ads" style="transition-delay:0.24s"><div class="art" style="background:linear-gradient(135deg,#2a1219,#7a3245)"><div class="soon"><div><b>This could be yours</b><small>Open for work</small></div></div></div>
+<div class="meta"><div><h3>Your next project</h3><p>Social media &amp; performance marketing</p></div><span class="tag">Available</span></div></article></div></section>
+<script>document.addEventListener('DOMContentLoaded',()=>{const b=[...document.querySelectorAll('.filters button')];b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.classList.toggle('on',y===x));const f=x.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.classList.toggle('hide',f!=='all'&&!p.dataset.cat.split(' ').includes(f)))}))})</script>
+</main>
+<section class="contact" id="contact"><div class="wrap">
+  <h3 class="wide"><span><i>Let's make</i></span><span><i>something.</i></span></h3>
+  <a class="pill" href="mailto:jadhavanushka96@gmail.com?subject=Project%20enquiry" style="position:relative">Book a call →</a>
+  <p style="position:relative;margin:18px 0 0;color:var(--mute)">or email <a href="mailto:jadhavanushka96@gmail.com" style="color:var(--ink);text-decoration:underline">jadhavanushka96@gmail.com</a></p>
+  <p class="live" style="position:relative;margin-top:26px"><span class="dot"></span>India · <span class="clock"></span></p>
+</div>
+<div class="marq wide" aria-hidden="true"><div id="marq">Websites<em>✦</em>Apps<em>✦</em>Brand development<em>✦</em>Social media<em>✦</em>Performance marketing<em>✦</em>Websites<em>✦</em>Apps<em>✦</em>Brand development<em>✦</em>Social media<em>✦</em>Performance marketing<em>✦</em>Websites<em>✦</em>Apps<em>✦</em>Brand development<em>✦</em>Social media<em>✦</em>Performance marketing<em>✦</em></div></div>
+<div class="wrap"><footer><span>© <span id="yr">2026</span> Anushka</span><span class="note">Designs shown are sample work for fictional brands, not client results.</span></footer></div>
+</section>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/page.js" defer></script>
+</body>
+</html>
