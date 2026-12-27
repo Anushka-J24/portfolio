@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pet R Pals · Case study · Anushka Jadhav</title>
-<meta name="description" content="Pet R Pals: brand positioning, logo, logo animation, colour, type, packaging and a live shop website for a pet lifestyle brand.">
+<meta name="description" content="Pet R Pals: brand positioning, logo, logo animation, colour, type, packaging, a live shop website and a shopping app for a pet lifestyle brand.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,7 +105,8 @@ h3{margin:0 0 8px;font-weight:500;font-size:22px;letter-spacing:-.02em}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(40px,5vw,60px)}
 .why p{margin:0;color:var(--mute)}
 .versions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-top:clamp(40px,5vw,60px)}
-.versions div{border-radius:22px;display:grid;place-items:center;aspect-ratio:16/10;padding:12%}
+.versions div{min-width:0;min-height:0;border-radius:22px;display:grid;place-items:center;aspect-ratio:16/10;padding:12%}
+@media(min-width:901px){.versions .v2,.versions .v3{aspect-ratio:auto;padding:0 12%}}
 .versions img{max-height:100%;width:auto}
 .versions .v1{background:var(--ivory)}.versions .v2{background:var(--teal)}.versions .v3{background:var(--warm)}
 .versions .v3 img{max-width:55%}
@@ -154,9 +155,15 @@ h3{margin:0 0 8px;font-weight:500;font-size:22px;letter-spacing:-.02em}
 .site .m{border-radius:32px}
 .list{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
 .list li{border-bottom:1px solid var(--line);padding:12px 0;font-size:16px}
+/* app */
+.appGo{display:flex;align-items:center;gap:18px}.appGo img{width:76px;height:76px}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(40px,5vw,70px);align-items:start}
+.phones figure{margin:0}.phones figure:nth-child(even){margin-top:clamp(20px,3.5vw,52px)}
+.phones img{width:100%;height:auto;border-radius:clamp(18px,2.1vw,32px);box-shadow:0 0 0 clamp(4px,.45vw,7px) #1d2f30,0 34px 60px -30px rgba(17,17,17,.45)}
+.phones figcaption{margin-top:24px;font-size:15px;line-height:1.45;color:var(--mute)}.phones figcaption b{display:block;font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
 /* next */
-.nextUp{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,60px)}
-.nextUp div{border:1px dashed #cfccc5;border-radius:22px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.nextUp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:clamp(40px,5vw,60px)}
+.nextUp>div{border:1px dashed #cfccc5;border-radius:22px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
 .nextUp span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;align-self:start;color:var(--mute)}
 .nextUp p{margin:0;color:var(--mute);font-size:15px}
 .nextProj{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(70px,9vw,130px) 0}
@@ -185,6 +192,8 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   .grid5{grid-template-columns:repeat(2,1fr)}
   .site{grid-template-columns:1fr}.site .m{max-width:260px}
   .list{grid-template-columns:1fr}
+  .phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:calc(clamp(20px,4vw,64px)*-1);margin-right:calc(clamp(20px,4vw,64px)*-1);padding:8px clamp(20px,4vw,64px) 40px;scroll-padding-left:clamp(20px,4vw,64px)}
+  .phones figure{flex:0 0 230px;scroll-snap-align:start}.phones figure:nth-child(even){margin-top:0}.phones img{border-radius:28px}
 }
 @media(prefers-reduced-motion:reduce){#curtain{display:none}.rv,.hero h1 .ln span,.hero h1 svg{transform:none!important;opacity:1!important}.heroImg{clip-path:none!important}}
 </style>
@@ -202,20 +211,20 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="crumb"><a href="../index.html#work">← All projects</a><span>/</span><span>Case study 01</span></div>
   <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 577.4"><g transform="translate(0 0) scale(1.108092467659907) translate(-238.28898899346535 -147.43676310315956)"><g fill="#304F50"><path d="M500,325.125c57.10026,0 83.88609,37.1098 118.125,79.25c22.19496,27.31687 41.39332,50.17874 50.375,84.925c-54.74447,12.2276 -112.18723,28.32461 -145.875,77.325c-10.00213,14.54856 -16.09427,29.31154 -22.625,45.875c-6.53073,-16.56346 -12.62287,-31.32644 -22.625,-45.875c-33.68777,-49.00039 -91.13053,-65.0974 -145.875,-77.325c8.98168,-34.74626 28.18004,-57.60813 50.375,-84.925c34.23891,-42.1402 61.02474,-79.25 118.125,-79.25z"/><path d="M277.70143,265.32186c-35.2561,14.95398 -49.58061,60.68266 -31.7173,102.79791c17.89701,42.1947 60.98346,64.27631 96.23956,49.32233c35.2561,-14.95398 49.32755,-61.27928 31.43054,-103.47399c-17.86331,-42.11526 -60.6967,-63.60024 -95.9528,-48.64626z"/><path d="M406.01328,148.8123c-35.53093,8.03474 -56.54985,48.9647 -46.48418,93.47674c10.17749,45.00655 47.22921,74.97628 82.76014,66.94154c35.53093,-8.03474 56.08269,-51.03054 45.9052,-96.03709c-10.06567,-44.51204 -46.65022,-72.41592 -82.18116,-64.38119z"/><path d="M593.98672,148.8123c35.53093,8.03474 56.54985,48.9647 46.48418,93.47674c-10.17749,45.00655 -47.22921,74.97628 -82.76014,66.94154c-35.53093,-8.03474 -56.08269,-51.03054 -45.9052,-96.03709c10.06567,-44.51204 46.65022,-72.41592 82.18116,-64.38119z"/><path d="M722.29857,265.32186c35.2561,14.95398 49.58061,60.68266 31.7173,102.79791c-17.89701,42.1947 -60.98346,64.27631 -96.23956,49.32233c-35.2561,-14.95398 -49.32755,-61.27928 -31.43054,-103.47399c17.86331,-42.11526 60.6967,-63.60024 95.9528,-48.64626z"/></g><g fill="#A9B99B"><path d="M491.2,668.5c-19.222,-33.2778 -42.34827,-62.01455 -75.325,-82.625c-31.75845,-19.84903 -69.15215,-30.11396 -102.375,-47.375c8.37549,7.41525 17.86579,16.91554 27.625,23.625c27.54398,18.93649 60.34226,28.4853 88,47.5c18.94598,13.02536 32.00786,28.461 45.375,47.175c-36.14596,-12.48679 -73.0007,-1.95643 -109.875,-11.175c-91.04564,-22.76141 -115.08212,-109.15055 -115.625,-191.125c15.81858,14.47232 29.99325,27.03611 49.625,35.625c32.16871,14.07381 67.7816,17.90445 100,32c40.09336,17.54084 71.27222,50.86008 85.5,92.25c6.31901,18.38257 7.23006,34.52086 7.075,54.125z"/><path d="M508.8,668.5c19.222,-33.2778 42.34827,-62.01455 75.325,-82.625c31.75845,-19.84903 69.15215,-30.11396 102.375,-47.375c-8.37549,7.41525 -17.86579,16.91554 -27.625,23.625c-27.54398,18.93649 -60.34226,28.4853 -88,47.5c-18.94598,13.02536 -32.00786,28.461 -45.375,47.175c36.14596,-12.48679 73.0007,-1.95643 109.875,-11.175c91.04564,-22.76141 115.08212,-109.15055 115.625,-191.125c-15.81858,14.47232 -29.99325,27.03611 -49.625,35.625c-32.16871,14.07381 -67.7816,17.90445 -100,32c-40.09336,17.54084 -71.27222,50.86008 -85.5,92.25c-6.31901,18.38257 -7.23006,34.52086 -7.075,54.125z"/></g></g></svg><span class="ln"><span>Pet R Pals</span></span></h1>
   <div class="lede">
-    <p>A premium-but-accessible pet lifestyle brand for dogs and cats in the US. I built it end to end: positioning, brand identity, logo and logo animation, a 20-product packaging system and a live shop website.</p>
+    <p>A premium-but-accessible pet lifestyle brand for dogs and cats in the US. I built it end to end: positioning, brand identity, logo and logo animation, a 20-product packaging system, a live shop website and a shopping app.</p>
     <div class="facts">
-      <div><b>Role</b>Brand strategy, identity, packaging, website</div>
+      <div><b>Role</b>Brand strategy, identity, packaging, website, app</div>
       <div><b>Market</b>United States</div>
       <div><b>Category</b>Food, grooming, toys, everyday living</div>
       <div><b>Type</b>Concept project, 2026</div>
     </div>
   </div>
-  <div class="heroImg"><img id="heroImg" src="../pet-r-pals/img/hero.jpg" alt="Pet R Pals shop hero with Milo the golden retriever and Luna the tabby cat"><span class="badge"><i></i>Shop website is live</span></div>
+  <div class="heroImg"><img id="heroImg" src="../pet-r-pals/img/hero.jpg" alt="Pet R Pals shop hero with Milo the golden retriever and Luna the tabby cat"><span class="badge"><i></i>Website and app are live</span></div>
   <div class="cta"><a class="btn teal mag" href="../pet-r-pals/" target="_blank" rel="noopener"><span>Visit the live shop</span><i>→</i></a><a class="btn ghost" href="#brand"><span>Jump to the brand</span><i>↓</i></a></div>
 </div></header>
 
 <div class="toc"><div class="wrap" id="toc">
-  <a href="#positioning">Positioning</a><a href="#brand">Brand idea</a><a href="#logo">Logo</a><a href="#animation">Logo animation</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#packaging">Packaging</a><a href="#website">Website</a><a href="#next">Coming next</a>
+  <a href="#positioning">Positioning</a><a href="#brand">Brand idea</a><a href="#logo">Logo</a><a href="#animation">Logo animation</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#packaging">Packaging</a><a href="#website">Website</a><a href="#app">App</a><a href="#next">Coming next</a>
 </div></div>
 
 <section class="sec" id="positioning"><div class="wrap">
@@ -348,13 +357,29 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   </div>
 </div></section>
 
+<section class="sec" id="app"><div class="wrap">
+  <p class="label rv">09 · App</p>
+  <h2 class="rv">The website is for all pets. <em>The app is for yours.</em></h2>
+  <div class="two">
+    <p class="big rv">Same products, same checkout, one new idea: you introduce your pet first, and the whole shop settles in around them. The colours, the greeting and the picks all follow.</p>
+    <div class="rv"><div class="appGo"><img src="../assets/work/pet-r-pals-app-icon.png" width="256" height="256" alt="Pet R Pals app icon" loading="lazy"><a class="btn teal mag" href="../pet-r-pals-app/" target="_blank" rel="noopener"><span>Try the app</span><i>→</i></a></div>
+      <ul class="list"><li>A profile for each pet</li><li>Swipe through 20 products</li><li>Packs that flip front to back</li><li>Slide-up cart</li><li>Four-step demo checkout</li><li>Buy again in one tap</li></ul></div>
+  </div>
+  <div class="phones" tabindex="0" role="group" aria-label="App screens">
+    <figure class="rv" style="transition-delay:0.00s"><img src="../assets/work/pet-r-pals-app-who.jpg" width="640" height="1385" alt="Pet R Pals app: meet your pal" loading="lazy"><figcaption><b>Meet your pal</b>The app asks about your pet before it shows a single product.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.07s"><img src="../assets/work/pet-r-pals-app-home.jpg" width="640" height="1385" alt="Pet R Pals app: a shop for them" loading="lazy"><figcaption><b>A shop for them</b>Home greets your pet by name, in orange for dogs and sage for cats.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.14s"><img src="../assets/work/pet-r-pals-app-shop.jpg" width="640" height="1385" alt="Pet R Pals app: swipe the shelf" loading="lazy"><figcaption><b>Swipe the shelf</b>One pack at a time, each on its own brand colour.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.21s"><img src="../assets/work/pet-r-pals-app-product.jpg" width="640" height="1385" alt="Pet R Pals app: turn it around" loading="lazy"><figcaption><b>Turn it around</b>Swipe a pack sideways to read the back.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.28s"><img src="../assets/work/pet-r-pals-app-thanks.jpg" width="640" height="1385" alt="Pet R Pals app: a warm goodbye" loading="lazy"><figcaption><b>A warm goodbye</b>The order lands next to your pet.</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="sec" id="next"><div class="wrap">
-  <p class="label rv">09 · Coming next</p>
+  <p class="label rv">10 · Coming next</p>
   <h2 class="rv">The rest of the journey, <em>in progress.</em></h2>
   <div class="nextUp">
-    <div class="rv"><span>In progress</span><div><h3>App</h3><p>Reorders, delivery tracking and reminders for every pet in the house.</p></div></div>
-    <div class="rv" style="transition-delay:.08s"><span>In progress</span><div><h3>Social media</h3><p>A content system led by Milo and Luna, with a monthly calendar.</p></div></div>
-    <div class="rv" style="transition-delay:.16s"><span>In progress</span><div><h3>Performance creatives</h3><p>Meta and Google ad creatives for launch.</p></div></div>
+    <div class="rv"><span>In progress</span><div><h3>Social media</h3><p>A content system led by Milo and Luna, with a monthly calendar.</p></div></div>
+    <div class="rv" style="transition-delay:.08s"><span>In progress</span><div><h3>Performance creatives</h3><p>Meta and Google ad creatives for launch.</p></div></div>
   </div>
 </div></section>
 

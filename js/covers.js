@@ -101,7 +101,7 @@ window.ACovers = function (key) {
     </g>`);
 
   return [
-    { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live shop website · App, social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop' },
+    { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live website and app · Social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop and app' },
     { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand · 3D website · Booking app · Lead ads', svg: hal, bg: '#0B1F3F' },
     { name: 'Life planner app', kind: 'SaaS for planning your year · name to come', tags: 'Brand · Website · App', svg: plan, bg: '#E3E5F4' },
     { name: 'Travel brand', kind: 'Itineraries made for you · name to come', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E' }
