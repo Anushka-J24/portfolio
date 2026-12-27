@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anushka · 3 new directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font:16px/1.55 "Inter Tight",system-ui,sans-serif;background:#111}
+.intro{min-height:70vh;display:grid;place-items:center;text-align:center;background:#111;color:#eee;padding:60px 20px}
+.intro h1{font:400 clamp(30px,4vw,54px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;margin:0 0 14px}
+.intro p{color:#999;max-width:560px;margin:0 auto}
+.intro .jump{display:flex;gap:10px;justify-content:center;margin-top:28px;flex-wrap:wrap}
+.intro .jump a{color:#eee;text-decoration:none;border:1px solid #333;border-radius:999px;padding:10px 18px;font-size:14px}
+.opt{position:relative;height:230vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg);color:var(--ink)}
+.nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(18px,4vw,60px);z-index:5;font-size:15px}
+.nav .mid{display:flex;gap:38px;color:var(--ink)}
+.nav .btn{padding:12px 22px;border-radius:999px;background:var(--acc);color:var(--on);font-weight:500}
+.label{position:absolute;left:clamp(18px,4vw,60px);bottom:24px;z-index:6;display:flex;gap:18px;align-items:center;font-size:13px;color:var(--mute)}
+.label b{color:var(--ink);font-weight:600}
+.sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(128,128,128,.3)}
+.cap{position:absolute;right:clamp(18px,4vw,60px);bottom:24px;z-index:6;font-size:13px;color:var(--mute)}
+.screen{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0}
+.screen canvas{width:100%;height:100%;display:block}
+
+/* ---------- 1. Glass slab · Ink & Coral ---------- */
+#o1{--bg:#0c0c10;--ink:#f5f2ec;--mute:#8d8a93;--acc:#ff6a4d;--acc2:#b9aeff;--on:#140c0a}
+#o1 .logo{font:400 18px Unbounded;letter-spacing:.06em;text-transform:uppercase}
+#o1 .glow{position:absolute;width:70vw;height:70vw;left:50%;top:55%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,106,77,.18),rgba(185,174,255,.08) 55%,transparent);filter:blur(20px)}
+#o1 h1{position:absolute;left:clamp(18px,4vw,60px);top:50%;transform:translateY(-50%);margin:0;font:300 clamp(34px,4.6vw,76px)/1.02 Unbounded,sans-serif;letter-spacing:-.045em;z-index:3;max-width:44vw}
+#o1 h1 em{font-style:normal;color:var(--acc)}
+#o1 .sub{position:absolute;left:clamp(18px,4vw,60px);top:calc(50% + 120px);max-width:380px;color:var(--mute);z-index:3}
+#o1 .persp{position:absolute;inset:0;perspective:1600px}
+#o1 .slab{position:absolute;left:68%;top:52%;width:min(560px,40vw);aspect-ratio:16/10;border-radius:26px;transform-style:preserve-3d;
+  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03));backdrop-filter:blur(30px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.12),0 80px 120px -50px rgba(0,0,0,.9),0 0 80px -20px rgba(255,106,77,.35)}
+#o1 .slab:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(130deg,var(--acc),transparent 35%,transparent 65%,var(--acc2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#o1 .slab:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);background-size:260% 100%;background-position:var(--gx,100%) 0}
+#o1 .floor{position:absolute;left:68%;top:80%;width:40vw;height:60px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(12px)}
+
+/* ---------- 2. One line · Cream editorial ---------- */
+#o2{--bg:#f2eee7;--ink:#16151a;--mute:#6e6a66;--acc:#2b4bff;--acc2:#ff9e6b;--on:#fff}
+#o2 .logo{font:400 26px "Instrument Serif",serif}
+#o2 h1{position:absolute;left:0;right:0;top:20%;text-align:center;margin:0;font:400 clamp(44px,7.4vw,124px)/.95 "Instrument Serif",serif;letter-spacing:-.025em;z-index:3}
+#o2 h1 em{color:var(--acc)}
+#o2 .sub{position:absolute;left:0;right:0;top:calc(20% + 2.1 * clamp(44px,7.4vw,124px));text-align:center;color:var(--mute);z-index:3}
+#o2 svg.line{position:absolute;inset:0;width:100%;height:100%;z-index:2;overflow:visible}
+#o2 svg path{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round}
+#o2 .frame{position:absolute;left:50%;top:72%;width:min(520px,40vw);aspect-ratio:16/10;transform:translate(-50%,-50%);border-radius:18px;z-index:2}
+#o2 .dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--acc2);z-index:3;margin:-6px 0 0 -6px}
+
+/* ---------- 3. Aurora · Midnight & Lime ---------- */
+#o3{--bg:#070a14;--ink:#eef1ff;--mute:#8890a8;--acc:#d4ff3f;--acc2:#7b8cff;--on:#0b0f05}
+#o3 .logo{font:500 20px "Space Grotesk";letter-spacing:-.02em}
+#o3 .nav .mid,#o3 .sub{font-family:"Space Grotesk"}
+#o3 .aur{position:absolute;inset:-10%;filter:blur(80px);opacity:.62}
+#o3 .aur i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+#o3 .aur i:nth-child(1){width:46vw;height:46vw;left:18%;top:20%;background:#3b4cff;animation:a1 16s ease-in-out infinite alternate}
+#o3 .aur i:nth-child(2){width:34vw;height:34vw;left:50%;top:38%;background:#7b2cff;animation:a2 19s ease-in-out infinite alternate}
+#o3 .aur i:nth-child(3){width:22vw;height:22vw;left:40%;top:55%;background:#d4ff3f;opacity:.55;animation:a3 13s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(12vw,-6vh) scale(1.15)}}@keyframes a2{to{transform:translate(-14vw,8vh) scale(.9)}}@keyframes a3{to{transform:translate(10vw,-10vh) scale(1.3)}}
+#o3 .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+#o3 h1{position:absolute;left:0;right:0;top:50%;transform:translateY(-55%);text-align:center;margin:0;font:500 clamp(42px,7vw,120px)/.95 "Space Grotesk",sans-serif;letter-spacing:-.05em;z-index:3}
+#o3 h1 em{font-style:normal;color:var(--acc)}
+#o3 .sub{position:absolute;left:0;right:0;top:calc(50% + 1.15 * clamp(42px,7vw,120px));text-align:center;color:var(--mute);z-index:3}
+#o3 .frame{position:absolute;left:50%;top:50%;width:min(720px,56vw);aspect-ratio:16/10;transform:translate(-50%,-50%) scale(.2);border-radius:20px;opacity:0;z-index:4;box-shadow:0 0 0 1px rgba(212,255,63,.4),0 40px 120px -20px rgba(123,140,255,.6)}
+
+@media(max-width:800px){.nav .mid{display:none}#o1 h1{max-width:none;right:18px;top:26%}#o1 .sub{top:calc(26% + 130px)}#o1 .slab{left:50%;top:72%;width:76vw}#o1 .floor{left:50%}#o2 .frame{width:76vw}#o3 .frame{width:86vw}}
+</style>
+</head>
+<body>
+<div class="intro"><div>
+  <h1>Three clean directions for your homepage</h1>
+  <p>Each keeps the scroll story you liked: a calm first screen, then your work appears as you scroll. Scroll through each option to see its opening and how it turns into the first slide.</p>
+  <div class="jump"><a href="#o1">1 · Glass slab</a><a href="#o2">2 · One line</a><a href="#o3">3 · Aurora</a></div>
+</div></div>
+
+<!-- 1 -->
+<section class="opt" id="o1"><div class="stage">
+  <div class="nav"><span class="logo">Anushka</span><div class="mid"><span>Services</span><span>Portfolio</span><span>About</span><span>Contact</span></div><span class="btn">Book a call →</span></div>
+  <div class="glow"></div>
+  <h1>I design, build <em>&amp; grow</em> brands online.</h1>
+  <p class="sub">Freelance designer and marketer. Websites, apps, brands, social media and performance marketing.</p>
+  <div class="persp"><div class="floor"></div><div class="slab" id="slab"><div class="screen"><canvas></canvas></div></div></div>
+  <div class="label"><b>1 · Glass slab</b><span>Ink &amp; Coral · Unbounded + Inter Tight</span><span class="sw"><i style="background:#0c0c10"></i><i style="background:#f5f2ec"></i><i style="background:#ff6a4d"></i><i style="background:#b9aeff"></i></span></div>
+  <div class="cap">One frosted glass panel. On scroll it turns to face you and becomes the screen.</div>
+</div></section>
+
+<!-- 2 -->
+<section class="opt" id="o2"><div class="stage">
+  <div class="nav"><span class="logo">Anushka</span><div class="mid"><span>Services</span><span>Portfolio</span><span>About</span><span>Contact</span></div><span class="btn">Book a call →</span></div>
+  <h1>I design, build<br>&amp; <em>grow</em> brands online.</h1>
+  <p class="sub">Freelance designer and marketer, from first sketch to first customers.</p>
+  <svg class="line" id="line" aria-hidden="true"><path id="lp"/></svg>
+  <div class="frame" id="frame2"><div class="screen"><canvas></canvas></div></div>
+  <div class="dot" id="dot"></div>
+  <div class="label"><b>2 · One line</b><span>Cream editorial · Instrument Serif + Inter Tight</span><span class="sw"><i style="background:#f2eee7"></i><i style="background:#16151a"></i><i style="background:#2b4bff"></i><i style="background:#ff9e6b"></i></span></div>
+  <div class="cap">A single line draws itself and closes into a frame. On scroll the frame fills with your work.</div>
+</div></section>
+
+<!-- 3 -->
+<section class="opt" id="o3"><div class="stage">
+  <div class="aur"><i></i><i></i><i></i></div><div class="grid"></div>
+  <div class="nav"><span class="logo">anushka.</span><div class="mid"><span>Services</span><span>Portfolio</span><span>About</span><span>Contact</span></div><span class="btn">Book a call →</span></div>
+  <h1>I design, build<br>&amp; <em>grow</em> brands.</h1>
+  <p class="sub">Freelance designer and marketer · India, working worldwide</p>
+  <div class="frame" id="frame3"><div class="screen" style="opacity:1"><canvas></canvas></div></div>
+  <div class="label"><b>3 · Aurora</b><span>Midnight &amp; Lime · Space Grotesk + Inter Tight</span><span class="sw"><i style="background:#070a14"></i><i style="background:#eef1ff"></i><i style="background:#d4ff3f"></i><i style="background:#7b8cff"></i></span></div>
+  <div class="cap">Soft moving light behind big type. On scroll the light gathers into a glowing screen.</div>
+</div></section>
+
+<script src="js/screens.js"></script>
+<script>
+(()=>{
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>1-Math.pow(1-clamp(t),3),eio=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  // draw the sample website into each screen
+  const SW=1024,SH=640,K=2;
+  const fill=()=>document.querySelectorAll('.screen canvas').forEach(cv=>{cv.width=SW*K;cv.height=SH*K;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);AScreens(c,SW,SH).sceneSite(1.4)});
+  Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(fill);
+  const prog=id=>{const s=document.getElementById(id),r=s.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))};
+  let mx=0,my=0,sx=0,sy=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  const slab=document.getElementById('slab'),s1=slab.querySelector('.screen');
+  const lp=document.getElementById('lp'),svg=document.getElementById('line'),f2=document.getElementById('frame2'),s2=f2.querySelector('.screen'),dot=document.getElementById('dot');
+  const f3=document.getElementById('frame3'),aur=document.querySelector('#o3 .aur');
+  const t0=performance.now();
+  function linePath(){ // a loose hand-drawn swoop that ends tracing the frame
+    const r=f2.getBoundingClientRect(),b=svg.getBoundingClientRect(),x=r.left-b.left,y=r.top-b.top,w=r.width,h=r.height,rad=18,W=b.width;
+    return `M ${-20} ${y+h*.2} C ${W*.15} ${y-h*.6}, ${W*.3} ${y+h*1.1}, ${x+rad} ${y} L ${x+w-rad} ${y} Q ${x+w} ${y} ${x+w} ${y+rad} L ${x+w} ${y+h-rad} Q ${x+w} ${y+h} ${x+w-rad} ${y+h} L ${x+rad} ${y+h} Q ${x} ${y+h} ${x} ${y+h-rad} L ${x} ${y+rad} Q ${x} ${y} ${x+rad} ${y}`;
+  }
+  let L=0;
+  function frame(now){
+    const t=(now-t0)/1000;sx+=(mx-sx)*.06;sy+=(my-sy)*.06;
+    // 1 · glass slab: floats, follows the mouse, then turns to face you and grows into the screen
+    {const p=prog('o1'),k=eio(p*1.3);const intro=ease(t/1.6);
+     const ry=-28+sx*14,rx=12-sy*10;
+     slab.style.transform=`translate(-50%,-50%) translate(${-18*k}vw,${Math.sin(t*.8)*8*(1-k)}px) rotateX(${rx*(1-k)}deg) rotateY(${ry*(1-k)}deg) rotateZ(${-4*(1-k)}deg) scale(${(.8+.2*intro)*(1+.55*k)})`;
+     slab.style.opacity=intro;slab.style.setProperty('--gx',(80-sx*80-k*60)+'%');s1.style.opacity=clamp((p-.35)*3);
+     document.querySelector('#o1 h1').style.opacity=1-clamp((p-.2)*3);document.querySelector('#o1 .sub').style.opacity=1-clamp((p-.15)*3);}
+    // 2 · one line: draws itself on load, the frame fills on scroll
+    {const p=prog('o2');if(!L||lp.dataset.w!=innerWidth){lp.setAttribute('d',linePath());L=lp.getTotalLength();lp.dataset.w=innerWidth;lp.style.strokeDasharray=L}
+     const d=ease((t-.3)/2.4);lp.style.strokeDashoffset=L*(1-d);const pt=lp.getPointAtLength(L*d),b=svg.getBoundingClientRect();dot.style.left=pt.x+'px';dot.style.top=(pt.y)+'px';dot.style.opacity=d<1?1:0;
+     const k=eio(clamp((p-.1)*1.6));f2.style.transform=`translate(-50%,-50%) translateY(${-22*k}vh) scale(${1+.6*k})`;svg.style.opacity=1-clamp((p-.05)*4);s2.style.opacity=clamp((p-.05)*4);
+     document.querySelector('#o2 h1').style.transform=`translateY(${-30*k}vh)`;document.querySelector('#o2 h1').style.opacity=1-k;document.querySelector('#o2 .sub').style.opacity=1-k*1.5;}
+    // 3 · aurora: light drifts with the mouse; on scroll a glowing screen rises out of it
+    {const p=prog('o3'),k=eio(clamp((p-.08)*1.5));aur.style.transform=`translate(${sx*-40}px,${sy*-30}px) scale(${1-.3*k})`;
+     f3.style.opacity=k;f3.style.transform=`translate(-50%,-50%) scale(${.2+.8*k}) rotateX(${(1-k)*30}deg)`;
+     document.querySelector('#o3 h1').style.opacity=1-k*1.4;document.querySelector('#o3 h1').style.filter=`blur(${k*12}px)`;document.querySelector('#o3 .sub').style.opacity=1-k*2;}
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
