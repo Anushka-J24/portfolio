@@ -61,7 +61,7 @@ h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s cubic-bezier(.2,1,.3,1)}
 .ready h1 .ln>span{transform:none}
 .ready h1 .ln:nth-child(2)>span{transition-delay:.1s}
-h1 .serif{color:var(--acc)}
+h1 .serif{color:var(--ink)}
 .heroRow{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin:clamp(28px,4vw,48px) 0 clamp(40px,6vw,80px)}
 .heroRow p{margin:0;max-width:460px;color:var(--mute);font-size:clamp(17px,1.3vw,19px)}
 .fade{opacity:0;transform:translateY(14px);transition:opacity 1s .45s,transform 1s .45s cubic-bezier(.2,1,.3,1)}
@@ -131,7 +131,7 @@ h1 .serif{color:var(--acc)}
 .row:hover .ar{transform:rotate(-45deg);color:var(--acc)}
 .contact{padding:clamp(110px,15vw,220px) 0 40px;border-top:1px solid var(--line)}
 .contact h2{margin:0;font-weight:500;font-size:clamp(54px,11vw,190px);line-height:.9;letter-spacing:-.06em}
-.contact h2 .serif{color:var(--acc)}
+.contact h2 .serif{color:var(--ink)}
 .mail{display:inline-block;margin-top:40px;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.03em;position:relative}
 .mail:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--ink);transform-origin:right;transition:transform .6s cubic-bezier(.2,1,.3,1)}
 .mail:hover:after{transform:scaleX(0)}
@@ -141,6 +141,30 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 .cur.big{width:46px;height:46px;margin:-23px 0 0 -23px}
 .progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:60}
 .note{position:fixed;right:16px;bottom:14px;z-index:40;font-size:12px;color:var(--mute);background:rgba(255,255,255,.9);padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+
+nav .right{display:flex;align-items:center;gap:12px}
+.burger{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-content:center;gap:6px;transform:translate(var(--tx,0),var(--ty,0));transition:transform .45s cubic-bezier(.2,1.5,.4,1),background .3s,border-color .3s;position:relative;z-index:2}
+.burger span{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .5s cubic-bezier(.2,1,.3,1),background .3s}
+.burger:hover{border-color:var(--ink)}
+.menu-open .burger{background:var(--ink);border-color:var(--ink)}
+.menu-open .burger span{background:#fff}
+.menu-open .burger span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:45;background:#fff;clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1);display:flex;align-items:center}
+.menu-open #menu{clip-path:inset(0 0 0 0)}
+.mwrap{width:100%;display:grid;grid-template-columns:2fr 1fr;gap:40px;align-items:end}
+.mlinks a{display:flex;align-items:baseline;gap:20px;font-size:clamp(48px,8vw,120px);font-weight:500;letter-spacing:-.055em;line-height:1.02;overflow:hidden}
+.mlinks a small{font-size:14px;letter-spacing:0;color:var(--mute);font-weight:400}
+.mlinks a span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,1,.3,1),color .3s}
+.menu-open .mlinks a span{transform:none}
+.menu-open .mlinks a:nth-child(2) span{transition-delay:.06s}.menu-open .mlinks a:nth-child(3) span{transition-delay:.12s}.menu-open .mlinks a:nth-child(4) span{transition-delay:.18s}
+.mlinks a:hover span{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.mside{color:var(--mute);font-size:15px;opacity:0;transition:opacity .6s .3s}
+.menu-open .mside{opacity:1}
+.mside p{margin:0 0 6px}.mside a,.mside span{color:var(--ink);font-size:18px}
+.menu-open nav{background:transparent!important;border-color:transparent!important;backdrop-filter:none!important}
+.menu-open nav.away{transform:none}
+@media(max-width:900px){.mwrap{grid-template-columns:1fr}nav .btn{height:42px;padding:0 16px;font-size:14px}.burger{width:42px;height:42px}}
 @media(max-width:900px){
   nav .mid{display:none}
   .heroRow{grid-template-columns:1fr}
@@ -164,11 +188,19 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   </div>
 </div>
 <div class="progress" id="progress"></div>
+<div id="menu" aria-hidden="true"><div class="wrap mwrap">
+  <div class="mlinks">
+    <a href="#services"><small>01</small><span>Services</span></a>
+    <a href="#work"><small>02</small><span>Work</span></a>
+    <a href="#about"><small>03</small><span>About</span></a>
+    <a href="#contact"><small>04</small><span>Contact</span></a>
+  </div>
+  <div class="mside"><p>Get in touch</p><a href="mailto:jadhavanushka96@gmail.com">jadhavanushka96@gmail.com</a><p style="margin-top:28px">Based in</p><span>Mumbai, India · working worldwide</span></div>
+</div></div>
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#">Anushka <span>Jadhav</span></a>
-  <div class="mid"><a href="#services"><span class="roll"><span data-t="Services">Services</span></span></a><a href="#work"><span class="roll"><span data-t="Work">Work</span></span></a><a href="#about"><span class="roll"><span data-t="About">About</span></span></a><a href="#contact"><span class="roll"><span data-t="Contact">Contact</span></span></a></div>
-  <a class="btn mag" href="#contact"><span>Book a call</span><i>→</i></a>
+  <div class="right"><a class="btn mag" href="#contact"><span>Book a call</span><i>→</i></a><button class="burger mag" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
@@ -261,6 +293,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   let H,S;const names=['sceneSite','sceneApp','sceneBrand','sceneSocial','scenePerf'];
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{H=mk('cHero');S=mk('cStory');H.sceneSite(1.4);S.sceneSite(1.4)});
 
+  // menu
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  const setMenu=o=>{html.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');menu.setAttribute('aria-hidden',!o);o?lenis&&lenis.stop():lenis&&lenis.start()};
+  burger.addEventListener('click',()=>setMenu(!html.classList.contains('menu-open')));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
   // statement words
   const st=document.getElementById('statement');
   st.innerHTML='One person, every step. I plan, design and grow brands, with a trusted team of developers behind me, so you get <span class="serif">one clear vision</span> from the first sketch to the first customer.'.replace(/(<span class="serif">.*?<\/span>)|(\S+)/g,(m,a,b)=>a?a.replace('class="serif"','class="serif w"'):`<span class="w">${b}</span>`);
@@ -272,7 +310,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 
   // magnetic buttons + cursor
   if(fine&&!reduce){
-    document.querySelectorAll('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--tx',(e.clientX-r.left-r.width/2)*.3+'px');b.style.setProperty('--ty',(e.clientY-r.top-r.height/2)*.4+'px')});b.addEventListener('pointerleave',()=>{b.style.setProperty('--tx','0px');b.style.setProperty('--ty','0px')})});
+    // magnetic: buttons lean toward the cursor once it comes within ~120px, and spring back when it leaves
+    const mags=[...document.querySelectorAll('.mag')];
+    addEventListener('pointermove',e=>{
+      let best=null,bd=1e9;
+      mags.forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),reach=Math.max(r.width,r.height)/2+110;
+        b._m={dx,dy,d,reach};if(d<reach&&d<bd){bd=d;best=b}});
+      mags.forEach(b=>{if(b===best){const {dx,dy,d,reach}=b._m,pull=.22+.18*(1-d/reach),lim=16;
+          b.style.setProperty('--tx',Math.max(-lim,Math.min(lim,dx*pull)).toFixed(1)+'px');b.style.setProperty('--ty',Math.max(-lim,Math.min(lim,dy*pull)).toFixed(1)+'px')}
+        else{b.style.setProperty('--tx','0px');b.style.setProperty('--ty','0px')}});
+    });
     const cur=document.getElementById('cur');let x=-50,y=-50,cx=-50,cy=-50;
     addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;cur.classList.toggle('big',!!e.target.closest('a,button'))});
     (function f(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})();
