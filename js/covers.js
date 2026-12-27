@@ -91,7 +91,7 @@ window.ACovers = function (key) {
 
   /* ---------- Travel brand (name to come) ---------- */
   const tink = '#2A2732', coral = '#E2725B';
-  const day = (i, t, s, c) => { const y = 320 + i * 112; return `<circle cx="992" cy="${y}" r="9" fill="${coral}"/>${T(1018, y - 4, 14, 700, coral, 'DAY 0' + (i + 1), 'letter-spacing="1.5"')}${T(1018, y + 22, 21, 700, tink, t)}${T(1018, y + 46, 15, 500, '#8D8693', s)}<rect x="1300" y="${y - 30}" width="96" height="72" rx="14" fill="${c}"/>`; };
+  const day = (i, t, s, c) => { const y = 316 + i * 104; return `<circle cx="992" cy="${y}" r="9" fill="${coral}"/>${T(1018, y - 4, 14, 700, coral, 'DAY 0' + (i + 1), 'letter-spacing="1.5"')}${T(1018, y + 22, 21, 700, tink, t)}${T(1018, y + 46, 15, 500, '#8D8693', s)}<rect x="1300" y="${y - 30}" width="96" height="72" rx="14" fill="${c}"/>`; };
   const trav = svg(`<defs><linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE3C8"/><stop offset=".55" stop-color="#F6A983"/><stop offset="1" stop-color="#E9806A"/></linearGradient>
     <linearGradient id="ts${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5C8C"/><stop offset="1" stop-color="#22355A"/></linearGradient>${sh('tf' + k, '#5A2A2A', .3)}</defs>
     <rect width="1600" height="1000" fill="url(#tg${k})"/><circle cx="560" cy="600" r="150" fill="#FFF1DC" opacity=".92"/>

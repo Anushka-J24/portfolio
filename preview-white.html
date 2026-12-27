@@ -73,7 +73,7 @@ h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s c
 .heroTop{display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:clamp(22px,3vw,36px)}
 .heroTop p{margin:0 0 8px;color:var(--mute);font-size:15px;max-width:290px;text-align:right}
 /* the showreel: covers of the four projects, growing to full width on scroll */
-.reelWrap{height:190vh;position:relative;margin-top:-70px}
+.reelWrap{height:460vh;position:relative;margin-top:-70px}
 .reel{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:86px;overflow:hidden}
 .reelStart{margin-top:0}
 .panel{position:relative;width:calc(100% - 2 * clamp(20px,4vw,64px));max-width:1312px;aspect-ratio:16/10;max-height:calc(100vh - 150px);border-radius:28px;overflow:hidden;will-change:transform;transform-origin:50% 0;background:#eee;clip-path:inset(0 0 100% 0 round 28px);transition:clip-path 1.4s .35s cubic-bezier(.76,0,.24,1)}
@@ -90,7 +90,7 @@ h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s c
 .cap .ttl span{display:inline-block;animation:capin .8s cubic-bezier(.2,1,.3,1)}
 @keyframes capin{from{transform:translateY(100%);opacity:0}}
 .segs{display:flex;gap:6px}
-.segs i{width:38px;height:2px;background:var(--line);position:relative;overflow:hidden;cursor:pointer}
+.segs i{width:38px;height:2px;background:var(--line);position:relative;overflow:hidden}
 .segs i b{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0)}
 
 /* ---------- marquee ---------- */
@@ -209,7 +209,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   .heroTop{flex-direction:column;align-items:start}.heroTop p{text-align:left}
   .eyebrow span:first-child,.eyebrow span:last-child{display:none}
   .reel{padding-top:120px}
-  .panel{aspect-ratio:16/10}.reelWrap{height:150vh;margin-top:-40px}
+  .panel{aspect-ratio:16/10}.reelWrap{height:400vh;margin-top:-40px}
   .cap .where{display:none}.cap .ttl span:nth-child(3){display:none}.cap .ttl{height:auto;white-space:nowrap}.reel{padding-top:110px}
   .story .pin{grid-template-columns:1fr;align-content:center;gap:24px}
   .list{display:none}.desc{min-height:160px}
@@ -306,7 +306,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 </div></section>
 <button class="totop" id="totop" aria-label="Back to top">↑</button>
 <div class="cur" id="cur"><span>View</span></div>
-<div class="note">Preview · not live yet</div>
 
 <script src="vendor/lenis.min.js"></script>
 <script src="js/screens.js"></script>
@@ -343,7 +342,6 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     cur=i;slideT=performance.now();
     capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.textContent=P[i].tags;
   }
-  segI.forEach((s,k)=>s.addEventListener('click',()=>nextSlide(k)));
 
   /* projects gallery */
   const prow=$('prow');
@@ -394,11 +392,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     const vh=innerHeight,vw=innerWidth;
     prog.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
     nav.classList.toggle('solid',y>20);if(y<200||dy<-1)nav.classList.remove('away');else if(dy>3)nav.classList.add('away');
-    totop.classList.toggle('on',y>vh*2.5);
+    totop.classList.toggle('on',y>rw.offsetTop+rw.offsetHeight);
     let on=-1;secs.forEach((s,k)=>{const r=s.getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.5)on=k});navLinks.forEach((a,k)=>a.classList.toggle('on',k===on));
     /* showreel: auto-advance, and grow to the full screen width on scroll */
-    if(started){const t=(now-slideT)/DUR;segI.forEach((s,k)=>s.firstChild.style.transform=`scaleX(${k<cur?1:k===cur?clamp(t):0})`);if(t>=1)nextSlide((cur+1)%P.length)}
-    {const r=rw.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh)),e=eio(p),base=panel.offsetWidth,s=1+((vw/base)-1)*e;
+    {const r=rw.getBoundingClientRect(),pp=clamp(-r.top/(r.height-vh)),p=clamp(pp/.18),e=eio(p),q=clamp((pp-.18)/.78)*P.length,qi=Math.min(P.length-1,Math.floor(q));
+     if(started){if(qi!==cur)nextSlide(qi);segI.forEach((s,k)=>s.firstChild.style.transform=`scaleX(${k<qi?1:k===qi?clamp(q-qi):0})`)}
+     base=panel.offsetWidth,s=1+((vw/base)-1)*e;
      panel.style.transform=`translateY(${-60*e}px) scale(${s})`;panel.style.borderRadius=(28*(1-e))+'px';if(started)panel.style.clipPath='none';}
     /* marquee: speeds up and changes direction with the scroll */
     {if(Math.abs(vel)>.5)mdir=vel>0?1:-1;mx-=(1+Math.min(18,Math.abs(vel)*.9))*mdir;const half=mtrack.scrollWidth/2;if(half){mx=((mx%half)+half)%half-half}
