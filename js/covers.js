@@ -13,27 +13,18 @@ window.ACovers = function (key) {
     ${T(x + 24, 785, 19, 700, teal, name, 'font-family="Inter Tight,sans-serif"')}${T(x + 24, 810, 15, 500, teal, cat, 'font-family="Inter Tight,sans-serif" opacity=".55"')}`;
   const row = (y, title, sub, c) => `<rect x="1176" y="${y}" width="258" height="66" rx="18" fill="#fff"/><circle cx="1212" cy="${y + 33}" r="20" fill="${c}"/>
     ${T(1244, y + 30, 16, 700, teal, title)}${T(1244, y + 50, 13, 500, teal, sub, 'opacity=".55"')}`;
-  const pet = svg(`<defs><linearGradient id="pg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EDD8"/><stop offset="1" stop-color="#B7C6A6"/></linearGradient>${sh('ps' + k, teal, .28)}</defs>
-    <rect width="1600" height="1000" fill="url(#pg${k})"/><circle cx="1420" cy="120" r="240" fill="${warm}" opacity=".32"/><circle cx="90" cy="960" r="200" fill="${ivory}" opacity=".5"/>
-    <g font-family="Inter Tight,sans-serif">
-    <g filter="url(#ps${k})"><rect x="110" y="140" width="940" height="720" rx="22" fill="${ivory}"/></g>
-    <path d="M110 192V162a22 22 0 0 1 22-22h896a22 22 0 0 1 22 22v30z" fill="#E6E3D1"/><circle cx="142" cy="166" r="7" fill="#C9C5AF"/><circle cx="166" cy="166" r="7" fill="#C9C5AF"/><circle cx="190" cy="166" r="7" fill="#C9C5AF"/>
-    <image href="assets/pet-r-pals-symbol.svg" x="148" y="214" width="46" height="46"/>${T(204, 246, 25, 800, teal, 'Pet R Pals')}
-    ${T(600, 244, 16, 600, teal, 'Shop', 'opacity=".7"')}${T(664, 244, 16, 600, teal, 'Food', 'opacity=".7"')}${T(728, 244, 16, 600, teal, 'Grooming', 'opacity=".7"')}${T(828, 244, 16, 600, teal, 'About', 'opacity=".7"')}
-    <rect x="930" y="222" width="86" height="36" rx="18" fill="${teal}"/>${T(951, 246, 15, 700, ivory, 'Cart')}
-    ${T(150, 365, 60, 800, teal, 'Everyday care', 'letter-spacing="-2"')}${T(150, 430, 60, 800, teal, 'for your best pal.', 'letter-spacing="-2"')}
-    ${T(150, 478, 19, 500, teal, 'Food, grooming and toys made for happy pets.', 'opacity=".65"')}
-    <rect x="150" y="508" width="200" height="56" rx="28" fill="${warm}"/>${T(250, 543, 18, 700, teal, 'Shop the range', 'text-anchor="middle"')}
-    <rect x="660" y="290" width="350" height="280" rx="20" fill="${soft}"/><circle cx="835" cy="430" r="112" fill="${sage}" opacity=".55"/><image href="assets/pet-r-pals-symbol.svg" x="755" y="350" width="160" height="160"/>
-    ${prod(150, teal, 'Salmon Bites', 'Food')}${prod(440, warm, 'Cloud Wash', 'Grooming')}${prod(730, sage, 'Rope Tug', 'Toys')}
-    <g filter="url(#ps${k})"><rect x="1140" y="190" width="330" height="690" rx="52" fill="${teal}"/></g>
-    <rect x="1154" y="204" width="302" height="662" rx="40" fill="${ivory}"/><rect x="1255" y="218" width="100" height="26" rx="13" fill="${teal}"/>
-    ${T(1178, 298, 22, 800, teal, 'Hi, Milo’s human')}
-    <rect x="1176" y="318" width="258" height="152" rx="22" fill="${teal}"/>${T(1198, 354, 14, 500, ivory, 'Next delivery', 'opacity=".7"')}${T(1198, 392, 28, 800, ivory, 'Thu, 2 Jan')}
-    <rect x="1198" y="414" width="104" height="34" rx="17" fill="${warm}"/>${T(1250, 437, 14, 700, teal, 'Track', 'text-anchor="middle"')}
-    ${row(492, 'Salmon Bites', 'Monthly, 2 packs', soft)}${row(572, 'Cloud Wash', 'Every 6 weeks', '#F7D9BF')}${row(652, 'Vet reminder', 'Luna, 14 Jan', soft)}
-    <rect x="1176" y="786" width="258" height="58" rx="29" fill="${teal}"/><circle cx="1230" cy="815" r="6" fill="${ivory}"/><circle cx="1290" cy="815" r="6" fill="${ivory}" opacity=".5"/><circle cx="1350" cy="815" r="6" fill="${ivory}" opacity=".5"/><circle cx="1405" cy="815" r="6" fill="${ivory}" opacity=".5"/>
-    </g>`);
+  const pet = svg(`<defs><linearGradient id="pg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EDD8"/><stop offset="1" stop-color="#B7C6A6"/></linearGradient>${sh('ps' + k, teal, .3)}
+    <clipPath id="pcd${k}"><path d="M110 184H1110V789a22 22 0 0 1-22 22H132a22 22 0 0 1-22-22z"/></clipPath><clipPath id="pcm${k}"><rect x="1189" y="196" width="292" height="632" rx="38"/></clipPath></defs>
+    <rect width="1600" height="1000" fill="url(#pg${k})"/><circle cx="1440" cy="110" r="240" fill="${warm}" opacity=".32"/><circle cx="90" cy="960" r="200" fill="${ivory}" opacity=".5"/>
+    <g filter="url(#ps${k})"><rect x="110" y="140" width="1000" height="671" rx="22" fill="${ivory}"/></g>
+    <path d="M110 184V162a22 22 0 0 1 22-22h956a22 22 0 0 1 22 22v22z" fill="#E6E3D1"/><circle cx="142" cy="162" r="7" fill="#C9C5AF"/><circle cx="166" cy="162" r="7" fill="#C9C5AF"/><circle cx="190" cy="162" r="7" fill="#C9C5AF"/>
+    <rect x="420" y="150" width="380" height="24" rx="12" fill="#F4F2E6"/><text x="610" y="167" font-size="13" font-weight="500" fill="${teal}" opacity=".7" text-anchor="middle" font-family="Inter Tight,sans-serif">anushka-j24.github.io/portfolio/pet-r-pals</text>
+    <image href="assets/work/pet-r-pals-desktop.jpg" x="110" y="184" width="1000" height="625" preserveAspectRatio="xMidYMin slice" clip-path="url(#pcd${k})"/>
+    <g filter="url(#ps${k})"><rect x="1175" y="182" width="320" height="660" rx="50" fill="${teal}"/></g>
+    <image href="assets/work/pet-r-pals-mobile.jpg" x="1189" y="196" width="292" height="632" preserveAspectRatio="xMidYMin slice" clip-path="url(#pcm${k})"/>
+    <rect x="1285" y="206" width="100" height="24" rx="12" fill="#111"/>
+    <g font-family="Inter Tight,sans-serif"><rect x="110" y="852" width="196" height="50" rx="25" fill="${teal}"/><circle cx="138" cy="877" r="7" fill="#7BE0A0"/>${T(156, 883, 17, 700, ivory, 'Live website')}
+    <image href="assets/pet-r-pals-symbol.svg" x="1175" y="862" width="40" height="40"/>${T(1225, 892, 24, 800, teal, 'Pet R Pals')}</g>`);
 
   /* ---------- Halden Estates ---------- */
   const navy = '#0B1F3F', mid = '#071429', deep = '#1C3F73', gold = '#C9A35B', iv = '#F5F1E8';
@@ -110,7 +101,7 @@ window.ACovers = function (key) {
     </g>`);
 
   return [
-    { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand · E-commerce website · App · Campaigns', svg: pet, bg: '#DCE5CE' },
+    { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live shop website · App, social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', pill: 'Live website ↗' },
     { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand · 3D website · Booking app · Lead ads', svg: hal, bg: '#0B1F3F' },
     { name: 'Life planner app', kind: 'SaaS for planning your year · name to come', tags: 'Brand · Website · App', svg: plan, bg: '#E3E5F4' },
     { name: 'Travel brand', kind: 'Itineraries made for you · name to come', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E' }

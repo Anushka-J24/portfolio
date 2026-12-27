@@ -144,6 +144,8 @@ h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s c
 .pj h4{margin:0;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;display:flex;gap:14px;align-items:baseline}
 .pj h4 small{font-size:13px;color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
 .pj p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.pj .pill.live{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cap .visit{color:var(--ink);border-bottom:1px solid currentColor}
 .pj .pill{align-self:start;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mute);white-space:nowrap}
 .pj.end{flex-basis:min(34vw,520px)}
 .pj.end .img{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,44px)}
@@ -340,12 +342,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   function nextSlide(i){
     if(i===cur)return;slides.forEach((s,k)=>{s.classList.toggle('prev',k===cur);s.classList.toggle('on',k===i)});
     cur=i;slideT=performance.now();
-    capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.textContent=P[i].tags;
+    capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.innerHTML=P[i].tags+(P[i].url?` · <a class="visit" href="${P[i].url}" target="_blank" rel="noopener">Visit the site ↗</a>`:'');
   }
 
   /* projects gallery */
   const prow=$('prow');
-  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20${encodeURIComponent(p.name)}" data-view><div class="img"><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill">Concept · case study soon</span></div></a>`).join('')+
+  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.url||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}"${p.url?' target="_blank" rel="noopener"':''} data-view><div class="img"><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
     `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands, social and ads</p></div></div></a>`;
   const pjs=[...prow.querySelectorAll('.pj')],pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
 
