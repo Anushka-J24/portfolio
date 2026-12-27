@@ -116,6 +116,8 @@ h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s c
 .desc div.on{opacity:1;transform:none}
 .desc h3{margin:0 0 10px;font-weight:500;font-size:clamp(26px,2.6vw,40px);line-height:1.05;letter-spacing:-.04em}
 .desc p{margin:0;color:var(--mute);max-width:420px}
+.desc .more{display:inline-block;margin-top:16px;font-size:15px;border-bottom:1px solid currentColor;padding-bottom:2px}
+.desc div{pointer-events:none}.desc div.on{pointer-events:auto}
 .stageWrap{perspective:1400px}
 .stage{position:relative;aspect-ratio:1024/700;background:var(--paper);border-radius:24px;overflow:hidden;display:grid;place-items:center;transform-style:preserve-3d;will-change:transform}
 .stage .shot{position:relative;z-index:1;width:84%;aspect-ratio:1024/640;border-radius:12px;overflow:hidden;box-shadow:0 40px 70px -35px rgba(17,17,17,.4),0 0 0 1px rgba(17,17,17,.06)}
@@ -270,9 +272,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       <li><small>05</small>Performance marketing<span class="bar"><i></i></span></li>
     </ul>
     <div class="desc" id="desc">
-      <div><h3>Websites that win you clients.</h3><p>Designed around your brand, built by my developer partners to load fast, rank on Google and turn visitors into enquiries.</p></div>
+      <div><h3>Websites that win you clients.</h3><p>Designed around your brand, built by my developer partners to load fast, rank on Google and turn visitors into enquiries.</p><a class="more" href="work/pet-r-pals.html#website">See the Pet R Pals shop →</a></div>
       <div><h3>Apps people love to use.</h3><p>Clean, intuitive screens from first idea to clickable prototype, ready for your developers.</p></div>
-      <div><h3>A brand people remember.</h3><p>Logo, colours, typography and voice, built as one system that looks right everywhere.</p></div>
+      <div><h3>A brand people remember.</h3><p>Logo, colours, typography and voice, built as one system that looks right everywhere.</p><a class="more" href="work/pet-r-pals.html#brand">See the Pet R Pals branding →</a></div>
       <div><h3>Content that stops the scroll.</h3><p>Strategy, post design and a monthly calendar, so your brand shows up consistently.</p></div>
       <div><h3>Ads that bring real returns.</h3><p>Meta and Google campaigns, tested and tracked, so every rupee is accountable.</p></div>
     </div>
@@ -292,9 +294,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 <section class="sec" style="padding-top:0;border-top:0"><div class="wrap">
   <div class="head rv"><h2>Services</h2><p>Hire me for one piece, or for the whole journey from brand to launch to growth.</p></div>
   <div class="rows rv">
-    <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Website%20inquiry"><small>01</small><h4>Website design &amp; build</h4><p>Strategy, design, build and launch</p><span class="ar">→</span></a>
+    <a class="row" href="work/pet-r-pals.html#website"><small>01</small><h4>Website design &amp; build</h4><p>Strategy, design, build and launch · see Pet R Pals</p><span class="ar">→</span></a>
     <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=App%20design%20inquiry"><small>02</small><h4>App design</h4><p>Flows, screens and clickable prototypes</p><span class="ar">→</span></a>
-    <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Brand%20inquiry"><small>03</small><h4>Brand development</h4><p>Logo, colour, type and tone of voice</p><span class="ar">→</span></a>
+    <a class="row" href="work/pet-r-pals.html#brand"><small>03</small><h4>Brand development</h4><p>Positioning, logo, packaging and voice · see Pet R Pals</p><span class="ar">→</span></a>
     <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Social%20media%20inquiry"><small>04</small><h4>Social media</h4><p>Strategy, post design and content calendars</p><span class="ar">→</span></a>
     <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Performance%20marketing%20inquiry"><small>05</small><h4>Performance marketing</h4><p>Meta and Google campaigns that are tracked and tested</p><span class="ar">→</span></a>
   </div>
@@ -342,12 +344,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   function nextSlide(i){
     if(i===cur)return;slides.forEach((s,k)=>{s.classList.toggle('prev',k===cur);s.classList.toggle('on',k===i)});
     cur=i;slideT=performance.now();
-    capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.innerHTML=P[i].tags+(P[i].url?` · <a class="visit" href="${P[i].url}" target="_blank" rel="noopener">Visit the site ↗</a>`:'');
+    capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.innerHTML=P[i].tags+(P[i].cs?` · <a class="visit" href="${P[i].cs}">View case study →</a>`:'');
   }
 
   /* projects gallery */
   const prow=$('prow');
-  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.url||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}"${p.url?' target="_blank" rel="noopener"':''} data-view><div class="img"><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
+  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
     `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands, social and ads</p></div></div></a>`;
   const pjs=[...prow.querySelectorAll('.pj')],pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
 
