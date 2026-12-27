@@ -32,7 +32,7 @@
 
   // ---------- smooth scroll ----------
   let lenis=null;
-  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});}
+  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});window.__lenis=lenis;}
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();lenis?lenis.scrollTo(t):t.scrollIntoView()}}}));
 
   // ---------- screen canvas ----------
@@ -106,7 +106,7 @@
     bars.forEach((b,i)=>b.style.transform=`scaleY(${clamp(((P-PH.slides[0])/(PH.slides[1]-PH.slides[0]))*NS-i)})`);
     fly.style.opacity=clamp((P-0.94)/0.06);
     const wp=secP(say);const lit=Math.floor(wp*1.25*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
-    marq.style.transform=`translateX(${-(y*0.35)%(marq.scrollWidth/3)}px)`;
+    /* marquee handled by fx.js */
   }
   if(lenis){lenisRef=lenis;if(document.documentElement.classList.contains('locked'))lenis.stop();lenis.on('scroll',onScroll);const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();

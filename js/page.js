@@ -21,7 +21,7 @@
 
   // smooth scroll
   let lenis=null;
-  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});}
+  if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});window.__lenis=lenis;}
   document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();lenis?lenis.scrollTo(t,{offset:-80}):t.scrollIntoView()}}}));
 
   // glass cards catch a light that follows the pointer
@@ -44,7 +44,7 @@
     lenis&&lenis.raf(now);
     const y=lenis?lenis.scroll:scrollY;
     nav.classList.toggle('solid',y>40);
-    if(marq)marq.style.transform=`translateX(${-(y*0.35)%(marq.scrollWidth/3)}px)`;
+    /* marquee handled by fx.js */
     if(!reduce)tilts.forEach(d=>{const r=d.getBoundingClientRect();const k=clamp((r.top+r.height/2)/innerHeight,-.2,1.2)-.5;d.style.transform=`perspective(1600px) rotateX(${k*10}deg) rotateY(${d.dataset.side==='l'?k*-8:k*8}deg) scale(${1-Math.abs(k)*.06})`});
     screens.forEach(s=>{if(s.done||!s.visible||!s.start)return;const p=(now-s.start)/2600;s.fn(Math.min(p,1.4));if(p>=1.4)s.done=true});
     requestAnimationFrame(frame);

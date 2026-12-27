@@ -135,5 +135,5 @@ window.AScreens=function(c,SW,SH){
     show(p,.45,()=>{rr(660,244,324,360,16,'#1f1418');txt('Top campaigns',680,276,F(600,14),'#f6efe9');
       [['Glow Edit launch','Meta',.92],['Search: serum','Google',.74],['Retargeting','Meta',.58],['Diwali gifting','Meta',.41]].forEach(([n2,ch,v],i)=>{const y=312+i*70;txt(n2,680,y,F(600,13),'#fff');txt(ch,680,y+20,F(500,11),'#9c8a8f');rr(680,y+32,284,8,4,'#3a242c');rr(680,y+32,284*v*ap(p,.55+i*.05,.3),8,4,i?'#b9776b':'#e8b4a8')})});
   }
-  return {sceneSite,sceneApp,sceneBrand,sceneSocial,scenePerf};
+  return {sceneSite,sceneApp,sceneBrand,sceneSocial,scenePerf,post};
 };
