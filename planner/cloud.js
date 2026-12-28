@@ -25,7 +25,7 @@ const write=async s=>{for(let i=0;i<4;i++){if(!rev){const{error}=await sb.from('
 const r=await fetchRow();if(!r){rev=0;continue}s=merge(base,s,r.data);rev=r.rev;base=copy(r.data)}throw new Error('busy')};
 const run=async()=>{while(queued&&user){const sent=queued;queued=null;status('saving');try{const done=await write(sent);base=copy(done);const changed=JSON.stringify(done)!==JSON.stringify(sent);if(queued)queued=changed?merge(sent,queued,done):queued;cache(queued||done,!!queued);if(changed)hooks.replace(copy(queued||done));status('saved')}catch(e){queued=queued||sent;status('offline');clearTimeout(timer);timer=setTimeout(flush,15000);return}}};
 export const flush=()=>{clearTimeout(timer);return busy=busy||run().finally(()=>{busy=null})};
-export const push=s=>{if(!user)return;const j=copy(s);if(!queued&&base&&JSON.stringify(j)===JSON.stringify(base))return;queued=j;cache(j,1);clearTimeout(timer);timer=setTimeout(flush,900)};
+export const push=s=>{if(!user)return;const j=copy(s);if(!queued&&!busy&&base&&JSON.stringify(j)===JSON.stringify(base)){cache(j);return}queued=j;cache(j,1);clearTimeout(timer);timer=setTimeout(flush,900)};
 /* pick up changes made on another device */
 export const refresh=async()=>{if(!user||queued||busy)return;try{const r=await fetchRow();if(r&&r.rev!==rev&&!queued&&!busy){rev=r.rev;base=copy(r.data);cache(r.data);hooks.replace(copy(r.data))}status('saved')}catch(e){status('offline')}};
 /* calendars */
