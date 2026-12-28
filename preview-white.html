@@ -146,6 +146,15 @@ h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.2s c
 .pj h4{margin:0;font-weight:500;font-size:clamp(20px,1.7vw,26px);letter-spacing:-.03em;display:flex;gap:14px;align-items:baseline}
 .pj h4 small{font-size:13px;color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
 .pj p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.mine{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);color:var(--ink);font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;box-shadow:0 6px 20px -10px rgba(0,0,0,.35)}
+.mine i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.mine.soon i{background:#e0a23a}
+.stage .mine{top:auto;bottom:16px;left:auto;right:18px;z-index:3}
+.stage .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:none}
+.stage .shot.real img{display:block}
+.phead .sub{margin:14px 0 0;color:var(--mute);font-size:15px;max-width:520px}
+.pj .pill.soon{border-style:dashed}
+.pj .pill.ready{border-color:var(--ink);color:var(--ink)}
 .pj .pill.live{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cap .visit{color:var(--ink);border-bottom:1px solid currentColor}
 .pj .pill{align-self:start;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mute);white-space:nowrap}
@@ -217,6 +226,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   .cap .where{display:none}.cap .ttl span:nth-child(3){display:none}.cap .ttl{height:auto;white-space:nowrap}.reel{padding-top:110px}
   .story .pin{grid-template-columns:1fr;align-content:center;gap:24px}
   .list{display:none}.desc{min-height:160px}
+  .mine{font-size:11px;padding:5px 10px;left:10px;top:10px}.stage .mine{right:10px;bottom:10px}
   .pj{flex-basis:86vw}.pj.end{flex-basis:70vw}.pj .meta .pill{display:none}.pj h4{font-size:20px}.pj p{font-size:14px}.phead{flex-direction:column;align-items:start;gap:14px}
   .row{grid-template-columns:40px 1fr 30px}.row p{display:none}
   .head{flex-direction:column;align-items:start}
@@ -279,11 +289,11 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       <div><h3>Ads that bring real returns.</h3><p>Meta and Google campaigns, tested and tracked, so every rupee is accountable.</p></div>
     </div>
   </div>
-  <div class="stageWrap"><div class="stage" id="stage"><span class="big" id="sbig">01</span><span class="count" id="scount">01 / 05</span><div class="shot" id="sShot"><canvas id="cStory"></canvas></div></div></div>
+  <div class="stageWrap"><div class="stage" id="stage"><span class="big" id="sbig">01</span><span class="count" id="scount">01 / 05</span><div class="shot" id="sShot"><canvas id="cStory"></canvas><img id="sImg" alt=""></div><span class="mine" id="sMine"><i></i><span>My work</span></span></div></div>
 </div></section>
 
 <section class="projects" id="work"><div class="pin" id="ppin">
-  <div class="wrap phead"><h2>Projects, <em>end to end.</em></h2><div class="pc"><span id="pnum">01 / 04</span><span class="ptrack"><i id="pbar"></i></span></div></div>
+  <div class="wrap phead"><div><h2>Projects, <em>end to end.</em></h2><p class="sub">My own concept brands, from strategy and identity to websites, apps and campaigns. Everything here is designed by me.</p></div><div class="pc"><span id="pnum">01 / 04</span><span class="ptrack"><i id="pbar"></i></span></div></div>
   <div class="ptrackRow" id="prow"></div>
 </div></section>
 
@@ -344,12 +354,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   function nextSlide(i){
     if(i===cur)return;slides.forEach((s,k)=>{s.classList.toggle('prev',k===cur);s.classList.toggle('on',k===i)});
     cur=i;slideT=performance.now();
-    capT.innerHTML=`<span><b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.innerHTML=P[i].tags+(P[i].cs?` · <a class="visit" href="${P[i].cs}">View case study →</a>`:'');
+    capT.innerHTML=`<span>My work <b>0${i+1}</b></span><span><b>${P[i].name}</b></span><span>${P[i].kind}</span>`;capW.innerHTML=(P[i].soon?'<b>Coming soon</b> · ':'')+P[i].tags+(P[i].cs?` · <a class="visit" href="${P[i].cs}">View case study →</a>`:'');
   }
 
   /* projects gallery */
   const prow=$('prow');
-  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
+  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><span class="mine${p.soon?' soon':''}"><i></i>My work · 0${i+1} ${p.name}</span><div class="in">${p.svg}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':p.ready?' ready':p.soon?' soon':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
     `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands, social and ads</p></div></div></a>`;
   const pjs=[...prow.querySelectorAll('.pj')],pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
 
@@ -360,6 +370,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   /* services screens */
   const SW=1024,SH=640,K=Math.min(2,Math.max(1.25,devicePixelRatio||1));let S;
   const names=['sceneSite','sceneApp','sceneBrand','sceneSocial','scenePerf'];
+  const REAL=[['assets/work/pet-r-pals-desktop.jpg','My work · Pet R Pals shop'],['assets/work/planner-desktop.jpg','My work · My 2027 planner app'],['pet-r-pals/img/scene-food.jpg','My work · Pet R Pals packaging'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
+  REAL.forEach(r=>{if(r[0])new Image().src=r[0]});
+  const setReal=i=>{const r=REAL[i],img=$('sImg'),sh=$('sShot');if(r[0]){img.src=r[0];sh.classList.add('real')}else sh.classList.remove('real');$('sMine').lastChild.textContent=r[1];$('sMine').classList.toggle('soon',!r[0])};
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{const cv=$('cStory');cv.width=SW*K;cv.height=SH*K;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);S=AScreens(c,SW,SH);S.sceneSite(1.4)});
 
   /* statement */
@@ -410,9 +423,9 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     {const r=story.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh)),f=p*5,i=Math.min(4,Math.floor(f)),q=f-i;
      const enter=clamp((vh-r.top)/vh),ex=1-eio(enter);stage.style.transform=`rotateX(${ex*18}deg) rotateY(${-ex*14}deg) translateY(${ex*120}px) scale(${1-ex*.12})`;
      lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.querySelector('i').style.transform=`scaleX(${k<i?1:k===i?q:0})`});
-     if(i!==idx){const first=idx<0;idx=i;descs.forEach((d,k)=>d.classList.toggle('on',k===i));scount.textContent=`0${i+1} / 05`;sbig.textContent='0'+(i+1);
+     if(i!==idx){const first=idx<0;idx=i;if(first)setReal(i);descs.forEach((d,k)=>d.classList.toggle('on',k===i));scount.textContent=`0${i+1} / 05`;sbig.textContent='0'+(i+1);
        sbig.animate([{transform:'translateY(40%)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,1,.3,1)'});
-       if(S&&!first){sShot.animate([{transform:'none',clipPath:'inset(0 0 0 0)'},{transform:'translateY(-30px) rotateX(12deg) scale(.96)',clipPath:'inset(0 0 100% 0)'}],{duration:340,easing:'cubic-bezier(.7,0,.8,.3)'}).onfinish=()=>{S[names[idx]](0);swapT=now;sShot.animate([{transform:'translateY(60px) rotateX(-14deg) scale(.94)',clipPath:'inset(100% 0 0 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:800,easing:'cubic-bezier(.2,1.25,.4,1)'})}}}
+       if(S&&!first){sShot.animate([{transform:'none',clipPath:'inset(0 0 0 0)'},{transform:'translateY(-30px) rotateX(12deg) scale(.96)',clipPath:'inset(0 0 100% 0)'}],{duration:340,easing:'cubic-bezier(.7,0,.8,.3)'}).onfinish=()=>{S[names[idx]](0);setReal(idx);swapT=now;sShot.animate([{transform:'translateY(60px) rotateX(-14deg) scale(.94)',clipPath:'inset(100% 0 0 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:800,easing:'cubic-bezier(.2,1.25,.4,1)'})}}}
      if(S&&swapT&&now-swapT<2600){S[names[idx]](Math.min(1.4,(now-swapT)/1700))}}
     /* projects: vertical scroll moves the gallery sideways, cards lean with speed */
     {const r=proj.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh)),max=Math.max(0,prow.scrollWidth-vw+parseFloat(getComputedStyle(prow).paddingLeft));

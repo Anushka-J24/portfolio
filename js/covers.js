@@ -6,6 +6,21 @@ window.ACovers = function (key) {
   const svg = (inner) => `<svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" role="img">${inner}</svg>`;
   const T = (x, y, s, w, c, t, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" ${extra}>${t}</text>`;
 
+
+  /* real screens: browser + phone frame around actual screenshots */
+  const realCover = (id, bg1, bg2, frame, bar, ink, img, url, badge, dot, brand, bcol) => svg(`<defs><linearGradient id="${id}g${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient>${sh(id + 's' + k, '#000', .28)}
+    <clipPath id="${id}d${k}"><path d="M110 184H1110V789a22 22 0 0 1-22 22H132a22 22 0 0 1-22-22z"/></clipPath><clipPath id="${id}m${k}"><rect x="1189" y="196" width="292" height="632" rx="38"/></clipPath></defs>
+    <rect width="1600" height="1000" fill="url(#${id}g${k})"/>
+    <g filter="url(#${id}s${k})"><rect x="110" y="140" width="1000" height="671" rx="22" fill="${bar}"/></g>
+    <circle cx="142" cy="162" r="7" fill="${ink}" opacity=".25"/><circle cx="166" cy="162" r="7" fill="${ink}" opacity=".25"/><circle cx="190" cy="162" r="7" fill="${ink}" opacity=".25"/>
+    <rect x="420" y="150" width="380" height="24" rx="12" fill="${ink}" opacity=".08"/><text x="610" y="167" font-size="13" font-weight="500" fill="${ink}" opacity=".7" text-anchor="middle" font-family="Inter Tight,sans-serif">${url}</text>
+    <image href="assets/work/${img}-desktop.jpg" x="110" y="184" width="1000" height="625" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id}d${k})"/>
+    <g filter="url(#${id}s${k})"><rect x="1175" y="182" width="320" height="660" rx="50" fill="${frame}"/></g>
+    <image href="assets/work/${img}-mobile.jpg" x="1189" y="196" width="292" height="632" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id}m${k})"/>
+    <rect x="1285" y="206" width="100" height="24" rx="12" fill="#111"/>
+    <g font-family="Inter Tight,sans-serif"><rect x="110" y="852" width="${badge.length * 10 + 76}" height="50" rx="25" fill="${frame}"/><circle cx="138" cy="877" r="7" fill="${dot}"/>${T(156, 883, 17, 700, '#fff', badge)}
+    ${T(1495, 892, 24, 800, bcol || ink, brand, 'text-anchor="end"')}</g>`);
+
   /* ---------- Pet R Pals ---------- */
   const teal = '#304F50', sage = '#A9B99B', ivory = '#F2F0E3', soft = '#D7E2C4', warm = '#F2A66A';
   const prod = (x, col, name, cat) => `<rect x="${x}" y="600" width="270" height="230" rx="18" fill="#fff"/>
@@ -39,21 +54,6 @@ window.ACovers = function (key) {
     return s;
   };
   let pod = ''; for (let i = 0; i < 10; i++) pod += `<rect x="${905 + i * 56}" y="848" width="40" height="58" fill="#F3D58E"/>`;
-  const hal = svg(`<defs><linearGradient id="hg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mid}"/><stop offset="1" stop-color="#16325F"/></linearGradient>
-    <radialGradient id="hr${k}" cx=".7" cy=".45" r=".5"><stop offset="0" stop-color="#2A5594" stop-opacity=".55"/><stop offset="1" stop-color="#2A5594" stop-opacity="0"/></radialGradient>
-    <linearGradient id="hgold${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D9A0"/><stop offset=".45" stop-color="${gold}"/><stop offset="1" stop-color="#A37C38"/></linearGradient></defs>
-    <rect width="1600" height="1000" fill="url(#hg${k})"/><rect width="1600" height="1000" fill="url(#hr${k})"/>
-    <rect x="770" y="560" width="90" height="300" fill="#183866" opacity=".8"/><rect x="1500" y="520" width="100" height="340" fill="#183866" opacity=".8"/><rect x="1440" y="640" width="70" height="220" fill="#1B3E70" opacity=".8"/><rect x="820" y="660" width="70" height="200" fill="#1B3E70" opacity=".8"/>
-    ${tower(920, 150, 168)}${tower(1230, 270, 168)}
-    <rect x="1150" y="470" width="80" height="10" fill="${gold}"/><rect x="1150" y="480" width="80" height="26" fill="#0E2549"/><rect x="1150" y="506" width="80" height="10" fill="${gold}"/>
-    <rect x="870" y="820" width="660" height="14" fill="${gold}"/><rect x="885" y="834" width="630" height="90" fill="${navy}"/>${pod}
-    <circle cx="840" cy="905" r="80" fill="#0A1A33"/><circle cx="905" cy="925" r="50" fill="#0A1A33"/><circle cx="1560" cy="900" r="90" fill="#0A1A33"/>
-    <rect y="924" width="1600" height="76" fill="#050D1D"/>
-    <g transform="translate(150 250) scale(.62)"><path d="M0 0L75 22V235H0Z" fill="${iv}"/><path d="M140 38L215 16V235H140Z" fill="${iv}"/><rect x="75" y="117" width="65" height="35" fill="url(#hgold${k})"/></g>
-    <g font-family="Manrope,Inter Tight,sans-serif">${T(148, 530, 96, 600, iv, 'HALDEN', 'letter-spacing="10"')}${T(154, 584, 26, 500, gold, 'ESTATES', 'letter-spacing="17"')}
-    <rect x="154" y="650" width="64" height="3" fill="${gold}"/>${T(154, 720, 34, 600, iv, 'Zenara Towers')}${T(154, 758, 19, 500, iv, 'Downtown Los Angeles · Twin towers, one sky bridge', 'opacity=".62"')}
-    <rect x="154" y="800" width="236" height="58" rx="29" fill="none" stroke="${gold}" stroke-width="2"/>${T(272, 836, 18, 600, iv, 'Explore homes', 'text-anchor="middle"')}</g>`);
-
   /* ---------- Life planner (name to come) ---------- */
   const ind = '#3D3BD4', ink = '#1D1C29', mu = '#8A89A0';
   const ring = (x, pct, col, label, sub) => {
@@ -66,19 +66,9 @@ window.ACovers = function (key) {
   const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'], hs = [[60, 40, 30], [80, 30], [40, 50, 40], [90, 30], [50, 40, 20], [30], [40, 20]], cs = [ind, '#34C38F', '#FF9F6E', '#F5C451'];
   let week = ''; days.forEach((d, i) => { const x = 486 + i * 78; let y = 806; hs[i].forEach((h, j) => { y -= h + 6; week += `<rect x="${x}" y="${y}" width="44" height="${h}" rx="8" fill="${cs[(i + j) % 4]}" opacity="${.85 - j * .12}"/>`; }); week += T(x + 22, 834, 14, 600, mu, d, 'text-anchor="middle"'); });
   const side = ['Overview', 'Professional', 'Personal', 'Health', 'Finance', 'Savings goals'].map((s, i) => (i === 0 ? `<rect x="164" y="${232 + i * 56}" width="212" height="44" rx="12" fill="#E8E8FB"/>` : '') + `<circle cx="190" cy="${254 + i * 56}" r="7" fill="${i === 0 ? ind : '#C9C9DA'}"/>` + T(210, 260 + i * 56, 17, i === 0 ? 700 : 500, i === 0 ? ind : '#55546A', s)).join('');
-  const plan = svg(`<defs><linearGradient id="lg${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ECEDF8"/><stop offset="1" stop-color="#D9DBF1"/></linearGradient>${sh('ls' + k, '#2B2A6B', .22)}<clipPath id="lc${k}"><rect x="140" y="120" width="1320" height="760" rx="26"/></clipPath></defs>
-    <rect width="1600" height="1000" fill="url(#lg${k})"/><circle cx="1480" cy="900" r="260" fill="${ind}" opacity=".08"/><circle cx="110" cy="80" r="180" fill="#FF9F6E" opacity=".14"/>
-    <g font-family="Inter Tight,sans-serif"><g filter="url(#ls${k})"><rect x="140" y="120" width="1320" height="760" rx="26" fill="#fff"/></g>
-    <g clip-path="url(#lc${k})"><rect x="140" y="120" width="260" height="760" fill="#FAFAFD"/><rect x="399" y="120" width="1" height="760" fill="#ECECF4"/></g>
-    <rect x="166" y="160" width="34" height="34" rx="10" fill="${ind}"/>${T(212, 185, 21, 800, ink, 'Plan 2027')}${side}
-    <rect x="164" y="800" width="212" height="56" rx="14" fill="${ind}"/>${T(270, 834, 16, 700, '#fff', '+ New goal', 'text-anchor="middle"')}
-    ${T(450, 196, 17, 500, mu, 'Good morning')}${T(450, 248, 42, 800, ink, 'Your 2027 at a glance', 'letter-spacing="-1"')}
-    <rect x="1250" y="208" width="180" height="48" rx="24" fill="#F2F2F8"/>${T(1340, 238, 15, 600, '#55546A', 'January 2027', 'text-anchor="middle"')}
-    ${ring(450, 72, ind, 'Professional', '8 of 11 goals')}${ring(700, 58, '#34C38F', 'Health', '4 workouts a week')}${ring(950, 45, '#FF9F6E', 'Personal', '3 books, 1 trip')}${ring(1200, 64, '#F5C451', 'Savings', 'On track for June')}
-    <rect x="450" y="552" width="600" height="300" rx="22" fill="#F6F6FB"/>${T(480, 596, 20, 700, ink, 'This week')}${T(1020, 596, 14, 600, mu, '23 tasks', 'text-anchor="end"')}${week}
-    <rect x="1078" y="552" width="354" height="300" rx="22" fill="${ind}"/>${T(1108, 596, 17, 600, '#fff', 'Savings goal', 'opacity=".8"')}${T(1108, 680, 64, 800, '#fff', '64%', 'letter-spacing="-2"')}
-    <rect x="1108" y="716" width="294" height="12" rx="6" fill="#fff" opacity=".2"/><rect x="1108" y="716" width="188" height="12" rx="6" fill="#fff"/>${T(1108, 768, 15, 500, '#fff', 'Holiday fund · sample data', 'opacity=".75"')}
-    </g>`);
+
+  const hal = realCover('hr', '#0B1F3F', '#1C3F73', '#071429', '#F5F1E8', '#0B1F3F', 'halden', 'Halden Estates · homepage', 'Homepage ready', '#C9A35B', 'Halden Estates', '#F5F1E8');
+  const plan = realCover('pl', '#EFE7FB', '#F9DCEB', '#5B49C9', '#FFFFFF', '#2E2350', 'planner', 'My 2027 · planner dashboard', 'Dashboard ready', '#7BE0A0', 'My 2027');
 
   /* ---------- Travel brand (name to come) ---------- */
   const tink = '#2A2732', coral = '#E2725B';
@@ -91,19 +81,20 @@ window.ACovers = function (key) {
     <rect x="480" y="680" width="160" height="6" rx="3" fill="#FFE2BF" opacity=".7"/><rect x="510" y="712" width="100" height="5" rx="2.5" fill="#FFE2BF" opacity=".5"/><rect x="530" y="740" width="60" height="4" rx="2" fill="#FFE2BF" opacity=".35"/>
     <path d="M160 840q120-70 240-20t260 -30" fill="none" stroke="#FFE2BF" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/><circle cx="160" cy="840" r="10" fill="#FFE2BF"/><circle cx="660" cy="790" r="10" fill="#FFE2BF"/>
     <g font-family="Inter Tight,sans-serif">
-    <rect x="120" y="120" width="250" height="48" rx="24" fill="#fff" opacity=".85"/>${T(245, 151, 16, 700, tink, 'Your trip, planned', 'text-anchor="middle"')}
+    
     ${T(120, 300, 76, 400, '#fff', 'Seven slow', 'font-family="Instrument Serif,serif" font-style="italic"')}${T(120, 380, 76, 400, '#fff', 'days in Japan.', 'font-family="Instrument Serif,serif" font-style="italic"')}
     <g filter="url(#tf${k})"><rect x="940" y="120" width="500" height="760" rx="30" fill="#FFFBF5"/></g>
     ${T(976, 196, 34, 800, tink, 'Japan in 7 days', 'letter-spacing="-1"')}${T(976, 228, 16, 500, '#8D8693', 'Tokyo · Kyoto · Nara · Spring 2027')}
     <rect x="991" y="320" width="2" height="450" fill="#F1D9CF"/>
     ${day(0, 'Arrive in Tokyo', 'Shibuya at night', '#F6C3A8')}${day(1, 'Old Tokyo', 'Asakusa and a river cruise', '#B9C9E6')}${day(2, 'Train to Kyoto', 'Gion and lantern streets', '#F2B9B0')}${day(3, 'Bamboo and tea', 'Arashiyama, tea ceremony', '#C8D9B9')}${day(4, 'Deer in Nara', 'Day trip by train', '#F5D7A1')}
+    <rect x="120" y="852" width="196" height="50" rx="25" fill="${tink}"/><circle cx="148" cy="877" r="7" fill="#F6C36B"/>${T(166, 883, 17, 700, '#fff', 'Coming soon')}
     <rect x="976" y="806" width="428" height="50" rx="25" fill="${tink}"/>${T(1190, 838, 16, 700, '#fff', 'Book this trip', 'text-anchor="middle"')}
     </g>`);
 
   return [
     { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live website and app · Social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop and app' },
-    { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand · 3D website · Booking app · Lead ads', svg: hal, bg: '#0B1F3F' },
-    { name: 'Life planner app', kind: 'SaaS for planning your year · name to come', tags: 'Brand · Website · App', svg: plan, bg: '#E3E5F4' },
-    { name: 'Travel brand', kind: 'Itineraries made for you · name to come', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E' }
+    { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand identity · Homepage designed · 3D home tours in progress', svg: hal, bg: '#0B1F3F', pill: 'Homepage ready · case study soon', ready: true },
+    { name: 'Life planner app', kind: 'SaaS for planning your year · working name My 2027', tags: 'Product design · Dashboard designed · Website and app in progress', svg: plan, bg: '#EFE7FB', pill: 'Dashboard ready · case study soon', ready: true },
+    { name: 'Travel brand', kind: 'Itineraries made for you · coming soon', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E', pill: 'Coming soon', soon: true }
   ];
 };
