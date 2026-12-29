@@ -1,0 +1,16 @@
+{
+ "name": "Tiffin",
+ "short_name": "Tiffin",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#ffc02e",
+ "theme_color": "#ffc02e",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

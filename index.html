@@ -339,7 +339,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
   const splash=$('splash'),cnt=$('count'),sbar=$('sbar');let started=false;
   const start=()=>{document.body.classList.add('ready');started=true;nextSlide(0)};
-  if(reduce){splash.remove();start()}else{
+  if(reduce){splash.remove();setTimeout(start)}else{
     html.classList.add('locked');lenis&&lenis.stop();
     const t0=performance.now(),D=1900;
     (function f(n){const p=clamp((n-t0)/D),e=eio(p);cnt.textContent=Math.round(e*100)+'%';sbar.style.transform=`scaleX(${e})`;
