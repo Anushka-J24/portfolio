@@ -49,9 +49,9 @@ h1{font-size:28px;font-weight:600;margin:0 0 6px}p.lead{color:#666;margin:0 0 40
 const O='assets/work/peek/';
 const SETS={
  'Pet R Pals':[['prp/harvest-bowl.webp',40,11.5,'-3deg'],['prp/cloud-wash.webp',45.4,10.5,'2deg'],['prp/ocean-bites.webp',48.8,9.8,'-2deg'],['prp/tug-roots.webp',53.6,6.8,'3deg'],['prp/walk-wild.webp',58.4,9,'-2deg']],
- 'Halden Estates':[['obj/h-tower.webp',37.6,11,'-1deg'],['obj/h-mid.webp',41.8,7.5,'2deg'],['obj/h-villa.webp',50,6.2,'-2deg'],['obj/h-villa2.webp',57.4,5,'2deg']],
- 'Yearbloom':[['obj/f-tulip.webp',38,9,'-3deg','g'],['obj/f-bloom.webp',41.5,7.5,'2deg','g'],['obj/f-daisy.webp',46.6,6,'-2deg','g'],['obj/f-ranunc.webp',52,8,'3deg','g'],['obj/f-bell.webp',56.4,8.6,'-2deg','g']],
- 'Tiffin':[['obj/scooter.webp',37,11,'-2deg'],['obj/ball-pink.webp',45.5,4.2,'0deg','b'],['obj/ball-yellow.webp',48.6,4.2,'0deg','b'],['obj/t-lily-pink.webp',52.2,5.4,'2deg'],['obj/t-lily-white.webp',58.6,4.4,'-2deg']]
+ 'Halden Estates':[['obj/g-tower.webp',36.8,11.4,'-1deg'],['obj/g-apart.webp',41.2,9.5,'2deg'],['obj/g-villa.webp',47.4,7.2,'-2deg'],['obj/g-villa2.webp',54.6,5.6,'2deg']],
+ 'Yearbloom':[['obj/g-ranunc.webp',38,9,'-3deg','g'],['obj/g-daisy.webp',42.3,8.4,'2deg','g'],['obj/g-tulip.webp',46.6,9.6,'-2deg','g'],['obj/g-rose.webp',49.8,8.6,'3deg','g'],['obj/g-cosmos.webp',54.4,9,'-2deg','g']],
+ 'Tiffin':[['obj/scooter.webp',37,11,'-2deg'],['obj/ball-pink.webp',45.5,4.2,'0deg','b'],['obj/ball-yellow.webp',48.6,4.2,'0deg','b'],['obj/g-lily-pink.webp',51.8,6.4,'2deg'],['obj/g-lily-white.webp',57.2,5.4,'-2deg']]
 };
 const P=ACovers('o');
 document.getElementById('list').innerHTML=P.filter(p=>SETS[p.name]).map((p,i)=>`<div class="ex"><h2>0${P.indexOf(p)+1} · ${p.name}</h2><div class="card${p.name==='Halden Estates'?' navy':''}"><div class="in">${p.svg}</div><div class="rim"></div><div class="shelf">${SETS[p.name].map(([f,l,h,r,c],j)=>{const u=O+f;return `<div class="it${c?' '+c:''}" style="left:${l}%;height:${h}%;--d:${(.3+j*.12).toFixed(2)}s;--r:${r};--m:url(${u})"><div class="f"><div class="sh"></div><img src="${u}" alt=""><div class="gl"></div></div></div>`}).join('')}</div><span class="mywork"><b>My work</b>0${P.indexOf(p)+1} / 04 · ${p.name}</span></div></div>`).join('');
