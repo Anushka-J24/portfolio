@@ -283,7 +283,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     </ul>
     <div class="desc" id="desc">
       <div><h3>Websites that win you clients.</h3><p>Designed around your brand, built by my developer partners to load fast, rank on Google and turn visitors into enquiries.</p><a class="more" href="work/pet-r-pals.html#website">See the Pet R Pals shop →</a></div>
-      <div><h3>Apps people love to use.</h3><p>Clean, intuitive screens from first idea to clickable prototype, ready for your developers.</p></div>
+      <div><h3>Apps people love to use.</h3><p>Clean, intuitive screens from first idea to clickable prototype, ready for your developers.</p><a class="more" href="work/yearbloom.html#product">See the Yearbloom planner →</a></div>
       <div><h3>A brand people remember.</h3><p>Logo, colours, typography and voice, built as one system that looks right everywhere.</p><a class="more" href="work/pet-r-pals.html#brand">See the Pet R Pals branding →</a></div>
       <div><h3>Content that stops the scroll.</h3><p>Strategy, post design and a monthly calendar, so your brand shows up consistently.</p></div>
       <div><h3>Ads that bring real returns.</h3><p>Meta and Google campaigns, tested and tracked, so every rupee is accountable.</p></div>
@@ -370,7 +370,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   /* services screens */
   const SW=1024,SH=640,K=Math.min(2,Math.max(1.25,devicePixelRatio||1));let S;
   const names=['sceneSite','sceneApp','sceneBrand','sceneSocial','scenePerf'];
-  const REAL=[['assets/work/pet-r-pals-desktop.jpg','My work · Pet R Pals shop'],['assets/work/planner-desktop.jpg','My work · My 2027 planner app'],['pet-r-pals/img/scene-food.jpg','My work · Pet R Pals packaging'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
+  const REAL=[['assets/work/pet-r-pals-desktop.jpg','My work · Pet R Pals shop'],['yearbloom/screen-today.webp','My work · Yearbloom planner app'],['pet-r-pals/img/scene-food.jpg','My work · Pet R Pals packaging'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
   REAL.forEach(r=>{if(r[0])new Image().src=r[0]});
   const setReal=i=>{const r=REAL[i],img=$('sImg'),sh=$('sShot');if(r[0]){img.src=r[0];sh.classList.add('real')}else sh.classList.remove('real');$('sMine').lastChild.textContent=r[1];$('sMine').classList.toggle('soon',!r[0])};
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{const cv=$('cStory');cv.width=SW*K;cv.height=SH*K;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);S=AScreens(c,SW,SH);S.sceneSite(1.4)});

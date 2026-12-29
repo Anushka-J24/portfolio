@@ -68,7 +68,7 @@ window.ACovers = function (key) {
   const side = ['Overview', 'Professional', 'Personal', 'Health', 'Finance', 'Savings goals'].map((s, i) => (i === 0 ? `<rect x="164" y="${232 + i * 56}" width="212" height="44" rx="12" fill="#E8E8FB"/>` : '') + `<circle cx="190" cy="${254 + i * 56}" r="7" fill="${i === 0 ? ind : '#C9C9DA'}"/>` + T(210, 260 + i * 56, 17, i === 0 ? 700 : 500, i === 0 ? ind : '#55546A', s)).join('');
 
   const hal = realCover('hr', '#0B1F3F', '#1C3F73', '#071429', '#F5F1E8', '#0B1F3F', 'halden', 'Halden Estates · homepage', 'Homepage ready', '#C9A35B', 'Halden Estates', '#F5F1E8');
-  const plan = realCover('pl', '#EFE7FB', '#F9DCEB', '#5B49C9', '#FFFFFF', '#2E2350', 'planner', 'My 2027 · planner dashboard', 'Dashboard ready', '#7BE0A0', 'My 2027');
+  const plan = realCover('pl', '#EFE7FB', '#F9DCEB', '#33235C', '#FFFFFF', '#33235C', 'yearbloom', 'anushka-j24.github.io/portfolio/yearbloom', 'Live website', '#7BE0A0', 'Yearbloom');
 
   /* ---------- Travel brand (name to come) ---------- */
   const tink = '#2A2732', coral = '#E2725B';
@@ -94,7 +94,7 @@ window.ACovers = function (key) {
   return [
     { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live website and app · Social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop and app' },
     { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand identity · Homepage designed · 3D home tours in progress', svg: hal, bg: '#0B1F3F', pill: 'Homepage ready · case study soon', ready: true },
-    { name: 'Life planner app', kind: 'SaaS for planning your year · working name My 2027', tags: 'Product design · Dashboard designed · Website and app in progress', svg: plan, bg: '#EFE7FB', pill: 'Dashboard ready · case study soon', ready: true },
+    { name: 'Yearbloom', kind: 'Year planner app, India and global', tags: 'Positioning · Brand identity · Live website and planner demo · Phone app in progress', svg: plan, bg: '#EFE7FB', url: 'yearbloom/', cs: 'work/yearbloom.html', pill: 'Case study · live site and demo' },
     { name: 'Travel brand', kind: 'Itineraries made for you · coming soon', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E', pill: 'Coming soon', soon: true }
   ];
 };

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearbloom · Case study · Anushka Jadhav</title>
+<meta name="description" content="Yearbloom: positioning, name, logo, colour, type, a marketing website and a planner dashboard for a year-planning product.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;600&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--paper:#f4f3f0;--ink:#111;--mute:#77746f;--line:#e7e5e0;--teal:#304F50;--sage:#A9B99B;--ivory:#F2F0E3;--soft:#D7E2C4;--warm:#F2A66A}
+*{box-sizing:border-box}html,body{margin:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
+.wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+/* curtain */
+#curtain{position:fixed;inset:0;z-index:100;background:var(--teal);display:grid;place-items:center;transition:transform 1s cubic-bezier(.76,0,.24,1)}
+#curtain svg{width:84px;height:84px;opacity:0;animation:cin .7s .1s forwards}
+#curtain.out{transform:translateY(-100%)}
+@keyframes cin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s cubic-bezier(.2,1,.3,1),background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav.away{transform:translateY(-100%)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+nav .logo{font-weight:600;font-size:17px;letter-spacing:-.02em}nav .logo span{color:var(--mute);font-weight:400}
+nav .links{display:flex;gap:6px;font-size:15px;background:rgba(17,17,17,.04);border-radius:999px;padding:5px}
+nav .links a{padding:8px 16px;border-radius:999px;transition:background .35s}
+nav .links a:hover{background:#fff;box-shadow:0 1px 2px rgba(17,17,17,.08)}
+nav .right{justify-self:end}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:500;position:relative;overflow:hidden;transform:translate(var(--tx,0),var(--ty,0));transition:transform .45s cubic-bezier(.2,1.5,.4,1);white-space:nowrap}
+.btn:before{content:"";position:absolute;top:-10%;bottom:-10%;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .8s cubic-bezier(.2,1,.3,1)}
+.btn:hover:before{left:130%}.btn>*{position:relative}
+.btn i{font-style:normal;display:inline-block;transition:transform .4s cubic-bezier(.2,1.5,.4,1)}.btn:hover i{transform:translateX(3px) rotate(-45deg)}
+.btn:active{transform:translate(var(--tx,0),var(--ty,0)) scale(.95)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.teal{background:var(--teal)}
+/* hero */
+.hero{padding-top:130px}
+.crumb{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center}
+.crumb a:hover{color:var(--ink)}
+.hero h1{margin:18px 0 0;font-weight:500;font-size:clamp(56px,11vw,190px);line-height:.88;letter-spacing:-.06em;display:flex;align-items:center;gap:.12em}
+.hero h1 svg{width:.82em;height:.82em;flex:none}
+.hero h1 .ln{overflow:hidden;display:block;padding-bottom:.04em}
+.hero h1 .ln span{display:block;transform:translateY(105%);transition:transform 1.2s .2s cubic-bezier(.2,1,.3,1)}
+.ready .hero h1 .ln span{transform:none}
+.hero h1 svg{transform:scale(0) rotate(-30deg);transition:transform 1.1s .45s cubic-bezier(.2,1.4,.4,1)}
+.ready .hero h1 svg{transform:none}
+.lede{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(30px,6vw,100px);margin:clamp(30px,4vw,56px) 0 clamp(36px,5vw,60px);align-items:end}
+.lede p{margin:0;font-size:clamp(20px,1.9vw,28px);line-height:1.3;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;font-size:15px}
+.facts b{display:block;font-weight:500;color:var(--mute);font-size:13px;margin-bottom:2px}
+.heroImg{border-radius:26px;overflow:hidden;aspect-ratio:16/8;position:relative;clip-path:inset(0 0 100% 0 round 26px);transition:clip-path 1.4s .5s cubic-bezier(.76,0,.24,1)}
+.ready .heroImg{clip-path:inset(0 0 0 0 round 26px)}
+.heroImg img{width:100%;height:118%;object-fit:cover;transform:translateY(var(--py,0))}
+.heroImg .badge{position:absolute;left:22px;bottom:22px;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center}
+.heroImg .badge i{width:8px;height:8px;border-radius:50%;background:#22c55e}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* toc */
+.toc{position:sticky;top:var(--navh,0px);transition:top .5s cubic-bezier(.2,1,.3,1);z-index:20;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);margin-top:clamp(60px,8vw,110px)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
+.toc a{font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap;color:var(--mute);transition:background .3s,color .3s}
+.toc a:hover{color:var(--ink)}.toc a.on{background:var(--ink);color:#fff}
+/* sections */
+.sec{padding:clamp(90px,12vw,170px) 0;border-bottom:1px solid var(--line)}
+.label{font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:center;margin:0 0 22px}
+.label:before{content:"";width:22px;height:1px;background:var(--ink)}
+h2{margin:0 0 26px;font-weight:500;font-size:clamp(38px,5.2vw,82px);line-height:1;letter-spacing:-.05em;max-width:1000px}
+h2 em{font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.02em}
+h3{margin:0 0 8px;font-weight:500;font-size:22px;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px)}
+.big{font-size:clamp(22px,2.2vw,32px);line-height:1.3;letter-spacing:-.025em;margin:0}
+.mute{color:var(--mute)}
+.quote{border-left:2px solid var(--teal);padding:6px 0 6px 24px;margin:0 0 34px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,70px)}
+.card{background:var(--paper);border-radius:22px;padding:28px;transition:transform .6s cubic-bezier(.2,1.3,.4,1)}
+.card:hover{transform:translateY(-6px)}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card small{display:block;font-size:13px;color:var(--mute);margin-bottom:28px}
+.words{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.words span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.words span:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+/* ambassadors */
+.amb{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:clamp(40px,5vw,70px)}
+.amb figure{margin:0;border-radius:24px;overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--soft)}
+.amb img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,1,.3,1)}
+.amb figure:hover img{transform:scale(1.05)}
+.amb figcaption{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:18px;padding:16px 20px}
+.amb figcaption b{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.amb figcaption p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+/* logo */
+.build{display:grid;grid-template-columns:1fr auto 1fr auto 1.3fr;gap:clamp(10px,2vw,24px);align-items:center;margin-top:clamp(40px,5vw,70px)}
+.build .tile{background:var(--ivory);border-radius:24px;aspect-ratio:1;display:grid;place-items:center;position:relative}
+.build .tile svg{width:56%;height:56%}
+.build .tile.big2 svg{width:52%}
+.build .tile span{position:absolute;left:18px;bottom:14px;font:600 13px Inter,sans-serif;color:var(--teal);letter-spacing:.06em}
+.build .op{font-size:clamp(28px,3vw,46px);color:var(--mute);font-weight:300}
+.pawonly g[fill="#A9B99B"]{opacity:.0}
+.leafonly g[fill="#304F50"]{opacity:.08}
+.build .tile svg g{transition:opacity .8s}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:clamp(40px,5vw,60px)}
+.why p{margin:0;color:var(--mute)}
+.versions{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;margin-top:clamp(40px,5vw,60px)}
+.versions div{min-width:0;min-height:0;border-radius:22px;display:grid;place-items:center;aspect-ratio:16/10;padding:12%}
+@media(min-width:901px){.versions .v2,.versions .v3{aspect-ratio:auto;padding:0 12%}}
+.versions img{max-height:100%;width:auto}
+.versions .v1{background:var(--ivory)}.versions .v2{background:var(--teal)}.versions .v3{background:var(--warm)}
+.versions .v3 img{max-width:55%}
+.vlab{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:18px;font-size:14px;color:var(--mute);margin-top:10px}
+/* video */
+.vid{border-radius:26px;overflow:hidden;background:var(--teal);position:relative;margin-top:clamp(40px,5vw,60px);aspect-ratio:16/9}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid button{position:absolute;right:18px;bottom:18px;border:0;background:rgba(255,255,255,.92);border-radius:999px;padding:10px 16px;font:500 14px "Inter Tight",sans-serif;cursor:pointer}
+/* palette */
+.pal{display:grid;grid-template-columns:2.2fr 1.3fr 1.3fr 1fr 1fr;gap:12px;margin-top:clamp(40px,5vw,60px);height:clamp(260px,34vw,460px)}
+.sw{border-radius:22px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;transition:flex .6s,transform .6s cubic-bezier(.2,1.3,.4,1);font-size:14px}
+.sw:hover{transform:translateY(-8px)}
+.sw b{font-family:Inter,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.02em}
+.sw code{font:500 13px ui-monospace,monospace;opacity:.75;margin-top:4px}
+.sw p{margin:10px 0 0;opacity:.8;font-size:14px;line-height:1.4}
+/* type */
+.type{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(30px,5vw,80px);margin-top:clamp(40px,5vw,60px);align-items:end;font-family:Inter,sans-serif;color:var(--teal)}
+.type .aa{font-size:clamp(140px,20vw,300px);font-weight:800;line-height:.8;letter-spacing:-.06em}
+.type .scale div{border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.type .scale small{font:400 13px "Inter Tight",sans-serif;color:var(--mute);white-space:nowrap}
+/* packaging */
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(40px,5vw,60px)}
+.rules div{border-top:1px solid var(--ink);padding-top:16px}
+.rules p{margin:0;color:var(--mute);font-size:15px}
+.scenes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:clamp(40px,5vw,70px)}
+.scenes figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;position:relative}
+.scenes img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s cubic-bezier(.2,1,.3,1)}
+.scenes figure.in img{transform:scale(1)}
+.scenes figcaption{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.92);border-radius:999px;padding:7px 14px;font-size:13px}
+.cat{margin-top:clamp(50px,6vw,90px)}
+.cat .ch{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.cat .ch h3{margin:0}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pk{display:block}
+.pk .im{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:var(--paper)}
+.pk .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1s cubic-bezier(.2,1,.3,1)}
+.pk .im img.bk{opacity:0;transform:scale(1.04)}
+.pk:hover .im img.bk{opacity:1;transform:none}
+.pk:hover .im img.fr{opacity:0;transform:scale(.97)}
+.pk .im em{position:absolute;right:10px;top:10px;font-style:normal;font-size:11px;background:rgba(255,255,255,.9);border-radius:999px;padding:4px 9px;z-index:2;color:var(--mute)}
+.pk h4{margin:10px 2px 0;font-weight:500;font-size:16px;letter-spacing:-.01em}
+.pk p{margin:0 2px;font-size:13px;color:var(--mute)}
+/* website */
+.site{display:grid;grid-template-columns:2.6fr 1fr;gap:18px;margin-top:clamp(40px,5vw,60px);align-items:start}
+.site .d,.site .m{border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(17,17,17,.35),0 0 0 1px rgba(17,17,17,.06)}
+.site .m{border-radius:32px}
+.list{margin:24px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.list li{border-bottom:1px solid var(--line);padding:12px 0;font-size:16px}
+/* app */
+.appGo{display:flex;align-items:center;gap:18px}.appGo img{width:76px;height:76px}
+.phones{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(12px,1.6vw,24px);margin-top:clamp(40px,5vw,70px);align-items:start}
+.phones figure{margin:0}.phones figure:nth-child(even){margin-top:clamp(20px,3.5vw,52px)}
+.phones img{width:100%;height:auto;border-radius:clamp(18px,2.1vw,32px);box-shadow:0 0 0 clamp(4px,.45vw,7px) #1d2f30,0 34px 60px -30px rgba(17,17,17,.45)}
+.phones figcaption{margin-top:24px;font-size:15px;line-height:1.45;color:var(--mute)}.phones figcaption b{display:block;font-weight:500;font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+/* next */
+.nextUp{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:clamp(40px,5vw,60px)}
+.nextUp>div{border:1px dashed #cfccc5;border-radius:22px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.nextUp span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;align-self:start;color:var(--mute)}
+.nextUp p{margin:0;color:var(--mute);font-size:15px}
+.nextProj{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:clamp(70px,9vw,130px) 0}
+.nextProj b{display:block;font-weight:500;font-size:clamp(44px,7vw,110px);letter-spacing:-.055em;line-height:1}
+.nextProj small{color:var(--mute);font-size:14px}
+.nextProj .arr{width:clamp(70px,8vw,110px);height:clamp(70px,8vw,110px);border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:30px;flex:none;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}
+.nextProj:hover .arr{transform:rotate(-45deg) scale(1.06)}
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,1,.3,1),transform 1.3s cubic-bezier(.2,1.25,.4,1)}
+.rv.in{opacity:1;transform:none}
+.cur{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;z-index:90;background:var(--ink);transition:width .4s cubic-bezier(.2,1.4,.4,1),height .4s cubic-bezier(.2,1.4,.4,1),margin .4s cubic-bezier(.2,1.4,.4,1),background .3s}
+.cur.link{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(17,17,17,.12)}
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+@media(max-width:900px){
+  nav .wrap{grid-template-columns:1fr auto;height:auto;padding-top:12px;padding-bottom:10px;row-gap:10px}
+  nav .links{grid-column:1/-1;grid-row:2;justify-content:space-between;font-size:14px}nav .links a{padding:7px 12px}
+  nav .btn{height:40px;padding:0 16px;font-size:14px}
+  .hero{padding-top:140px}.lede,.two{grid-template-columns:1fr}
+  .heroImg{aspect-ratio:4/3}
+  .cards,.why,.nextUp{grid-template-columns:1fr}.amb{grid-template-columns:1fr}
+  .build{grid-template-columns:1fr auto 1fr;row-gap:16px}.build .op:nth-of-type(4){display:none}.build .tile.big2{grid-column:1/-1;aspect-ratio:16/10}
+  .versions,.vlab{grid-template-columns:1fr}
+  .pal{grid-template-columns:1fr 1fr;height:auto}.sw{min-height:150px}.sw:first-child{grid-column:1/-1}
+  .type{grid-template-columns:1fr}
+  .rules{grid-template-columns:1fr 1fr}.scenes{grid-template-columns:1fr}
+  .grid5{grid-template-columns:repeat(2,1fr)}
+  .site{grid-template-columns:1fr}.site .m{max-width:260px}
+  .list{grid-template-columns:1fr}
+  .phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-left:calc(clamp(20px,4vw,64px)*-1);margin-right:calc(clamp(20px,4vw,64px)*-1);padding:8px clamp(20px,4vw,64px) 40px;scroll-padding-left:clamp(20px,4vw,64px)}
+  .phones figure{flex:0 0 230px;scroll-snap-align:start}.phones figure:nth-child(even){margin-top:0}.phones img{border-radius:28px}
+}
+@media(prefers-reduced-motion:reduce){#curtain{display:none}.rv,.hero h1 .ln span,.hero h1 svg{transform:none!important;opacity:1!important}.heroImg{clip-path:none!important}}
+
+:root{--yb:#33235c;--ybn:#2a1f5c}
+#curtain{background:linear-gradient(135deg,#f59fce,#b763da 55%,#6b68e8)}
+.type{color:var(--yb)}
+.btn.yb{background:linear-gradient(90deg,#b763da,#6b68e8)}
+.words span:hover{background:var(--yb);border-color:var(--yb)}
+.versions .v1{background:#f7f2ff}.versions .v2{background:var(--ybn)}.versions .v3{background:linear-gradient(135deg,#ffe3d4,#f6d2f0)}
+.petals{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:30px}
+.petals div{border-radius:14px;padding:14px 6px 10px;text-align:center;font-size:12px;color:var(--mute);background:var(--paper)}
+.petals i{display:block;margin:0 auto 8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#ffab86,#f58cc4 40%,#c65fd4 75%,#6f5ce4)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:clamp(40px,5vw,60px)}
+.shots figure{margin:0}.shots img{border-radius:18px;box-shadow:0 30px 60px -35px rgba(51,35,92,.45),0 0 0 1px rgba(17,17,17,.05);width:100%}
+.shots figcaption{font-size:14px;color:var(--mute);margin-top:12px}.shots b{display:block;color:var(--ink);font-weight:500;font-size:16px}
+@media(max-width:900px){.petals{grid-template-columns:repeat(6,1fr)}.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="curtain"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" xmlns:c2pa="http://c2pa.org/manifest"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ee8fcf"/><stop offset=".55" stop-color="#b368dc"/><stop offset="1" stop-color="#6f74ea"/></linearGradient><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9a3cd"/><stop offset="1" stop-color="#c258d0"/></linearGradient><linearGradient id="lgC2" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#9cb8ff"/><stop offset="1" stop-color="#7a68e6"/></linearGradient></defs><g transform="translate(54.5 54) scale(1.12) translate(-50 -50)"><path transform="rotate(15 50 50)" d="M50 41.5C45.27 37.45 44.38 28 50 28S54.73 37.45 50 41.5Z" fill="#ffab86"/><path transform="rotate(45 50 50)" d="M50 41.5C44.88 36.8 43.91 25.82 50 25.82S55.12 36.8 50 41.5Z" fill="#fca397"/><path transform="rotate(75 50 50)" d="M50 41.5C44.49 36.14 43.44 23.64 50 23.64S55.51 36.14 50 41.5Z" fill="#fa9aa8"/><path transform="rotate(105 50 50)" d="M50 41.5C44.1 35.49 42.98 21.45 50 21.45S55.9 35.49 50 41.5Z" fill="#f792b9"/><path transform="rotate(135 50 50)" d="M50 41.5C43.71 34.83 42.51 19.27 50 19.27S56.29 34.83 50 41.5Z" fill="#f188c5"/><path transform="rotate(165 50 50)" d="M50 41.5C43.32 34.18 42.05 17.09 50 17.09S56.68 34.18 50 41.5Z" fill="#e47cca"/><path transform="rotate(195 50 50)" d="M50 41.5C42.93 33.52 41.58 14.91 50 14.91S57.07 33.52 50 41.5Z" fill="#d76fce"/><path transform="rotate(225 50 50)" d="M50 41.5C42.54 32.87 41.11 12.73 50 12.73S57.46 32.87 50 41.5Z" fill="#ca63d3"/><path transform="rotate(255 50 50)" d="M50 41.5C42.14 32.21 40.65 10.55 50 10.55S57.86 32.21 50 41.5Z" fill="#b65ed7"/><path transform="rotate(285 50 50)" d="M50 41.5C41.75 31.56 40.18 8.36 50 8.36S58.25 31.56 50 41.5Z" fill="#9e5edb"/><path transform="rotate(315 50 50)" d="M50 41.5C41.36 30.9 39.72 6.18 50 6.18S58.64 30.9 50 41.5Z" fill="#875de0"/><path transform="rotate(345 50 50)" d="M50 41.5C40.97 30.25 39.25 4 50 4S59.03 30.25 50 41.5Z" fill="#6f5ce4"/><circle cx="50" cy="50" r="6.6" fill="#ffc850"/></g><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo5MzA4ZWM0YS0yNmRlLTRjOTctOTQ1Yy1kMWQ4YTQyMGIzOTcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaBkLtgvpk6VBXOwUZiWWsU4AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxMmY4NTU0MS03MTZmLTRjN2YtYmQ1Mi1jNjUzZGRjM2JmNDFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo350G3n6Vzd554kwWh4UscwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggu6JadDkAThxl5YHksy3Pf6PsMOjOxe4phZpTLGPQ9eGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaD6OpgdOZ0Npi8STrpLeXoEAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKEoJtqLcScx7rqXN+RHLvxGoxswS6dCcRX77WunCKmmZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQg9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjkzMDhlYzRhLTI2ZGUtNGM5Ny05NDVjLWQxZDhhNDIwYjM5Ny9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmI4Mjk4ZjVkLWE4NTAtNGZmNC04MjIzLTUyMjMzYTk3ZTBhZXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCC7olp0OQBOHGXlgeSzLc9/o+ww6M7F7imFmlMsY9D14aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg943seZFhaGhL4svK+SFhk3zSu64r/n/J+LMvsqd7qgyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg1Df6cgBJPTSqI/cD9MF9JSaIgWoq/dJLWs7zN69svtJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAc17leCli6uegwDoaVg3UJQyGsaPNxcTpmBEAuSMU8UUDsldOfMD5LgxnN1/T7MCei3afs9W2MBkMe/zXqfEgE=</c2pa:manifest></metadata></svg></div>
+<div class="progress" id="progress"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="../index.html">Anushka <span>Jadhav</span></a>
+  <div class="links"><a href="../index.html#work">Work</a><a href="../index.html#services">Services</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
+  <div class="right"><a class="btn mag" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><span>Send an inquiry</span><i>→</i></a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="crumb"><a href="../index.html#work">← All projects</a><span>/</span><span>Case study 03</span></div>
+  <h1><img src="../assets/work/yearbloom/yearbloom-flower.svg" alt="" style="width:.8em;height:.8em;display:inline-block;vertical-align:-.05em;margin-right:.18em"><span class="ln"><span>Yearbloom</span></span></h1>
+  <div class="lede">
+    <p>A planner for your whole year, from one big goal down to today's glass of water. I took it from idea to product: positioning, name, logo, a marketing website and a working planner dashboard with a filled-in demo.</p>
+    <div class="facts">
+      <div><b>Role</b>Product concept, brand, UX and UI, website</div>
+      <div><b>Market</b>India and global</div>
+      <div><b>Category</b>Personal planning (SaaS)</div>
+      <div><b>Type</b>Concept project, 2026</div>
+    </div>
+  </div>
+  <div class="heroImg"><img id="heroImg" src="../assets/work/yearbloom-desktop.jpg" alt="Yearbloom website: Plan your year. Watch it bloom, over a pastel 3D garden"><span class="badge"><i></i>Website and demo are live</span></div>
+  <div class="cta"><a class="btn yb mag" href="../yearbloom/" target="_blank" rel="noopener"><span>Visit the website</span><i>→</i></a><a class="btn ghost" href="../yearbloom/demo/" target="_blank" rel="noopener"><span>Try the planner demo</span><i>→</i></a></div>
+</div></header>
+
+<div class="toc"><div class="wrap" id="toc">
+  <a href="#positioning">Positioning</a><a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#website">Website</a><a href="#product">Planner</a><a href="#next">Coming next</a>
+</div></div>
+
+<section class="sec" id="positioning"><div class="wrap">
+  <p class="label rv">01 · Positioning</p>
+  <h2 class="rv">The big goals and the small days, <em>in one place.</em></h2>
+  <div class="two">
+    <div class="rv">
+      <p class="big quote">“Yearbloom is a planner for your whole year that holds the big goal and the small daily things that get you there, and makes keeping up feel rewarding instead of like homework.”</p>
+      <p class="mute">Most planners pick a side. Goal apps stay big and abstract. To-do apps live in today and forget the year. Habit trackers punish you for missing a day. Yearbloom keeps the year and the day side by side, and every finished thing plants something in your garden.</p>
+    </div>
+    <div class="rv">
+      <h3>Brand promise</h3><p class="mute" style="margin:0 0 26px">Plan your year. Watch it bloom.</p>
+      <h3>Who it's for</h3>
+      <p class="mute" style="margin:0 0 10px"><b style="color:var(--ink);font-weight:500">People who plan their year</b>: they set goals in January, save for trips and want one place for work, health, money and family.</p>
+      <p class="mute" style="margin:0">In India and around the world: you pick your country and state, and the local holidays are already there.</p>
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card rv"><small>01</small><h3>Year to today</h3><p>One big goal for the year, broken down to this week and today, right next to water, sleep and savings.</p></div>
+    <div class="card rv" style="transition-delay:.08s"><small>02</small><h3>Say it like a friend</h3><p>One box takes everything. Type “Friday 5 pm lunch with Mom” and it lands in the right place.</p></div>
+    <div class="card rv" style="transition-delay:.16s"><small>03</small><h3>Kind by design</h3><p>Suggestions are optional ticks, never automatic changes. Miss a few days and nothing wilts.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="name"><div class="wrap">
+  <p class="label rv">02 · Name</p>
+  <h2 class="rv">A name that says planner <em>and feels like spring.</em></h2>
+  <div class="two">
+    <p class="big rv">Yearbloom joins the two halves of the idea: a whole year, planned, and the feeling of watching it grow. The tagline finishes the thought: <b style="font-weight:500">A year in bloom.</b></p>
+    <div class="rv"><p class="mute" style="margin:0">Personality</p>
+      <div class="words"><span>Warm</span><span>Encouraging</span><span>Calm</span><span>Playful</span><span>Clear</span></div>
+      <p class="mute" style="margin:26px 0 0">Voice: <b style="color:var(--ink);font-weight:500">a friend who is good at planning.</b> Short sentences, everyday words, no guilt.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="logo"><div class="wrap">
+  <p class="label rv">03 · Logo</p>
+  <h2 class="rv">Twelve petals, <em>one for each month.</em></h2>
+  <p class="big rv" style="max-width:900px">The flower is the year. Each petal is a month: January starts small and every month grows a little, until December opens in full. The warm centre is you.</p>
+  <div class="petals"><div class="rv" style="transition-delay:0.00s"><i style="width:10px;height:14px"></i>Jan</div><div class="rv" style="transition-delay:0.04s"><i style="width:12px;height:17px"></i>Feb</div><div class="rv" style="transition-delay:0.08s"><i style="width:14px;height:20px"></i>Mar</div><div class="rv" style="transition-delay:0.12s"><i style="width:17px;height:23px"></i>Apr</div><div class="rv" style="transition-delay:0.16s"><i style="width:19px;height:26px"></i>May</div><div class="rv" style="transition-delay:0.20s"><i style="width:21px;height:29px"></i>Jun</div><div class="rv" style="transition-delay:0.24s"><i style="width:23px;height:32px"></i>Jul</div><div class="rv" style="transition-delay:0.28s"><i style="width:25px;height:35px"></i>Aug</div><div class="rv" style="transition-delay:0.32s"><i style="width:28px;height:38px"></i>Sep</div><div class="rv" style="transition-delay:0.36s"><i style="width:30px;height:41px"></i>Oct</div><div class="rv" style="transition-delay:0.40s"><i style="width:32px;height:44px"></i>Nov</div><div class="rv" style="transition-delay:0.44s"><i style="width:34px;height:47px"></i>Dec</div></div>
+  <div class="versions rv">
+    <div class="v1"><img src="../assets/work/yearbloom/yearbloom-logo.svg" alt="Yearbloom logo" loading="lazy"></div>
+    <div class="v2"><img src="../assets/work/yearbloom/yearbloom-logo-white.svg" alt="Yearbloom logo on dark" loading="lazy"></div>
+    <div class="v3"><img src="../assets/work/yearbloom/yearbloom-app-icon.svg" alt="Yearbloom app icon" loading="lazy"></div>
+  </div>
+  <div class="vlab"><span>Logo on light</span><span>On night purple</span><span>App icon</span></div>
+</div></section>
+
+<section class="sec" id="colour"><div class="wrap">
+  <p class="label rv">04 · Colour</p>
+  <h2 class="rv">Soft pastels <em>with a deep purple anchor.</em></h2>
+  <p class="big rv" style="max-width:900px">The petals run from peach to violet like a day from sunrise to dusk. Deep purple carries the text so the pastels never feel washed out, and one golden yellow marks the centre.</p>
+  <div class="pal">
+    <div class="sw rv" style="background:#33235c;color:#fff"><b>Ink</b><code>#33235C</code><p>Text, headings, the wordmark</p></div>
+    <div class="sw rv" style="background:#ffab86;color:#33235c;transition-delay:.05s"><b>Peach</b><code>#FFAB86</code><p>First petals, warm highlights</p></div>
+    <div class="sw rv" style="background:#f58cc4;color:#33235c;transition-delay:.1s"><b>Pink</b><code>#F58CC4</code><p>Petals, buttons, the garden</p></div>
+    <div class="sw rv" style="background:#c65fd4;color:#fff;transition-delay:.15s"><b>Orchid</b><code>#C65FD4</code><p>Buttons and active states</p></div>
+    <div class="sw rv" style="background:#6f5ce4;color:#fff;transition-delay:.2s"><b>Violet</b><code>#6F5CE4</code><p>Last petals, links</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="type"><div class="wrap">
+  <p class="label rv">05 · Type</p>
+  <h2 class="rv">Round and friendly, <em>still easy to read.</em></h2>
+  <p class="big rv" style="max-width:900px">Outfit gives headlines and the wordmark their soft, geometric shape. Figtree keeps body text and small labels clear, even on a phone.</p>
+  <div class="type rv">
+    <div class="aa" style="font-family:Outfit,sans-serif">Aa</div>
+    <div class="scale">
+      <div><span style="font-family:Outfit,sans-serif;font-weight:700;font-size:34px;letter-spacing:-.03em">Yearbloom</span><small>Wordmark · Outfit Bold</small></div>
+      <div><span style="font-family:Outfit,sans-serif;font-weight:600;font-size:26px;letter-spacing:-.02em">Good morning, Mira</span><small>Headlines · Outfit SemiBold</small></div>
+      <div><span style="font-family:Figtree,sans-serif;font-weight:600;font-size:20px">2 of 6 habits done</span><small>Labels · Figtree SemiBold</small></div>
+      <div><span style="font-family:Figtree,sans-serif;font-size:17px">Type anything to add it</span><small>Body · Figtree Regular</small></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="website"><div class="wrap">
+  <p class="label rv">06 · Website</p>
+  <h2 class="rv">A garden that grows <em>as you scroll.</em></h2>
+  <div class="two">
+    <p class="big rv">The website tells the story in one scroll: a 3D garden grows from January to December, then you try the type-anything box, fill the water glass and drop coins into a savings pot, right on the page.</p>
+    <div class="rv"><a class="btn yb mag" href="../yearbloom/" target="_blank" rel="noopener"><span>Visit the website</span><i>→</i></a>
+      <ul class="list"><li>3D garden, Jan to Dec</li><li>Try the quick-add box</li><li>Tap the water glass</li><li>Fill a savings pot</li><li>Birthdays with gift notes</li><li>Calendar connections</li></ul></div>
+  </div>
+  <div class="site">
+    <a class="d rv" href="../yearbloom/" target="_blank" rel="noopener"><img src="../assets/work/yearbloom-desktop.jpg" alt="Yearbloom website on desktop" loading="lazy"></a>
+    <a class="m rv" href="../yearbloom/" target="_blank" rel="noopener" style="transition-delay:.1s"><img src="../assets/work/yearbloom-mobile.jpg" alt="Yearbloom website on a phone" loading="lazy"></a>
+  </div>
+</div></section>
+
+<section class="sec" id="product"><div class="wrap">
+  <p class="label rv">07 · Planner</p>
+  <h2 class="rv">Something you want to open <em>every day.</em></h2>
+  <div class="two">
+    <p class="big rv">A pastel, glossy dashboard instead of plain boxes. Sign in, answer five short setup questions, and the planner opens on Today: the three things that matter, what is next, and a garden that grows with everything you finish.</p>
+    <div class="rv"><a class="btn yb mag" href="../yearbloom/demo/" target="_blank" rel="noopener"><span>Try the demo</span><i>→</i></a>
+      <ul class="list"><li>Five-step setup</li><li>Top 3 for today</li><li>Goals and life wheel</li><li>Health and habits</li><li>Money and savings pots</li><li>Birthdays and calendar</li></ul></div>
+  </div>
+  <div class="shots">
+    <figure class="rv"><img src="../yearbloom/screen-today.webp" alt="Yearbloom Today page" loading="lazy"><figcaption><b>Today</b>Your day at a glance, with the year's calendar on the desk.</figcaption></figure>
+    <figure class="rv" style="transition-delay:.06s"><img src="../yearbloom/screen-goals.webp" alt="Yearbloom Goals page" loading="lazy"><figcaption><b>Goals</b>One big goal, broken into steps you can tick.</figcaption></figure>
+    <figure class="rv" style="transition-delay:.12s"><img src="../yearbloom/screen-health.webp" alt="Yearbloom Health page" loading="lazy"><figcaption><b>Health</b>Habits, sleep and water in one view.</figcaption></figure>
+    <figure class="rv"><img src="../yearbloom/screen-money.webp" alt="Yearbloom Money page" loading="lazy"><figcaption><b>Money</b>Spending and savings pots with a name, like Japan trip.</figcaption></figure>
+    <figure class="rv" style="transition-delay:.06s"><img src="../yearbloom/screen-calendar.webp" alt="Yearbloom Calendar page" loading="lazy"><figcaption><b>Calendar</b>Drag plans onto days, with local holidays included.</figcaption></figure>
+    <figure class="rv" style="transition-delay:.12s"><img src="../yearbloom/screen-birthdays.webp" alt="Yearbloom Birthdays page" loading="lazy"><figcaption><b>Birthdays</b>Every birthday comes back with time to plan a gift.</figcaption></figure>
+  </div>
+  <p class="mute" style="font-size:14px;margin-top:24px">The demo is filled with a sample year for a fictional person, Mira. Names and numbers are samples.</p>
+</div></section>
+
+<section class="sec" id="next"><div class="wrap">
+  <p class="label rv">08 · Coming next</p>
+  <h2 class="rv">The rest of the journey, <em>in progress.</em></h2>
+  <div class="nextUp">
+    <div class="rv"><span>In progress</span><div><h3>Phone app</h3><p>Yearbloom on your phone, with the same account, installable on the home screen.</p></div></div>
+    <div class="rv" style="transition-delay:.08s"><span>Planned</span><div><h3>Launch campaign</h3><p>Social posts and ads for the new year.</p></div></div>
+  </div>
+  <a class="nextProj" href="pet-r-pals.html"><div><small>Next project</small><b>Pet R Pals</b></div><span class="arr">→</span></a>
+</div></section>
+<div class="cur" id="cur"></div>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),$=id=>document.getElementById(id);
+  let lenis=null;if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true})}
+  const go=t=>lenis?lenis.scrollTo(t,{duration:1.4,offset:-60}):t.scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();go(t);history.replaceState(null,'',a.getAttribute('href'))}}));
+  /* curtain, then reveal */
+  const cur=$('curtain');const start=()=>{document.body.classList.add('ready');if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>go(t),900)}};
+  if(reduce){cur.remove();start()}else{setTimeout(()=>{cur.classList.add('out');setTimeout(start,200);setTimeout(()=>cur.remove(),1100)},750)}
+
+  /* reveals */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv,.scenes figure').forEach(el=>io.observe(el));
+  /* logo build: leaves fade in on the middle tile, then glide */
+  /* magnetic buttons + cursor */
+  const c=$('cur');
+  if(fine&&!reduce){
+    const mags=[...document.querySelectorAll('.mag')];
+    addEventListener('pointermove',e=>{let best=null,bd=1e9;
+      mags.forEach(b=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy),reach=Math.max(r.width,r.height)/2+110;b._m={dx,dy,d,reach};if(d<reach&&d<bd){bd=d;best=b}});
+      mags.forEach(b=>{if(b===best){const {dx,dy,d,reach}=b._m,pull=.22+.18*(1-d/reach);b.style.setProperty('--tx',clamp(dx*pull,-16,16).toFixed(1)+'px');b.style.setProperty('--ty',clamp(dy*pull,-16,16).toFixed(1)+'px')}else{b.style.setProperty('--tx','0px');b.style.setProperty('--ty','0px')}})});
+    let x=-80,y=-80,cx=-80,cy=-80;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;c.classList.toggle('link',!!e.target.closest('a,button'))});
+    (function f(){cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(f)})();
+  }else c.remove();
+
+  /* scroll */
+  const nav=$('nav'),prog=$('progress'),hi=$('heroImg'),toc=[...document.querySelectorAll('#toc a')],secs=toc.map(a=>document.querySelector(a.getAttribute('href')));
+  let last=0;
+  function frame(now){lenis&&lenis.raf(now);const y=lenis?lenis.scroll:scrollY,dy=y-last;last=y;const vh=innerHeight;
+    prog.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
+    nav.classList.toggle('solid',y>20);if(y<200||dy<-1)nav.classList.remove('away');else if(dy>3)nav.classList.add('away');document.documentElement.style.setProperty('--navh',nav.classList.contains('away')?'0px':nav.offsetHeight+'px');
+    const r=hi.parentNode.getBoundingClientRect();hi.style.setProperty('--py',(clamp((vh-r.top)/(vh+r.height))*-14)+'%');
+    let on=-1;secs.forEach((s,k)=>{const b=s.getBoundingClientRect();if(b.top<vh*.4&&b.bottom>vh*.4)on=k});toc.forEach((a,k)=>a.classList.toggle('on',k===on));
+    requestAnimationFrame(frame)}
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
