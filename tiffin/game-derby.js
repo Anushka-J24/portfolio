@@ -1,0 +1,63 @@
+// A pointing hand that shows the move until the player has made it once.
+function makeHand() {
+  const c = document.createElement('canvas'); c.width = c.height = 160; const x = c.getContext('2d'), rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, r); };
+  const parts = () => { rr(58, 10, 34, 96, 17); x.fill(); rr(46, 72, 82, 74, 30); x.fill(); x.save(); x.translate(44, 104); x.rotate(-.6); rr(-14, -16, 30, 54, 15); x.fill(); x.restore(); };
+  x.lineJoin = 'round'; x.fillStyle = '#2a1206'; for (let i = 0; i < 16; i++) { x.save(); x.translate(Math.cos(i * .3927) * 7, Math.sin(i * .3927) * 7); parts(); x.restore(); } x.fillStyle = '#fff'; parts();
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true, fog: false })); s.center.set(.47, .92); s.renderOrder = 9; s.scale.setScalar(1.5); s.visible = false; return s;
+}
+const learned = (id, set) => { const l = saved.d.learn || (saved.d.learn = {}); if (set && !l[id]) { l[id] = 1; saved.save(); } return !!l[id]; };
+
+// Button Derby: pull back, let go, knock the other buttons off the table.
+function makeDerby(sfx) {
+  const root = G(), S = { root, id: 'derby', py: .2, on: false, done: false, time: 0, two: false, turn: 0 }, HW = 2.75, HL = 3.75, BRD = .56, STEP = 1 / 240, MAX = 15, PULL = 1.7;
+  let B = [], pins = [], pick = null, from = null, aim = null, dots = [], ghost, halo, band, hand, demo = 0, fresh = false, moving = false, acc = 0, wait = 0, think = null, plan = null, sparks = [], kb = { i: 0, a: -PI / 2, p: 9, on: false };
+  const button = (c, x, z, t) => { const g = G(), b = G(); g.add(b); put(b, cyl(BRD, BRD * .96, .22, 56), c, 0, .11, 0); put(b, ring(BRD - .07, .08), c, 0, .22, 0, PI / 2); for (const a of [-1, 1]) for (const d of [-1, 1]) put(b, cyl(.07, .07, .03, 18), '#2a1206', a * .15, .22, d * .15); g.position.set(x, 0, z); root.add(g); return { x, z, px: x, pz: z, vx: 0, vz: 0, t, g, b, out: false, fall: 0, sq: 0 }; };
+  const flat = (m, o = 1) => new THREE.MeshBasicMaterial({ color: m, transparent: o < 1, opacity: o });
+  S.load = () => {
+    root.clear(); S.done = false; S.time = 0; S.turn = 0; moving = false; acc = wait = demo = 0; think = plan = pick = aim = null; kb.on = false; sparks = []; const r = rng(dayKey() + 'derby');
+    put(root, box3(HW * 2 + .5, .5, HL * 2 + .5, .55), '#5a2a10', 0, -.27, 0); put(root, box3(HW * 2, .3, HL * 2, .4), '#1d7a5a', 0, -.13, 0); put(root, box(HW * 2 - .5, .015, .05, .006), '#fff', 0, .025, 0);
+    const k = 1.15 + r() * .6, q = r() * 1.1; pins = [[-k, -q], [k, q]].map(([x, z]) => { put(root, lathe([[0, 0], [.36, 0], [.36, .1], [.2, .16], [.2, .56], [.36, .62], [.36, .72], [0, .72]]), '#ffe8bd', x, .02, z); put(root, cyl(.29, .29, .36, 40), r() < .5 ? '#d92b1c' : '#2446d8', x, .38, z); return { x, z, r: .36 }; });
+    B = []; [[-1.55, 2.5], [0, 2.85], [1.55, 2.5]].forEach(([x, z]) => { B.push(button('#ffa50f', x, z, 0)); B.push(button('#ff6f9f', -x, -z, 1)); });
+    halo = [0, 1, 2].map(() => { const h = put(root, ring(BRD + .13, .05), flat('#fff'), 0, .05, 0, PI / 2); h.castShadow = false; h.visible = false; return h; });
+    dots = Array.from({ length: 14 }, () => { const d = put(root, ball(.085, 14), flat('#fff'), 0, .3, 0); d.castShadow = false; d.visible = false; return d; });
+    ghost = put(root, ring(BRD, .045), flat('#fff'), 0, .2, 0, PI / 2); ghost.castShadow = ghost.visible = false; band = put(root, new THREE.CylinderGeometry(.07, .07, 1, 14), flat('#2a1206'), 0, .3, 0); band.castShadow = band.visible = false;
+    hand = makeHand(); hand.scale.setScalar(1.35); root.add(hand);
+  };
+  S.cam = (W, H, c) => { const a = W / H, f = Math.tan(PI / 10), d = Math.max(9.9 / 2 / f, 7.3 / 2 / f / a) * .98; c.fov = 36; c.position.set(0, d * .93, d * .36); c.lookAt(0, 0, .25); };
+  // One tiny step of the table: glide, posts, edges and button against button.
+  const advance = (L, dt, hit) => {
+    let live = false; for (const b of L) { if (b.out) continue; const s = Math.hypot(b.vx, b.vz); if (s > 0) { const n = Math.max(0, s - (2.6 + 1.15 * s) * dt); b.vx *= n / s; b.vz *= n / s; b.x += b.vx * dt; b.z += b.vz * dt; if (n > 0) live = true; } for (const p of pins) { const dx = b.x - p.x, dz = b.z - p.z, d = Math.hypot(dx, dz) || .001, m = BRD + p.r; if (d < m) { const nx = dx / d, nz = dz / d, v = b.vx * nx + b.vz * nz; b.x = p.x + nx * m; b.z = p.z + nz * m; if (v < 0) { b.vx -= 1.75 * v * nx; b.vz -= 1.75 * v * nz; hit && hit(-v, b, null, p.x + nx * p.r, p.z + nz * p.r); } } } if (Math.abs(b.x) > HW + .08 || Math.abs(b.z) > HL + .08) b.out = true; }
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (a.out || b.out) continue; let nx = b.x - a.x, nz = b.z - a.z; const d = Math.hypot(nx, nz) || .001; if (d >= BRD * 2) continue; nx /= d; nz /= d; const o = (BRD * 2 - d) / 2; a.x -= nx * o; a.z -= nz * o; b.x += nx * o; b.z += nz * o; const v = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (v < 0) { const J = .97 * v; a.vx += J * nx; a.vz += J * nz; b.vx -= J * nx; b.vz -= J * nz; hit && hit(-v, a, b, a.x + nx * BRD, a.z + nz * BRD); live = true; } } return live;
+  };
+  const copy = () => B.map(b => ({ x: b.x, z: b.z, vx: 0, vz: 0, t: b.t, out: b.out }));
+  function* search(team, slop) { let top = null; for (const m of B) for (const f of B) { if (m.out || f.out || m.t !== team || f.t === team) continue; for (let k = 0; k < 5; k++) { const a = Math.atan2(f.z - m.z, f.x - m.x) + (k - 2) * .075, p = 9 + k * 7 % 5, L = copy(), q = L[B.indexOf(m)]; q.vx = Math.cos(a) * p; q.vz = Math.sin(a) * p; for (let i = 0; i < 260 && advance(L, 1 / 110); i++); let s = 0; L.forEach((b, i) => { if (!B[i].out) s += (b.t === team ? -1 : 1) * (b.out ? 5 : Math.max(Math.abs(b.x) / HW, Math.abs(b.z) / HL)); }); if (!top || s > top.s) top = { s, m, a, p }; yield null; } } if (top) { top.a += (Math.random() - .5) * slop; top.p *= 1 + (Math.random() - .5) * slop * .5; } return top; }
+  S.best = (team, slop) => { const g = search(team, slop); let r; while (!(r = g.next()).done); return r.value; };
+  const clear = () => { dots.forEach(d => d.visible = false); ghost.visible = band.visible = false; };
+  S.flick = (b, a, p) => { b.vx = Math.cos(a) * p; b.vz = Math.sin(a) * p; b.b.position.set(0, 0, 0); moving = true; sfx.note(240, .14, .1 + p * .008, 'triangle', 0, 420 + p * 20); clear(); pick = aim = null; };
+  const mine = () => !moving && !S.done && S.on && (S.two || S.turn === 0);
+  // Draws where the button will go: dots along the path, a ring where it first touches something or stops.
+  const show = (b, a, p, x, z) => {
+    const L = copy(), q = L[B.indexOf(b)]; q.vx = Math.cos(a) * p; q.vz = Math.sin(a) * p; let n = 0, stop = false, run = 0, lx = q.x, lz = q.z; const pts = []; while (n++ < 500 && !stop && advance(L, 1 / 120, () => { stop = true; }) && !q.out) { run += Math.hypot(q.x - lx, q.z - lz); lx = q.x; lz = q.z; if (run > .42) { run = 0; pts.push([lx, lz]); } }
+    dots.forEach((d, i) => { const k = pts[i]; d.visible = !!k && Math.hypot(k[0] - b.x, k[1] - b.z) > BRD + .05; if (k) d.position.set(k[0], .3, k[1]); }); ghost.visible = !q.out; ghost.position.set(lx, .2, lz);
+    const w = p / MAX, pull = w * .34; b.b.position.set(-Math.cos(a) * pull, 0, -Math.sin(a) * pull); if (x != null) { const X = b.x - Math.cos(a) * (BRD + .1 + w * PULL * .8), Z = b.z - Math.sin(a) * (BRD + .1 + w * PULL * .8), cx = b.x + b.b.position.x - Math.cos(a) * BRD * .9, cz = b.z + b.b.position.z - Math.sin(a) * BRD * .9, l = Math.hypot(X - cx, Z - cz); band.visible = true; band.position.set((X + cx) / 2, .16, (Z + cz) / 2); band.scale.set(1.5 - w * .7, l, 1.5 - w * .7); band.quaternion.setFromUnitVectors(new V3(0, 1, 0), new V3(X - cx, 0, Z - cz).normalize()); }
+  };
+  const drag = (x, z) => { const dx = from[0] - x, dz = from[1] - z, l = Math.hypot(dx, dz); return l > .16 ? { a: Math.atan2(dz, dx), p: 2.5 + Math.min(1, (l - .16) / PULL) * (MAX - 2.5) } : null; };
+  // Press anywhere: the nearest of your buttons is picked up, so nobody has to hit it exactly.
+  S.pointer = (t, x, z) => { if (t === 'down' && mine()) { let d = 1e9; for (const b of B) if (!b.out && b.t === S.turn) { const q = Math.hypot(b.x - x, b.z - z); if (q < d) { d = q; pick = b; } } from = [x, z]; aim = null; demo = 0; hand.visible = false; clear(); B.forEach(b => b.b.position.set(0, 0, 0)); sfx.tick(2); } else if (t === 'move' && pick) { aim = drag(x, z); fresh = true; } else if (t === 'up' && pick) { if (aim) { S.flick(pick, aim.a, aim.p); learned('derby', true); } else { pick = null; clear(); } } };
+  S.key = (k, up) => { if (up || !mine()) return; const L = B.filter(b => !b.out && b.t === S.turn); if (!kb.on) { kb.on = true; kb.i = 0; kb.a = S.turn ? PI / 2 : -PI / 2; kb.p = 9; } if (k === 'ArrowLeft') kb.a -= .05; else if (k === 'ArrowRight') kb.a += .05; else if (k === 'ArrowUp') kb.p = Math.min(MAX, kb.p + .5); else if (k === 'ArrowDown') kb.p = Math.max(4, kb.p - .5); else if (k === 'Enter') { L[kb.i % L.length].b.position.set(0, 0, 0); kb.i++; } else if (k === ' ') { S.flick(L[kb.i % L.length], kb.a, kb.p); learned('derby', true); kb.on = false; return true; } else return; show(L[kb.i % L.length], kb.a, kb.p); return true; };
+  S.left = t => B.filter(b => b.t === t && !b.out).length;
+  const smack = (v, a, b, x, z) => { sfx.tick(v * 1.5); a.sq = Math.min(1, v / 9); if (b) b.sq = a.sq; if (v > 2.5 && sparks.length < 24) for (let i = 0; i < 6; i++) { const m = put(root, ball(.05 + v * .003, 10), flat('#fff'), x, .28, z); m.castShadow = false; const q = i * PI / 3; sparks.push({ m, t: .28, x: Math.cos(q) * (1.4 + v * .16), z: Math.sin(q) * (1.4 + v * .16) }); } };
+  const lesson = dt => { demo += dt; const b = B.find(q => q.t === 0 && !q.out && q.x === 0) || B.find(q => q.t === 0 && !q.out), k = demo % 2.6, e = k < .5 ? 0 : k < 1.5 ? 1 - Math.pow(1 - (k - .5), 3) : 1; hand.visible = true; hand.material.opacity = k < .25 ? k * 4 : k > 1.95 ? Math.max(0, 1 - (k - 1.95) * 4) : 1; hand.position.set(b.x, .3, b.z + e * .95); if (e > .06 && k < 1.8) show(b, -PI / 2, 2.5 + e * 9, 0, 0); else { clear(); b.b.position.set(0, 0, 0); } };
+  S.tick = dt => {
+    if (S.on && !S.done) S.time += dt; acc = Math.min(.1, acc + dt); let live = moving; while (acc >= STEP) { acc -= STEP; B.forEach(b => { b.px = b.x; b.pz = b.z; }); if (moving) live = advance(B, STEP, smack); } const k = acc / STEP;
+    for (const b of B) { if (b.out && b.fall < 1.2) { if (!b.fall) sfx.out(); b.fall += dt; b.x += b.vx * dt * .7; b.z += b.vz * dt * .7; b.px = b.x; b.pz = b.z; b.g.position.y = -7 * b.fall * b.fall; b.b.rotation.x += b.vz * dt * .8; b.b.rotation.z -= b.vx * dt * .8; b.g.scale.setScalar(Math.max(.01, 1 - b.fall * .75)); if (b.fall >= 1.2) b.g.visible = false; } b.g.position.x = b.px + (b.x - b.px) * k; b.g.position.z = b.pz + (b.z - b.pz) * k; b.sq = Math.max(0, b.sq - dt * 5); const q = Math.sin(b.sq * PI) * .16; if (!b.out) b.g.scale.set(1 + q, 1 - q, 1 + q); }
+    sparks = sparks.filter(s => { s.t -= dt; s.m.position.x += s.x * dt; s.m.position.z += s.z * dt; s.m.scale.setScalar(Math.max(.01, s.t / .28)); if (s.t <= 0) root.remove(s.m); return s.t > 0; });
+    if (pick && fresh) { fresh = false; if (aim) show(pick, aim.a, aim.p, 0, 0); else { clear(); pick.b.position.set(0, 0, 0); } }
+    const ready = mine(), own = B.filter(b => !b.out && b.t === S.turn); halo.forEach((h, i) => { const b = own[i]; h.visible = ready && !!b && (!pick || pick === b); if (h.visible) { h.position.set(b.x, .05, b.z); h.scale.setScalar(pick === b ? 1.05 : 1 + Math.sin(S.time * 4) * .045); } });
+    if (!S.on || S.done) { hand.visible = false; return; } if (moving && !live) { moving = false; const a = S.left(0), b = S.left(1); if (!a || !b) { S.done = true; S.won = a > 0; S.won || S.two ? sfx.win() : sfx.no(); setTimeout(() => S.on && (S.won || S.two ? S.onWin && S.onWin() : S.onLose && S.onLose()), 700); return; } S.turn = 1 - S.turn; wait = .35; }
+    if (ready && !pick && !kb.on && !learned('derby')) lesson(dt); else if (hand.visible) { hand.visible = false; if (!pick) clear(); }
+    // The computer thinks a little each frame, then shows its aim before it flicks.
+    if (!moving && !S.two && S.turn === 1) { if (plan) { wait -= dt; const e = Math.min(1, (.75 - wait) / .5); if (e > .05) show(plan.m, plan.a, Math.max(2.5, plan.p * e), 0, 0); if (wait < 0) { const p = plan; plan = null; S.flick(p.m, p.a, Math.min(MAX, p.p)); } } else { think = think || search(1, .42); for (let i = 0; i < 4 && think; i++) { const r = think.next(); if (r.done) { think = null; plan = r.value; wait = .75; } } } }
+  };
+  return S;
+}

@@ -70,31 +70,13 @@ window.ACovers = function (key) {
   const hal = realCover('hr', '#0B1F3F', '#1C3F73', '#071429', '#F5F1E8', '#0B1F3F', 'halden', 'Halden Estates · homepage', 'Homepage ready', '#C9A35B', 'Halden Estates', '#F5F1E8');
   const plan = realCover('pl', '#EFE7FB', '#F9DCEB', '#33235C', '#FFFFFF', '#33235C', 'yearbloom', 'anushka-j24.github.io/portfolio/yearbloom', 'Live website', '#7BE0A0', 'Yearbloom');
 
-  /* ---------- Travel brand (name to come) ---------- */
-  const tink = '#2A2732', coral = '#E2725B';
-  const day = (i, t, s, c) => { const y = 316 + i * 104; return `<circle cx="992" cy="${y}" r="9" fill="${coral}"/>${T(1018, y - 4, 14, 700, coral, 'DAY 0' + (i + 1), 'letter-spacing="1.5"')}${T(1018, y + 22, 21, 700, tink, t)}${T(1018, y + 46, 15, 500, '#8D8693', s)}<rect x="1300" y="${y - 30}" width="96" height="72" rx="14" fill="${c}"/>`; };
-  const trav = svg(`<defs><linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCE3C8"/><stop offset=".55" stop-color="#F6A983"/><stop offset="1" stop-color="#E9806A"/></linearGradient>
-    <linearGradient id="ts${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5C8C"/><stop offset="1" stop-color="#22355A"/></linearGradient>${sh('tf' + k, '#5A2A2A', .3)}</defs>
-    <rect width="1600" height="1000" fill="url(#tg${k})"/><circle cx="560" cy="600" r="150" fill="#FFF1DC" opacity=".92"/>
-    <path d="M0 640L140 520L250 590L400 450L560 600L700 500L860 640Z" fill="#C8665A" opacity=".85"/><path d="M0 660L180 580L330 640L520 540L700 660L860 600L1000 660Z" fill="#8E4A5A"/>
-    <rect y="650" width="1600" height="350" fill="url(#ts${k})"/>
-    <rect x="480" y="680" width="160" height="6" rx="3" fill="#FFE2BF" opacity=".7"/><rect x="510" y="712" width="100" height="5" rx="2.5" fill="#FFE2BF" opacity=".5"/><rect x="530" y="740" width="60" height="4" rx="2" fill="#FFE2BF" opacity=".35"/>
-    <path d="M160 840q120-70 240-20t260 -30" fill="none" stroke="#FFE2BF" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" opacity=".8"/><circle cx="160" cy="840" r="10" fill="#FFE2BF"/><circle cx="660" cy="790" r="10" fill="#FFE2BF"/>
-    <g font-family="Inter Tight,sans-serif">
-    
-    ${T(120, 300, 76, 400, '#fff', 'Seven slow', 'font-family="Instrument Serif,serif" font-style="italic"')}${T(120, 380, 76, 400, '#fff', 'days in Japan.', 'font-family="Instrument Serif,serif" font-style="italic"')}
-    <g filter="url(#tf${k})"><rect x="940" y="120" width="500" height="760" rx="30" fill="#FFFBF5"/></g>
-    ${T(976, 196, 34, 800, tink, 'Japan in 7 days', 'letter-spacing="-1"')}${T(976, 228, 16, 500, '#8D8693', 'Tokyo · Kyoto · Nara · Spring 2027')}
-    <rect x="991" y="320" width="2" height="450" fill="#F1D9CF"/>
-    ${day(0, 'Arrive in Tokyo', 'Shibuya at night', '#F6C3A8')}${day(1, 'Old Tokyo', 'Asakusa and a river cruise', '#B9C9E6')}${day(2, 'Train to Kyoto', 'Gion and lantern streets', '#F2B9B0')}${day(3, 'Bamboo and tea', 'Arashiyama, tea ceremony', '#C8D9B9')}${day(4, 'Deer in Nara', 'Day trip by train', '#F5D7A1')}
-    <rect x="120" y="852" width="196" height="50" rx="25" fill="${tink}"/><circle cx="148" cy="877" r="7" fill="#F6C36B"/>${T(166, 883, 17, 700, '#fff', 'Coming soon')}
-    <rect x="976" y="806" width="428" height="50" rx="25" fill="${tink}"/>${T(1190, 838, 16, 700, '#fff', 'Book this trip', 'text-anchor="middle"')}
-    </g>`);
+  /* ---------- Tiffin ---------- */
+  const tif = realCover('tf', '#A9E4DC', '#C4E8A8', '#2A1206', '#FFF3D2', '#2A1206', 'tiffin', 'anushka-j24.github.io/portfolio/tiffin', 'Live website', '#7BE0A0', 'Tiffin');
 
   return [
     { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live website and app · Social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop and app' },
     { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand identity · Floor plans · 3D home picker and walkthroughs · Website', svg: hal, bg: '#0B1F3F', cs: 'work/halden.html', pill: 'Case study · 3D home tours' },
     { name: 'Yearbloom', kind: 'Year planner app, India and global', tags: 'Positioning · Brand identity · Live website and planner demo · Phone app in progress', svg: plan, bg: '#EFE7FB', url: 'yearbloom/', cs: 'work/yearbloom.html', pill: 'Case study · live site and demo' },
-    { name: 'Travel brand', kind: 'Itineraries made for you · coming soon', tags: 'Brand · Website · Social', svg: trav, bg: '#F6B08E', pill: 'Coming soon', soon: true }
+    { name: 'Tiffin', kind: 'Daily games, website and app', tags: 'Positioning · Brand identity · Six original games · Live website and app', svg: tif, bg: '#A9E4DC', url: 'tiffin/', cs: 'work/tiffin.html', pill: 'Case study · live site and app' }
   ];
 };

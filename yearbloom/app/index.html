@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Yearbloom app</title>
+<meta name="description" content="Try the Yearbloom planner app: a clickable phone preview filled with a sample year.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#d8c9fb;color:#33235c;font:18px/1.5 Figtree,system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}
+main{display:grid;grid-template-columns:auto minmax(0,400px);gap:clamp(36px,7vw,110px);align-items:center;padding:0 32px}
+#slot{width:calc(418px*var(--s,1));height:calc(872px*var(--s,1))}#phone{width:418px;height:872px;padding:14px;border-radius:66px;background:linear-gradient(150deg,#4d3a86,#241a4c 40%,#3a2b6e);box-shadow:inset 0 0 0 2px #8a76c9,inset 0 0 0 5px #1b133a,0 60px 80px -40px rgba(60,30,130,.75);transform:scale(var(--s,1));transform-origin:0 0}
+iframe{display:block;width:390px;height:844px;border:0;border-radius:52px;background:#e6d6ff}
+aside img{width:230px;margin-bottom:34px}h1{font:600 clamp(34px,3.6vw,52px)/1.05 Outfit,sans-serif;letter-spacing:-.025em;margin:0 0 22px}ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}b{font-weight:600}
+@media(max-width:900px){main{grid-template-columns:auto;padding:0}aside{display:none}}
+.bare{display:block}.bare main{display:block;padding:0}.bare #slot,.bare #phone,.bare iframe{width:100vw;height:100dvh;padding:0;border-radius:0;transform:none;box-shadow:none}
+</style></head><body><main><div id="slot"><div id="phone"><iframe name="phone" src="../demo/index.html" title="Yearbloom app" allow="fullscreen"></iframe></div></div>
+<aside><img src="logo.svg" alt="Yearbloom"><h1>Your year, in your pocket</h1><ul><li><b>Press Sign in</b> to open Mira's planner.</li><li><b>Tap the plus</b> and type what you want to remember.</li><li><b>Flick a plan</b> right to finish it, left to remove it.</li><li><b>Tap the water drop</b> each time you drink.</li><li><b>Open Life</b> for goals, health, money and birthdays.</li></ul></aside></main>
+<script>{const f=()=>{const b=matchMedia('(pointer:coarse)').matches&&innerWidth<560;document.body.classList.toggle('bare',b);document.documentElement.style.setProperty('--s',Math.min(1,(innerHeight-28)/872,(innerWidth-24)/418))};f();if(document.body.classList.contains('bare'))document.querySelector('iframe').name='';addEventListener('resize',f)}</script></body></html>
