@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pet R Pals banner: 3 animation options</title>
+<style>
+body{margin:0;font-family:Inter Tight,system-ui,sans-serif;background:#fff;color:#111}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 24px 80px}
+h1{font-size:28px;font-weight:600;margin:0 0 6px}p.lead{color:#666;margin:0 0 40px}
+.ex{margin-bottom:64px}.ex h2{font-size:20px;margin:0 0 4px}.ex p{color:#666;margin:0 0 16px;font-size:15px}
+.card{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:#eee}
+.card .in{position:absolute;inset:0}.card .in svg{width:100%;height:100%;display:block}
+.mywork{position:absolute;left:2.4%;top:4%;z-index:3;display:flex;gap:8px;align-items:center;background:#111;color:#fff;border-radius:99px;padding:6px 14px 6px 6px;font-size:14px}
+.mywork b{background:#fff;color:#111;border-radius:99px;padding:4px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+/* A: in the strip under the screens */
+.vA .pk-pet .play{right:auto;left:44%;height:18%;bottom:0}
+/* B: same place, plays only when you hover or scroll to it */
+.vB .pk-pet .play{right:auto;left:44%;height:18%;bottom:0}
+.vB .hint{position:absolute;right:3%;top:4.5%;z-index:3;font-size:13px;color:#304F50;background:#fff;border-radius:99px;padding:6px 12px}
+/* C: sitting on top of the laptop */
+.vC .pk{overflow:visible}
+.vC .pk-pet .play{right:auto;left:37%;bottom:85.6%;height:19%;transform:none!important;animation:none!important;filter:drop-shadow(0 10px 12px rgba(30,50,40,.22)) drop-shadow(0 2px 2px rgba(30,50,40,.18))}
+.vC .pk-pet .shadow{display:none}
+.vC .ledge{position:absolute;left:36%;width:27%;bottom:84.6%;height:3.2%;z-index:1;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(20,40,30,.38),rgba(20,40,30,0) 70%);filter:blur(3px);animation:ledge 2.8s ease-in-out infinite}
+@keyframes ledge{0%,100%{transform:scaleX(.9);opacity:.75}8%,86%{transform:scaleX(1);opacity:1}}
+.vC .rim{position:absolute;left:10.4%;width:53.4%;bottom:85.9%;height:.35%;z-index:1;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 45%,rgba(255,255,255,.95) 55%,transparent);opacity:.8}
+.vC .sheen{position:absolute;left:37%;width:30%;bottom:85.6%;height:19%;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) no-repeat;background-size:40% 100%;mix-blend-mode:soft-light;animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{0%,60%{background-position:-60% 0}100%{background-position:200% 0}}
+</style></head><body><div class="wrap">
+<h1>Pet R Pals banner, three ways</h1>
+<p class="lead">The banner is exactly the one on your site now. Only the animation changes.</p>
+<div class="ex"><h2>A · Under the screens</h2><p>Milo and Luna play catch in the empty strip below the laptop and phone. They loop gently.</p><div class="card vA on" id="a"></div></div>
+<div class="ex"><h2>B · Only when you arrive</h2><p>Same spot, but they pop up once when the banner comes into view (or on hover), play for a few seconds, then duck away.</p><div class="card vB" id="b"><span class="hint">Hover me</span></div></div>
+<div class="ex"><h2>C · Sitting on the laptop (polished)</h2><p>Soft shadows under them on the laptop edge, glossy highlights on the fur and ball, a light rim along the laptop top and a gentle shine sweep.</p><div class="card vC on" id="c"></div></div>
+</div>
+<script src="js/covers.js"></script><script src="js/peeks.js"></script>
+<script>
+const P=ACovers('x').find(p=>p.name==='Pet R Pals');
+['a','b','c'].forEach((id,i)=>{const el=document.getElementById(id);el.insertAdjacentHTML('afterbegin',`<div class="in">${ACovers('k'+i).find(p=>p.name==='Pet R Pals').svg}</div>${APeeks('Pet R Pals')}${id==='c'?'<div class="ledge"></div><div class="rim"></div><div class="sheen"></div>':''}<span class="mywork"><b>My work</b>01 / 04 · Pet R Pals</span>`)});
+const b=document.getElementById('b');let t;
+const play=()=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(t);t=setTimeout(()=>b.classList.remove('on'),6000)};
+b.addEventListener('mouseenter',play);
+new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&play()),{threshold:.6}).observe(b);
+</script></body></html>
