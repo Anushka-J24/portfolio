@@ -14,7 +14,7 @@ export const paint=(el,html,live=true)=>{const t=document.createElement('templat
 const run=new WeakMap();
 export const roll=(el,to,show)=>{const s=run.get(el);if(s&&s.to===to){el.textContent=s.now===to?show(to):el.textContent;return}const from=s?s.now:to;if(s)cancelAnimationFrame(s.f);const o={to,now:from};run.set(el,o);if(from===to||still()||el.offsetParent===null){o.now=to;el.textContent=show(to);return}const t0=performance.now(),go=t=>{const p=Math.max(0,Math.min(1,(t-t0)/650)),e=1-(1-p)**3;o.now=p<1?from+(to-from)*e:to;el.textContent=show(o.now);if(p<1)o.f=requestAnimationFrame(go)};o.f=requestAnimationFrame(go)};
 /* a page arrives one card after another */
-export const arrive=list=>{if(still())return;list.forEach((n,i)=>n.animate([{opacity:0,transform:'translateY(18px) scale(.985)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i,6)*55,easing:OUT,fill:'backwards'}))};
+export const arrive=list=>{if(still())return;const dx=+document.body.dataset.dx||0;list.forEach((n,i)=>n.animate([{opacity:0,transform:dx?`translateX(${dx}px)`:'translateY(18px) scale(.985)'},{opacity:1,transform:'none'}],{duration:560,delay:Math.min(i,6)*55,easing:OUT,fill:'backwards'}))};
 /* the highlight in the menu slides to the page you open */
 export const slide=(pill,to)=>{if(!to||!to.offsetWidth){pill.style.opacity=0;return}const first=pill.style.opacity!=='1';if(first)pill.style.transition='none';Object.assign(pill.style,{opacity:1,width:to.offsetWidth+'px',height:to.offsetHeight+'px',transform:`translate(${to.offsetLeft}px,${to.offsetTop}px)`});if(first){pill.offsetWidth;pill.style.transition=''}};
 /* a few sparks when something is finished */
