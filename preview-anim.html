@@ -327,7 +327,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 <script src="vendor/lenis.min.js"></script>
 <script src="js/screens.js"></script>
 <script src="js/covers.js"></script>
-<script src="js/stickers.js"></script>
+<script src="js/peeks.js"></script>
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
@@ -352,7 +352,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 
   /* showreel of the four projects */
   const P=ACovers('h'),G=ACovers('g'),panel=$('panel'),segs=$('segs'),capT=$('capT'),capW=$('capW');
-  panel.innerHTML=P.map((p,i)=>`<div class="slide"><div class="in">${p.svg}</div>${AStickers(p.name)}<span class="mywork"><b>My work</b>0${i+1} / 0${P.length} · ${p.name}</span></div>`).join('');
+  panel.innerHTML=P.map((p,i)=>`<div class="slide"><div class="in">${p.svg}</div>${APeeks(p.name)}<span class="mywork"><b>My work</b>0${i+1} / 0${P.length} · ${p.name}</span></div>`).join('');
   segs.innerHTML=P.map(()=>'<i><b></b></i>').join('');
   const slides=[...panel.children],segI=[...segs.children];let cur=-1,slideT=0;const DUR=4200;
   function nextSlide(i){
@@ -363,9 +363,10 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 
   /* projects gallery */
   const prow=$('prow');
-  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><span class="mine${p.soon?' soon':''}"><b>My work</b>0${i+1} · ${p.name}</span><div class="in">${p.svg}</div>${AStickers(p.name)}</div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':p.ready?' ready':p.soon?' soon':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
+  prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><span class="mine${p.soon?' soon':''}"><b>My work</b>0${i+1} · ${p.name}</span><div class="in">${p.svg}</div>${APeeks(p.name)}</div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':p.ready?' ready':p.soon?' soon':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
     `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands, social and ads</p></div></div></a>`;
-  const pjs=[...prow.querySelectorAll('.pj')],pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
+  const pjs=[...prow.querySelectorAll('.pj')];{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.35});pjs.forEach(x=>io.observe(x))}
+  const pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
 
   /* marquee */
   const words=['Websites','<em>Apps</em>','Brands','<em>Social</em>','Performance'];
