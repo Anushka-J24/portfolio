@@ -23,9 +23,26 @@ h1{font-size:28px;font-weight:600;margin:0 0 6px}p.lead{color:#666;margin:0 0 40
 .vC .rim{position:absolute;left:10.4%;width:53.4%;bottom:85.9%;height:.35%;z-index:1;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95) 45%,rgba(255,255,255,.95) 55%,transparent);opacity:.8}
 .vC .sheen{position:absolute;left:37%;width:30%;bottom:85.6%;height:19%;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%) no-repeat;background-size:40% 100%;mix-blend-mode:soft-light;animation:sheen 5s ease-in-out infinite}
 @keyframes sheen{0%,60%{background-position:-60% 0}100%{background-position:200% 0}}
+
+/* D: real packs on the laptop */
+.vD .shelf{position:absolute;inset:0;z-index:2;pointer-events:none}
+.vD .it{position:absolute;bottom:85.95%;transform-origin:50% 100%;opacity:0;transform:translateY(30%) scale(.96)}
+.vD.on .it{animation:itIn 1.1s cubic-bezier(.2,1,.3,1) forwards;animation-delay:var(--d)}
+@keyframes itIn{to{opacity:1;transform:none}}
+.vD .it .f{position:relative;height:100%;animation:itFloat 6s ease-in-out infinite;animation-delay:calc(var(--d) * 3)}
+@keyframes itFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7%)}}
+.vD .it img{height:100%;width:auto;display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 14px 18px rgba(20,40,30,.18))}
+.vD .it .gl{position:absolute;inset:0;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:itGl 7s ease-in-out infinite;animation-delay:calc(1.6s + var(--d))}
+@keyframes itGl{0%,70%{background-position:150% 0}100%{background-position:-60% 0}}
+.vD .it .sh{position:absolute;left:8%;right:8%;bottom:-3%;height:7%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(15,30,25,.42),transparent 72%);filter:blur(2px);animation:itSh 6s ease-in-out infinite;animation-delay:calc(var(--d) * 3)}
+@keyframes itSh{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.6}}
+.vD .it{transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
+.vD:hover .it{transform:translateY(-6%) rotate(var(--r))}
+.vD .rim{position:absolute;left:7.2%;width:62%;bottom:85.95%;height:.3%;z-index:1;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 50%,transparent);opacity:.7}
 </style></head><body><div class="wrap">
 <h1>Pet R Pals banner, three ways</h1>
-<p class="lead">The banner is exactly the one on your site now. Only the animation changes.</p>
+<p class="lead">The banner is exactly the one on your site now. Only the animation changes. D is the new premium version; A to C are the earlier tries, for comparison.</p>
+<div class="ex"><h2>D · Your real packs on the laptop</h2><p>Real Pet R Pals packs from the shop, lined up on the laptop like a shelf. Soft real shadows, a slow float, a light sweep across the packs, and they lift and tilt when you hover.</p><div class="card vD" id="d"></div></div>
 <div class="ex"><h2>A · Under the screens</h2><p>Milo and Luna play catch in the empty strip below the laptop and phone. They loop gently.</p><div class="card vA on" id="a"></div></div>
 <div class="ex"><h2>B · Only when you arrive</h2><p>Same spot, but they pop up once when the banner comes into view (or on hover), play for a few seconds, then duck away.</p><div class="card vB" id="b"><span class="hint">Hover me</span></div></div>
 <div class="ex"><h2>C · Sitting on the laptop (polished)</h2><p>Soft shadows under them on the laptop edge, glossy highlights on the fur and ball, a light rim along the laptop top and a gentle shine sweep.</p><div class="card vC on" id="c"></div></div>
@@ -38,4 +55,9 @@ const b=document.getElementById('b');let t;
 const play=()=>{b.classList.remove('on');void b.offsetWidth;b.classList.add('on');clearTimeout(t);t=setTimeout(()=>b.classList.remove('on'),6000)};
 b.addEventListener('mouseenter',play);
 new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&play()),{threshold:.6}).observe(b);
+
+const items=[['harvest-bowl',40,11.5,0,'-3deg'],['cloud-wash',45.4,10.5,.12,'2deg'],['ocean-bites',48.8,9.8,.24,'-2deg'],['tug-roots',53.6,6.8,.36,'3deg'],['walk-wild',58.4,9,.48,'-2deg']];
+const d=document.getElementById('d');
+d.insertAdjacentHTML('afterbegin',`<div class="in">${ACovers('kd').find(p=>p.name==='Pet R Pals').svg}</div><div class="rim"></div><div class="shelf">${items.map(([n,l,h,dl,r])=>{const u='assets/work/peek/prp/'+n+'.webp';return `<div class="it" style="left:${l}%;height:${h}%;--d:${dl+.3}s;--r:${r};--m:url(${u})"><div class="f"><div class="sh"></div><img src="${u}" alt=""><div class="gl"></div></div></div>`}).join('')}</div><span class="mywork"><b>My work</b>01 / 04 · Pet R Pals</span>`);
+new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&d.classList.add('on')),{threshold:.4}).observe(d);
 </script></body></html>
