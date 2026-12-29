@@ -235,7 +235,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
 }
 
 /* real objects sitting on the laptop (box matches the banner art, which is cropped like background-size:cover) */
-.in{container-type:size}
+.slide .in,.pj .in{container-type:size}
 .in:has(.shelf)>svg,.shelf{position:absolute;left:50%;top:0;width:max(100cqw,160cqh);height:max(100cqh,62.5cqw);transform:translate(-50%,0)}
 .shelf{z-index:2;pointer-events:none}
 /* D: real packs on the laptop */
@@ -423,7 +423,7 @@ const SHELF=p=>SETS[p.name]?`<div class="shelf${p.name==='Halden Estates'?' navy
   /* services screens */
   const SW=1024,SH=640,K=Math.min(2,Math.max(1.25,devicePixelRatio||1));let S;
   const names=['sceneSite','sceneApp','sceneBrand','sceneSocial','scenePerf'];
-  const REAL=[['assets/work/pet-r-pals-desktop.jpg','My work · Pet R Pals shop'],['assets/work/apps-trio.webp','My work · Pet R Pals, Yearbloom and Tiffin apps'],['pet-r-pals/img/scene-food.jpg','My work · Pet R Pals packaging'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
+  const REAL=[['assets/work/websites-trio.webp','My work · Pet R Pals, Yearbloom and Halden websites'],['assets/work/apps-trio.webp','My work · Pet R Pals, Yearbloom and Tiffin apps'],['assets/work/brand-board.webp','My work · logos and packaging from all four brands'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
   REAL.forEach(r=>{if(r[0])new Image().src=r[0]});
   const setReal=i=>{const r=REAL[i],img=$('sImg'),sh=$('sShot');if(r[0]){img.src=r[0];sh.classList.add('real')}else sh.classList.remove('real');$('sMine').lastChild.textContent=r[1];$('sMine').classList.toggle('soon',!r[0])};
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{const cv=$('cStory');cv.width=SW*K;cv.height=SH*K;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);S=AScreens(c,SW,SH);S.sceneSite(1.4)});
