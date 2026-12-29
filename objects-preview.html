@@ -26,21 +26,32 @@ h1{font-size:28px;font-weight:600;margin:0 0 6px}p.lead{color:#666;margin:0 0 40
 .card .it{transition:transform .6s cubic-bezier(.2,1.4,.4,1)}
 .card:hover .it{transform:translateY(-6%) rotate(var(--r))}
 .card .rim{position:absolute;left:7.2%;width:62%;bottom:85.95%;height:.3%;z-index:1;border-radius:99px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9) 50%,transparent);opacity:.7}
+
+.it.b .f{animation:itBounce 1.6s cubic-bezier(.3,0,.5,1) infinite;animation-delay:calc(var(--d) * 2)}
+@keyframes itBounce{0%,100%{transform:translateY(0) scaleY(.94)}10%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-55%)}90%{transform:translateY(0) scaleY(1)}}
+.it.b .sh{animation:itBsh 1.6s cubic-bezier(.3,0,.5,1) infinite;animation-delay:calc(var(--d) * 2)}
+@keyframes itBsh{0%,10%,90%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.5);opacity:.4}}
+.ybc .pk-yb .fl{bottom:85.7%}
+.ybc .pk-yb svg{filter:drop-shadow(0 6px 8px rgba(80,40,120,.22)) drop-shadow(0 1px 1px rgba(0,0,0,.12))}
+.ybc .pk{z-index:2}
 </style></head><body><div class="wrap">
 <h1>Real objects on the laptop</h1>
 <p class="lead">Each banner is exactly the one on your site now. Hover a banner to see the objects lift.</p>
 <div id="list"></div></div>
 <script src="js/covers.js"></script>
+<script src="js/peeks.js"></script>
 <script>
 const O='assets/work/peek/';
 const SETS={
  'Pet R Pals':[['prp/harvest-bowl.webp',40,11.5,'-3deg'],['prp/cloud-wash.webp',45.4,10.5,'2deg'],['prp/ocean-bites.webp',48.8,9.8,'-2deg'],['prp/tug-roots.webp',53.6,6.8,'3deg'],['prp/walk-wild.webp',58.4,9,'-2deg']],
- 'Halden Estates':[['obj/ellery.webp',36,10.5,'-2deg'],['obj/calder.webp',49.5,11.5,'2deg']],
- 'Yearbloom':[['obj/yb-glass.webp',41,12,'-3deg'],['obj/yb-pot.webp',47.5,8.5,'2deg'],['../yearbloom/yearbloom-flower.svg',54.5,10,'-2deg']],
- 'Tiffin':[['obj/kettle.webp',38,10.5,'3deg'],['obj/scooter.webp',45.2,10.5,'-2deg'],['obj/peas.webp',52.4,7,'2deg'],['obj/pond.webp',59,7,'-2deg']]
+ 'Halden Estates':[['obj/h-tower.webp',37.5,11.5,'-1deg'],['obj/h-mid.webp',41.5,8.5,'2deg'],['obj/h-villa.webp',50.5,6.5,'-2deg'],['obj/h-villa.webp',57,5,'2deg']],
+ 'Yearbloom':[],
+ 'Tiffin':[['obj/scooter.webp',37,11,'-2deg'],['obj/ball-pink.webp',45.5,4.2,'0deg','b'],['obj/ball-yellow.webp',48.6,4.2,'0deg','b'],['obj/lily-pink.webp',52.5,6,'2deg'],['obj/lily-white.webp',58.5,4.4,'-2deg']]
 };
 const P=ACovers('o');
-document.getElementById('list').innerHTML=P.filter(p=>SETS[p.name]).map((p,i)=>`<div class="ex"><h2>0${P.indexOf(p)+1} · ${p.name}</h2><div class="card${p.name==='Halden Estates'?' navy':''}"><div class="in">${p.svg}</div><div class="rim"></div><div class="shelf">${SETS[p.name].map(([f,l,h,r],j)=>{const u=O+f;return `<div class="it" style="left:${l}%;height:${h}%;--d:${(.3+j*.12).toFixed(2)}s;--r:${r};--m:url(${u})"><div class="f"><div class="sh"></div><img src="${u}" alt=""><div class="gl"></div></div></div>`}).join('')}</div><span class="mywork"><b>My work</b>0${P.indexOf(p)+1} / 04 · ${p.name}</span></div></div>`).join('');
+document.getElementById('list').innerHTML=P.filter(p=>SETS[p.name]).map((p,i)=>`<div class="ex"><h2>0${P.indexOf(p)+1} · ${p.name}</h2><div class="card${p.name==='Halden Estates'?' navy':p.name==='Yearbloom'?' ybc':''}"><div class="in">${p.svg}</div><div class="rim"></div><div class="shelf">${SETS[p.name].map(([f,l,h,r,c],j)=>{const u=O+f;return `<div class="it${c?' '+c:''}" style="left:${l}%;height:${h}%;--d:${(.3+j*.12).toFixed(2)}s;--r:${r};--m:url(${u})"><div class="f"><div class="sh"></div><img src="${u}" alt=""><div class="gl"></div></div></div>`}).join('')}</div><span class="mywork"><b>My work</b>0${P.indexOf(p)+1} / 04 · ${p.name}</span></div></div>`).join('');
+
+document.querySelectorAll('.ybc').forEach(c=>{c.insertAdjacentHTML('beforeend',APeeks('Yearbloom'));const L=[[35.5,13],[39.8,17],[44,11.5],[48.5,15],[53,18],[57.6,12.5],[61,10]];c.querySelectorAll('.pk-yb .fl').forEach((f,i)=>{const [l,h]=L[i%L.length];f.style.left=l+'%';f.style.height=h+'%'})});
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.4});
 document.querySelectorAll('.card').forEach(c=>io.observe(c));
 </script></body></html>
