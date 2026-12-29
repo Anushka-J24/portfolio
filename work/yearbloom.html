@@ -210,6 +210,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
 .shots figure{margin:0}.shots img{border-radius:18px;box-shadow:0 30px 60px -35px rgba(51,35,92,.45),0 0 0 1px rgba(17,17,17,.05);width:100%}
 .shots figcaption{font-size:14px;color:var(--mute);margin-top:12px}.shots b{display:block;color:var(--ink);font-weight:500;font-size:16px}
 @media(max-width:900px){.petals{grid-template-columns:repeat(6,1fr)}.shots{grid-template-columns:1fr}}
+.phones img{box-shadow:0 0 0 clamp(4px,.45vw,7px) var(--ybn),0 34px 60px -30px rgba(51,35,92,.5)}.nextUp:has(>:only-child){grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -225,7 +226,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <div class="crumb"><a href="../index.html#work">← All projects</a><span>/</span><span>Case study 03</span></div>
   <h1><img src="../assets/work/yearbloom/yearbloom-flower.svg" alt="" style="width:.8em;height:.8em;display:inline-block;vertical-align:-.05em;margin-right:.18em"><span class="ln"><span>Yearbloom</span></span></h1>
   <div class="lede">
-    <p>A planner for your whole year, from one big goal down to today's glass of water. I took it from idea to product: positioning, name, logo, a marketing website and a working planner dashboard with a filled-in demo.</p>
+    <p>A planner for your whole year, from one big goal down to today's glass of water. I took it from idea to product: positioning, name, logo, a marketing website, a working planner and a phone app, all with a filled-in demo.</p>
     <div class="facts">
       <div><b>Role</b>Product concept, brand, UX and UI, website</div>
       <div><b>Market</b>India and global</div>
@@ -233,12 +234,12 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
       <div><b>Type</b>Concept project, 2026</div>
     </div>
   </div>
-  <div class="heroImg"><img id="heroImg" src="../assets/work/yearbloom-desktop.jpg" alt="Yearbloom website: Plan your year. Watch it bloom, over a pastel 3D garden"><span class="badge"><i></i>Website and demo are live</span></div>
+  <div class="heroImg"><img id="heroImg" src="../assets/work/yearbloom-desktop.jpg" alt="Yearbloom website: Plan your year. Watch it bloom, over a pastel 3D garden"><span class="badge"><i></i>Website, planner and app are live</span></div>
   <div class="cta"><a class="btn yb mag" href="../yearbloom/" target="_blank" rel="noopener"><span>Visit the website</span><i>→</i></a><a class="btn ghost" href="../yearbloom/demo/" target="_blank" rel="noopener"><span>Try the planner demo</span><i>→</i></a></div>
 </div></header>
 
 <div class="toc"><div class="wrap" id="toc">
-  <a href="#positioning">Positioning</a><a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#website">Website</a><a href="#product">Planner</a><a href="#next">Coming next</a>
+  <a href="#positioning">Positioning</a><a href="#name">Name</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#website">Website</a><a href="#product">Planner</a><a href="#app">App</a><a href="#next">Coming next</a>
 </div></div>
 
 <section class="sec" id="positioning"><div class="wrap">
@@ -348,12 +349,28 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;paddin
   <p class="mute" style="font-size:14px;margin-top:24px">The demo is filled with a sample year for a fictional person, Mira. Names and numbers are samples.</p>
 </div></section>
 
+<section class="sec" id="app"><div class="wrap">
+  <p class="label rv">08 · App</p>
+  <h2 class="rv">The whole year, <em>in your pocket.</em></h2>
+  <div class="two">
+    <p class="big rv">On a phone, Yearbloom becomes an app made for thumbs. The day reads as a timeline, the menu stays slim at the bottom edge, and small movements make each finished thing feel good. It uses the same account as the laptop planner.</p>
+    <div class="rv"><a class="btn yb mag" href="../yearbloom/app/" target="_blank" rel="noopener"><span>Try the app</span><i>→</i></a>
+      <ul class="list"><li>Flick right to finish</li><li>Flick left to remove</li><li>One button to add anything</li><li>Water and habit rings</li><li>Opens without internet</li><li>Adds to the home screen</li></ul></div>
+  </div>
+  <div class="phones">
+    <figure class="rv"><img src="../assets/work/yearbloom/app-today.webp" width="780" height="1688" alt="Yearbloom app Today screen with a week strip, habit rings and the day as a timeline" loading="lazy"><figcaption><b>Today</b>The garden sits behind your day. Water and habits are rings that fill and close.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.06s"><img src="../assets/work/yearbloom/app-add.webp" width="780" height="1688" alt="Yearbloom app add panel reading Friday 5 pm lunch with Mom" loading="lazy"><figcaption><b>Quick add</b>One button for everything. Type it the way you would say it.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.12s"><img src="../assets/work/yearbloom/app-garden.webp" width="780" height="1688" alt="Yearbloom app garden screen" loading="lazy"><figcaption><b>Garden</b>Everything you finish plants something here.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.18s"><img src="../assets/work/yearbloom/app-life.webp" width="780" height="1688" alt="Yearbloom app Life screen with four colourful cards" loading="lazy"><figcaption><b>Life</b>Goals, health, money and birthdays, one tap away.</figcaption></figure>
+    <figure class="rv" style="transition-delay:0.24s"><img src="../assets/work/yearbloom/app-night.webp" width="780" height="1688" alt="Yearbloom app Today screen in its night colours" loading="lazy"><figcaption><b>Evening</b>The colours change when your evening starts, and the next plan stands out.</figcaption></figure>
+  </div>
+</div></section>
+
 <section class="sec" id="next"><div class="wrap">
-  <p class="label rv">08 · Coming next</p>
-  <h2 class="rv">The rest of the journey, <em>in progress.</em></h2>
+  <p class="label rv">09 · Coming next</p>
+  <h2 class="rv">Telling people <em>about it.</em></h2>
   <div class="nextUp">
-    <div class="rv"><span>In progress</span><div><h3>Phone app</h3><p>Yearbloom on your phone, with the same account, installable on the home screen.</p></div></div>
-    <div class="rv" style="transition-delay:.08s"><span>Planned</span><div><h3>Launch campaign</h3><p>Social posts and ads for the new year.</p></div></div>
+    <div class="rv"><span>Planned</span><div><h3>Launch campaign</h3><p>Social posts and ads for the new year.</p></div></div>
   </div>
   <a class="nextProj" href="pet-r-pals.html"><div><small>Next project</small><b>Pet R Pals</b></div><span class="arr">→</span></a>
 </div></section>
