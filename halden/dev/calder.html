@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calder Ridge · Halden Estates (concept)</title>
+<meta name="claude:search" content="Calder Ridge, Malibu: a Halden Estates development page with the architectural model, the home plans, amenities, the neighbourhood and the 3D walkthrough. Portfolio concept project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../img/calder-hero-sunset.webp">
+<style>
+:root{--navy:#0B1F3F;--mid:#071429;--deep:#1C3F73;--gold:#C9A35B;--ivory:#F5F1E8;--ink:#0B1F3F;--muted:#4A5872;--line:rgba(11,31,63,.14);--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 26px;border-radius:999px;font:600 15px/1 Inter;letter-spacing:.01em;transition:background .35s var(--e),color .35s var(--e),border-color .35s,transform .35s var(--e)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:var(--mid)}.btn.gold:hover{background:#d8b56f}
+.btn.line{border:1px solid rgba(245,241,232,.5);color:var(--ivory)}.btn.line:hover{background:var(--ivory);color:var(--navy)}
+.btn.navy{background:var(--navy);color:var(--ivory)}.btn.navy:hover{background:var(--deep)}
+.btn .ar{width:16px;height:1px;background:currentColor;position:relative;transition:width .35s var(--e)}
+.btn .ar:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .ar{width:24px}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--mid);display:grid;place-items:center;transition:opacity .9s var(--e),visibility .9s}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg{width:min(420px,72vw);height:auto;color:var(--ivory);overflow:visible}
+#splash .hz{position:absolute;left:0;right:0;top:calc(50% + min(420px,72vw)*.135);height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:hz 1s .1s var(--e) forwards}
+#splash #s-l,#splash #s-r{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:rise .9s var(--e) forwards}
+#splash #s-l{animation-delay:.55s}#splash #s-r{animation-delay:.7s}
+#splash #s-b{opacity:0;animation:fade .5s 1.25s forwards}
+#splash .word{opacity:0;animation:word .8s 1.35s var(--e) forwards}
+@keyframes hz{to{transform:scaleX(1)}}@keyframes rise{to{transform:scaleY(1)}}@keyframes fade{to{opacity:1}}
+@keyframes word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skip #splash{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--ivory);transition:background .5s var(--e),color .5s,box-shadow .5s,transform .5s var(--e)}
+.nav .wrap{height:78px;display:flex;align-items:center;gap:40px}
+.nav .logo svg{height:34px;width:auto;display:block}
+.nav ul{display:flex;gap:34px;list-style:none;margin-left:auto}
+.nav ul a{font:500 15px/1 Inter;position:relative;padding:8px 0}
+.nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s var(--e)}
+.nav ul a:hover:after{right:0}
+.nav .btn{height:44px;padding:0 22px}
+.nav.solid{background:rgba(245,241,232,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--navy);box-shadow:0 1px 0 var(--line)}
+.nav.solid .btn.gold{background:var(--navy);color:var(--ivory)}
+.nav.dark{background:rgba(7,20,41,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav.hide{transform:translateY(-100%)}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative}
+.menu-btn i,.menu-btn:before,.menu-btn:after{content:"";position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .4s var(--e),opacity .3s}
+.menu-btn:before{top:16px}.menu-btn i{top:21px}.menu-btn:after{top:26px}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--mid);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;padding:96px 28px 40px;gap:8px;opacity:0;visibility:hidden;transition:opacity .45s var(--e),visibility .45s}
+.mnav a{font:600 34px/1.3 Manrope}
+.mnav .btn{margin-top:24px;align-self:flex-start;font-size:16px}
+.open .mnav{opacity:1;visibility:visible}
+.open .menu-btn:before{transform:translateY(5px) rotate(45deg)}.open .menu-btn:after{transform:translateY(-5px) rotate(-45deg)}.open .menu-btn i{opacity:0}
+
+/* hero: model gallery */
+#gallery{position:relative;height:400vh;background:var(--mid);color:var(--ivory)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.model{position:absolute;inset:0;will-change:clip-path,filter}.model img{will-change:transform}
+.model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 40%}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 64% 45%,transparent 30%,rgba(7,20,41,.55) 68%,rgba(7,20,41,.92) 100%),linear-gradient(90deg,rgba(7,20,41,.85) 0%,rgba(7,20,41,.35) 38%,transparent 60%)}
+.beam{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.0;background:radial-gradient(38% 60% at var(--bx,64%) 38%,rgba(255,226,170,.16),transparent 70%);transition:none}
+.copy{position:absolute;z-index:3;left:max(24px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(500px,calc(100vw - 48px))}
+.card{position:absolute;left:0;top:50%;width:100%;opacity:0;transform:translateY(calc(-50% + 30px));pointer-events:none}
+.card.on{pointer-events:auto}
+.card h1{font-size:clamp(44px,6.2vw,88px);font-weight:600;margin:22px 0 22px}
+.card h2{font-size:clamp(40px,5vw,72px);margin:18px 0 16px}
+.card p{font-size:18px;line-height:1.6;color:rgba(245,241,232,.86);max-width:440px}
+.card .eyebrow{color:var(--ivory)}
+.facts{display:flex;gap:30px;margin:28px 0 30px;padding-top:24px;border-top:1px solid rgba(245,241,232,.22)}
+.facts b{display:block;font:600 30px/1 Manrope;color:var(--ivory)}
+.facts span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:rgba(245,241,232,.78)}
+.card .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.idx{position:absolute;z-index:3;right:max(24px,calc((100vw - 1240px)/2));bottom:40px;display:flex;gap:28px;font:500 13px/1 Inter;letter-spacing:.06em}
+.idx button{display:flex;flex-direction:column;gap:12px;opacity:.55;transition:opacity .4s}
+.idx button.on{opacity:1}
+.idx button i{display:block;width:96px;height:1px;background:rgba(245,241,232,.3);position:relative;overflow:hidden}
+.idx button i b{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.note{position:absolute;z-index:3;left:max(24px,calc((100vw - 1240px)/2));bottom:40px;font-size:12px;letter-spacing:.04em;color:rgba(245,241,232,.7)}
+.cue{position:absolute;z-index:3;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,232,.85);transition:opacity .5s}
+.cue i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite var(--e);transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* coast map */
+.coast{position:absolute;inset:0;z-index:4;display:grid;place-items:center;opacity:0;pointer-events:none;background:radial-gradient(80% 80% at 50% 50%,#0d2448 0%,var(--mid) 75%)}
+.coast.on{pointer-events:auto}
+.coast .in{width:min(1100px,92vw);text-align:center}
+.coast h2{font-size:clamp(36px,4.6vw,64px);margin:16px 0 8px}
+.coast p{color:rgba(245,241,232,.82);font-size:17px}
+.coast svg{width:100%;height:auto;margin:18px 0 6px;overflow:visible}
+.coast .shore{fill:none;stroke:rgba(245,241,232,.55);stroke-width:1.4;stroke-dasharray:1600;stroke-dashoffset:var(--d,1600)}
+.coast .land{fill:rgba(28,63,115,.28)}
+.coast .pin{opacity:var(--o,0);transition:opacity .5s}
+.coast .pin circle.r{fill:none;stroke:var(--gold);stroke-width:1;animation:ping 2.4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.coast .pin text{fill:var(--ivory);font:600 15px Manrope}.coast .pin text.s{font:400 12.5px Inter;fill:rgba(245,241,232,.75)}
+.coast .lbl{fill:rgba(245,241,232,.45);font:500 11px Inter;letter-spacing:.2em}
+.coast .cta{display:flex;gap:12px;justify-content:center;margin-top:8px}
+
+/* sections */
+section.s{padding:140px 0}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--e),transform 1.1s var(--e)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+#about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:end}
+#about h2{font-size:clamp(38px,4.4vw,64px);margin-top:22px}
+#about p{font-size:19px;color:var(--muted);max-width:520px}
+#about .eyebrow{color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--line)}
+.nums div{padding:34px 0 0}
+.nums div+div{padding-left:34px;border-left:1px solid var(--line)}
+.nums b{display:block;font:500 clamp(64px,8vw,120px)/.9 Manrope;letter-spacing:-.04em;color:var(--navy)}
+.nums span{display:block;margin-top:14px;font-size:15px;color:var(--muted)}
+.tlink{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:4px}
+
+#developments{background:var(--navy);color:var(--ivory)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.head h2{font-size:clamp(38px,4.4vw,64px);margin-top:20px}
+.head p{max-width:380px;color:rgba(245,241,232,.8)}
+.dv{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding:56px 0;border-top:1px solid rgba(245,241,232,.14)}
+.dv:first-of-type{border-top:0}
+.dv.rev .dv-img{order:2}
+.dv-img{display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.dv-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.6s var(--e)}
+.dv-img:hover img{transform:scale(1.06)}
+.dv .area{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dv h3{font-size:clamp(34px,3.4vw,52px);margin:14px 0 10px}
+.dv .dv-line{font:500 20px/1.4 Manrope;color:var(--ivory);margin-bottom:14px}
+.dv p{color:rgba(245,241,232,.84);max-width:520px}
+.dv dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:26px 0 22px;max-width:460px}
+.dv dt{font-size:12px;color:rgba(245,241,232,.66);letter-spacing:.04em}
+.dv dd{font:600 18px/1.3 Manrope;margin-top:4px}
+.dv .near{font-size:15px;margin-bottom:26px}.dv .near b{color:var(--gold);font-weight:600;margin-right:6px}
+
+#life .head p{color:var(--muted)}#life .eyebrow{color:var(--navy)}
+.life{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(86vh,780px)}
+.tile{position:relative;overflow:hidden;border-radius:6px}
+.tile:first-child{grid-row:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,20,41,.82))}
+.tile .tc{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;color:var(--ivory)}
+.tile .tc span{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+.tile .tc h3{font-size:26px;margin-top:10px}
+.tile .tc p{font-size:15px;color:rgba(245,241,232,.86);margin-top:6px;max-width:420px}
+
+#way{background:#ECE6D9}
+#way .eyebrow{color:var(--navy)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pillar{background:var(--ivory);border-radius:6px;padding:34px 30px 36px;min-height:300px;display:flex;flex-direction:column;transition:transform .6s var(--e),box-shadow .6s var(--e)}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(11,31,63,.35)}
+.pillar svg{width:44px;height:44px;color:var(--navy)}
+.pillar h3{font-size:23px;margin:auto 0 12px;padding-top:60px}
+.pillar p{font-size:15.5px;color:var(--muted)}
+
+#journal .eyebrow{color:var(--navy)}#journal .head p{color:var(--muted)}
+.posts{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:28px 22px}
+.post{display:block}
+.post .ph{aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.post:first-child{grid-row:span 2}
+.post:first-child .ph{aspect-ratio:auto;height:calc(100% - 120px);min-height:420px}
+.post .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.post:hover .ph img{transform:scale(1.05)}
+.post .cat{display:block;margin-top:18px;font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.post h3{font-size:22px;margin-top:10px;line-height:1.25}
+.post:first-child h3{font-size:30px}
+.post small{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+
+#invite{position:relative;min-height:92vh;display:grid;align-items:end;color:var(--ivory);overflow:hidden}
+#invite img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+#invite:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,41,.25),rgba(7,20,41,.85))}
+#invite .wrap{position:relative;z-index:2;padding:0 0 110px}
+#invite h2{font-size:clamp(40px,5.4vw,80px);max-width:900px;margin:20px 0 34px}
+#invite .eyebrow{color:var(--ivory)}
+
+footer{background:var(--mid);color:var(--ivory);padding:100px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+footer .logo svg{height:44px;width:auto;color:var(--ivory)}
+footer .tag{margin-top:20px;font:500 18px Manrope;color:rgba(245,241,232,.86)}
+footer h4{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;color:var(--gold)}
+footer ul{list-style:none;display:grid;gap:12px;font-size:15px;color:rgba(245,241,232,.86)}
+footer ul a:hover{color:var(--ivory)}
+footer address{font-style:normal;font-size:15px;line-height:1.8;color:rgba(245,241,232,.86)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(245,241,232,.3);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.social a:hover{background:rgba(245,241,232,.08);border-color:var(--ivory)}
+.social svg{width:16px;height:16px}
+.fine{margin-top:80px;padding-top:28px;border-top:1px solid rgba(245,241,232,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(245,241,232,.72)}
+
+/* visit drawer */
+.drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.drawer .bg{position:absolute;inset:0;background:rgba(7,20,41,.55);opacity:0;transition:opacity .5s var(--e)}
+.drawer .sheet{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--ivory);transform:translateX(100%);transition:transform .7s var(--e);display:flex;flex-direction:column}
+.drawer.open{visibility:visible}.drawer.open .bg{opacity:1}.drawer.open .sheet{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:26px 36px;border-bottom:1px solid var(--line)}
+.dh b{font:600 20px Manrope}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);position:relative}
+.x:before,.x:after{content:"";position:absolute;left:12px;right:12px;top:20px;height:1.5px;background:var(--navy);transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+.steps{display:flex;gap:8px;padding:22px 36px 0}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.steps i:after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.steps i.on:after{transform:scaleX(1)}
+.db{flex:1;overflow:auto;padding:26px 36px 30px}
+.step{display:none}.step.on{display:block;animation:stepin .6s var(--e)}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step h3{font-size:28px;margin-bottom:8px}
+.step>p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.lab{display:block;font:600 13px/1 Inter;margin:20px 0 10px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:15px;transition:border-color .3s,box-shadow .3s;cursor:pointer}
+.opt span img{width:58px;height:42px;object-fit:cover;border-radius:3px}
+.opt span em{font-style:normal;display:block;font-size:13px;color:var(--muted)}
+.opt input:checked+span{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.f{display:block;width:100%;height:50px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 14px;font:400 15px Inter;color:var(--navy)}
+textarea.f{height:96px;padding:12px 14px;resize:vertical}
+.f:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.chk input{margin-top:3px;accent-color:var(--navy)}
+.err{color:#9b2d20;font-size:13px;margin-top:12px;min-height:18px}
+.df{display:flex;justify-content:space-between;gap:12px;padding:20px 36px;border-top:1px solid var(--line)}
+.df .btn{height:48px}
+.btn.back{border:1px solid var(--line)}
+.done{text-align:left}
+.done .tick{width:60px;height:60px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin-bottom:22px}
+.done .tick svg{width:26px;height:26px;color:var(--gold)}
+.sum{margin-top:22px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.sum div{display:flex;justify-content:space-between;gap:18px;padding:12px 16px;font-size:14.5px}
+.sum div+div{border-top:1px solid var(--line)}
+.sum dt{color:var(--muted)}.sum dd{font-weight:600;text-align:right}
+.cnote{margin-top:18px;font-size:13px;color:var(--muted);padding:12px 14px;background:#ECE6D9;border-radius:6px}
+
+@media (max-width:980px){
+ .nav ul,.nav .btn{display:none}.menu-btn{display:block}
+ #about .grid{grid-template-columns:1fr;gap:28px}
+ .head{flex-direction:column;align-items:flex-start;gap:18px}
+ .dv{grid-template-columns:1fr;padding:40px 0}.dv.rev .dv-img{order:0}
+ .life{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+ .tile,.tile:first-child{grid-row:auto;height:58vh;min-height:360px}
+ .pillars{grid-template-columns:1fr 1fr}
+ .posts{grid-template-columns:1fr 1fr}
+ .post:first-child{grid-column:span 2;grid-row:auto}.post:first-child .ph{height:auto;aspect-ratio:16/10;min-height:0}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ section.s{padding:96px 0}
+ .nav .wrap{height:66px}.nav .logo svg{height:28px}
+ .stage:after{background:linear-gradient(180deg,rgba(7,20,41,.2) 0%,rgba(7,20,41,.35) 40%,rgba(7,20,41,.92) 78%)}
+ .model img{object-position:58% 40%}
+ .copy{top:auto;bottom:96px;transform:none}
+ .card{top:auto;bottom:0;transform:translateY(30px)}
+ .card h1{font-size:42px;margin:16px 0 14px}.card h2{font-size:38px;margin:12px 0 10px}
+ .card p{font-size:16px}
+ .facts{gap:18px;margin:18px 0 0;padding-top:16px}.facts b{font-size:22px}.facts span{font-size:12px}
+ .card .cta{margin-top:20px}
+ .idx{left:24px;right:24px;bottom:30px;gap:12px}.idx button{flex:1;font-size:12px}.idx button i{width:100%}
+ .note{display:none}
+ .nums{grid-template-columns:1fr}.nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.nums div{padding:24px 0}
+ .pillars{grid-template-columns:1fr}.pillar{min-height:0}.pillar h3{padding-top:28px}
+ .posts{grid-template-columns:1fr}.post:first-child{grid-column:auto}
+ .fgrid{grid-template-columns:1fr}
+ .opts.three{grid-template-columns:1fr}.row2{grid-template-columns:1fr}
+ .dh,.db,.df,.steps{padding-left:22px;padding-right:22px}
+ .coast .pin text{font-size:32px}.coast .pin text.s{font-size:23px}.coast .lbl{font-size:20px}
+ .coast .cta{flex-wrap:wrap}.coast .cta .btn{white-space:nowrap;padding:0 20px}
+ .model img{inset:auto;top:8vh;left:-30%;width:160%;max-width:none;height:auto;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 60% at 50% 50%,#000 55%,transparent 100%)}
+ .coast .pin text.s{transform:translateY(14px)}
+ .cue{display:none}
+}
+#homeOpts span{flex-direction:column;align-items:flex-start;gap:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.nav{background:rgba(7,20,41,.0)}
+.dhero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--mid);color:var(--ivory)}
+.dhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}
+.dhero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,41,.55) 0%,rgba(7,20,41,.05) 30%,rgba(7,20,41,.15) 55%,rgba(7,20,41,.88) 100%)}
+.dhero .hin{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:40px}
+.crumb{font:500 14px/1 Inter;color:rgba(245,241,232,.8);margin-bottom:22px;display:inline-flex;gap:10px}
+.crumb a:hover{color:var(--ivory)}
+.dhero h1{font-size:clamp(48px,7.4vw,112px);letter-spacing:-.035em}
+.dhero .line{font:500 clamp(18px,1.8vw,24px)/1.4 Manrope;margin-top:14px;max-width:640px;color:rgba(245,241,232,.92)}
+.kf{display:grid;grid-template-columns:repeat(4,1fr);margin-top:42px;border-top:1px solid rgba(245,241,232,.25)}
+.kf div{padding:20px 20px 0 0}.kf b{display:block;font:600 clamp(22px,2.2vw,30px)/1.1 Manrope}.kf span{font-size:14px;color:rgba(245,241,232,.75)}
+.sec{padding:clamp(90px,11vw,150px) 0}
+.sec.navy{background:var(--navy);color:var(--ivory)}
+.sec.mid{background:var(--mid);color:var(--ivory)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);align-items:start}
+.sec h2{font-size:clamp(34px,4vw,58px)}
+.sec .lead p{font-size:18px;color:var(--muted);margin-bottom:18px;max-width:560px}
+.sec.navy .lead p,.sec.mid .lead p{color:rgba(245,241,232,.82)}
+.modelwrap{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(36px,6vw,90px);align-items:start;margin-top:60px}
+.modelimg{position:sticky;top:110px;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:#000}
+.modelimg img{width:100%;height:100%;object-fit:cover}
+.pts{display:grid;gap:0}
+.pt{padding:34px 0;border-top:1px solid rgba(245,241,232,.16)}
+.pt:first-child{border-top:0;padding-top:0}
+.pt span{font:600 12px/1 Inter;letter-spacing:.16em;color:var(--gold)}
+.pt h3{font-size:26px;margin:12px 0 10px}.pt p{color:rgba(245,241,232,.8)}
+.wide{margin-top:70px;border-radius:6px;overflow:hidden;aspect-ratio:21/9}
+.wide img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.tabs{display:inline-flex;gap:6px;padding:5px;border:1px solid var(--line);border-radius:999px;margin-top:34px}
+.tabs button{height:42px;padding:0 22px;border-radius:999px;font:600 15px Inter;color:var(--muted);transition:background .35s var(--e),color .35s}
+.tabs button.on{background:var(--navy);color:var(--ivory)}
+.home{display:none;grid-template-columns:1.5fr 1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:40px}
+.home.on{display:grid;animation:fadeup .7s var(--e)}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.plan{background:#fff;border-radius:6px;padding:clamp(16px,3vw,40px);box-shadow:0 30px 60px -40px rgba(11,31,63,.4)}
+.plan img{width:100%;height:auto}
+.spec h3{font-size:30px;margin-bottom:18px}
+.spec dl{display:grid;gap:0}.spec dl div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.spec dt{color:var(--muted)}.spec dd{font-weight:600;text-align:right}
+.spec .pnote{font-size:14px;color:var(--muted);margin-top:16px}
+.site{margin-top:80px;display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:center}
+.site .plan{padding:20px}
+.walk{position:relative;overflow:hidden;color:var(--ivory);background:var(--mid);padding:0}
+.walk img{position:absolute;inset:0;width:100%;height:120%;object-fit:cover;opacity:.55;will-change:transform}
+.walk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,20,41,.92) 0%,rgba(7,20,41,.6) 55%,rgba(7,20,41,.2) 100%)}
+.walk .wrap{position:relative;z-index:2;padding:clamp(110px,14vw,190px) 0}
+.walk h2{font-size:clamp(34px,4.2vw,60px);max-width:720px;margin:18px 0}
+.walk p{max-width:560px;color:rgba(245,241,232,.86);margin-bottom:32px}
+.soon{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;border:1px dashed rgba(245,241,232,.5);font:600 14px Inter;color:rgba(245,241,232,.85)}
+.soon i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.sig{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/8;margin-top:56px;color:var(--ivory)}
+.sig img{width:100%;height:100%;object-fit:cover}
+.sig:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(7,20,41,.85))}
+.sig figcaption{position:absolute;z-index:2;left:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);max-width:560px}
+.sig span{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.sig h3{font-size:clamp(28px,3vw,42px);margin:12px 0 8px}
+.amg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
+.amg div{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.amg h4{font-size:19px;margin-bottom:8px}.amg p{font-size:15px;color:var(--muted)}
+.near{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px}
+.near div{padding:26px 20px 0 0;border-top:1px solid rgba(245,241,232,.2)}
+.near b{display:block;font:600 21px/1.3 Manrope}.near span{font-size:14px;color:rgba(245,241,232,.7)}
+.nxt{display:block;position:relative;height:70vh;min-height:440px;overflow:hidden;color:var(--ivory);background:var(--mid)}
+.nxt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:transform 1.6s var(--e),opacity .8s}
+.nxt:hover img{transform:scale(1.05);opacity:.85}
+.nxt:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,41,.2),rgba(7,20,41,.8))}
+.nxt .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:60px}
+.nxt h2{font-size:clamp(44px,6vw,92px);margin-top:14px}
+.cta{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.cta h2{max-width:640px}
+@media (max-width:980px){.two,.modelwrap,.home.on,.site{grid-template-columns:1fr}.modelimg{position:relative;top:0}.amg{grid-template-columns:1fr 1fr}.near{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.kf{grid-template-columns:1fr 1fr}.amg{grid-template-columns:1fr}.wide{aspect-ratio:4/3}.sig{aspect-ratio:4/5}.tabs button{padding:0 16px}}
+</style></head>
+<body>
+<header class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="../index.html" aria-label="Halden Estates, home"><svg viewBox="4 -4 321.726 104" role="img" aria-label="Halden Estates"><g><path fill="currentColor" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path fill="currentColor" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/></g><path fill="currentColor" d="M104 65V28H108.57V44.32H128.05V28H132.62V65H128.05V48.66H108.57V65ZM142.25 65 154.63 28H161.01L173.39 65H168.64L157.05 30.67H158.49L147 65ZM148.21 56.34V52.05H167.43V56.34ZM183.53 65V28H188.1V60.66H205.27V65ZM214.63 65V28H226.04Q226.6 28 228.01 28.03Q229.42 28.05 230.72 28.23Q235 28.8 237.89 31.35Q240.79 33.91 242.26 37.85Q243.72 41.79 243.72 46.5Q243.72 51.23 242.26 55.17Q240.79 59.1 237.89 61.65Q235 64.2 230.72 64.77Q229.43 64.94 228 64.97Q226.57 65 226.04 65ZM219.34 60.63H226.04Q227.01 60.63 228.22 60.57Q229.43 60.52 230.33 60.35Q233.37 59.8 235.24 57.81Q237.12 55.83 237.99 52.88Q238.86 49.93 238.86 46.5Q238.86 43.01 237.98 40.06Q237.09 37.11 235.21 35.15Q233.33 33.19 230.33 32.65Q229.43 32.47 228.2 32.42Q226.97 32.37 226.04 32.37H219.34ZM254.63 65V28H278.01V32.34H259.2V43.93H274.93V48.27H259.2V60.66H278.01V65ZM289.18 65V28H293.8L313.1 56.91V28H317.73V65H313.1L293.8 36.07V65Z"/><path fill="currentColor" d="M104 92V78H112.85V79.64H105.73V84.03H111.68V85.67H105.73V90.36H112.85V92ZM133.15 92.29Q131.66 92.29 130.47 91.79Q129.28 91.28 128.51 90.34Q127.73 89.41 127.5 88.12L129.29 87.84Q129.62 89.16 130.7 89.9Q131.77 90.65 133.24 90.65Q134.17 90.65 134.94 90.35Q135.7 90.06 136.15 89.5Q136.6 88.95 136.6 88.19Q136.6 87.73 136.44 87.39Q136.27 87.05 136 86.82Q135.72 86.58 135.37 86.41Q135.02 86.25 134.65 86.14L131.08 85.08Q130.49 84.91 129.95 84.64Q129.41 84.37 128.98 83.97Q128.55 83.57 128.3 82.99Q128.04 82.42 128.04 81.65Q128.04 80.41 128.69 79.52Q129.33 78.64 130.44 78.18Q131.55 77.71 132.94 77.72Q134.35 77.73 135.47 78.22Q136.58 78.71 137.31 79.62Q138.04 80.54 138.3 81.81L136.46 82.13Q136.32 81.28 135.82 80.66Q135.32 80.04 134.57 79.71Q133.81 79.37 132.93 79.36Q132.06 79.35 131.37 79.64Q130.68 79.92 130.28 80.42Q129.87 80.92 129.87 81.57Q129.87 82.21 130.24 82.61Q130.61 83 131.15 83.23Q131.69 83.45 132.21 83.6L134.87 84.37Q135.33 84.49 135.92 84.72Q136.52 84.94 137.09 85.35Q137.65 85.75 138.02 86.42Q138.39 87.08 138.39 88.09Q138.39 89.11 137.98 89.89Q137.58 90.68 136.86 91.21Q136.14 91.74 135.19 92.02Q134.24 92.29 133.15 92.29ZM157.04 92V79.64H152.26V78H163.54V79.64H158.77V92ZM177.12 92 181.81 78H184.22L188.91 92H187.11L182.72 79.01H183.27L178.92 92ZM179.38 88.72V87.1H186.65V88.72ZM207.27 92V79.64H202.49V78H213.77V79.64H209V92ZM228.32 92V78H237.17V79.64H230.06V84.03H236.01V85.67H230.06V90.36H237.17V92ZM257.47 92.29Q255.99 92.29 254.8 91.79Q253.6 91.28 252.83 90.34Q252.06 89.41 251.82 88.12L253.61 87.84Q253.95 89.16 255.02 89.9Q256.1 90.65 257.56 90.65Q258.5 90.65 259.26 90.35Q260.03 90.06 260.48 89.5Q260.92 88.95 260.92 88.19Q260.92 87.73 260.76 87.39Q260.6 87.05 260.32 86.82Q260.05 86.58 259.7 86.41Q259.35 86.25 258.97 86.14L255.4 85.08Q254.82 84.91 254.27 84.64Q253.73 84.37 253.3 83.97Q252.87 83.57 252.62 82.99Q252.37 82.42 252.37 81.65Q252.37 80.41 253.01 79.52Q253.66 78.64 254.77 78.18Q255.87 77.71 257.27 77.72Q258.68 77.73 259.79 78.22Q260.91 78.71 261.64 79.62Q262.37 80.54 262.63 81.81L260.79 82.13Q260.64 81.28 260.14 80.66Q259.64 80.04 258.89 79.71Q258.14 79.37 257.25 79.36Q256.39 79.35 255.7 79.64Q255.01 79.92 254.6 80.42Q254.2 80.92 254.2 81.57Q254.2 82.21 254.56 82.61Q254.93 83 255.47 83.23Q256.01 83.45 256.53 83.6L259.19 84.37Q259.65 84.49 260.25 84.72Q260.85 84.94 261.41 85.35Q261.97 85.75 262.34 86.42Q262.71 87.08 262.71 88.09Q262.71 89.11 262.31 89.89Q261.9 90.68 261.18 91.21Q260.46 91.74 259.51 92.02Q258.56 92.29 257.47 92.29Z"/></svg></a>
+ <ul>
+  <li><a href="../index.html#about">About</a></li>
+  <li><a href="../index.html#developments">Developments</a></li>
+  <li><a href="../index.html#journal">The Journal</a></li>
+ </ul>
+ <button class="btn gold" data-visit>Book a visit</button>
+ <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i></button>
+</div></header>
+<nav class="mnav" aria-label="Mobile">
+ <a href="../index.html#about">About</a><a href="../index.html#developments">Developments</a><a href="../index.html#journal">The Journal</a>
+ <button class="btn gold" data-visit>Book a visit<span class="ar"></span></button>
+</nav>
+
+
+<main id="top">
+<section class="dhero"><img id="heroImg" src="../img/calder-hero-sunset.webp" alt="Calder Ridge at sunset: villas around a central park above the Pacific">
+ <div class="hin"><div class="wrap">
+  <div class="crumb"><a href="../index.html#developments">Developments</a><span aria-hidden="true">/</span><span>Malibu</span></div>
+  <h1>Calder Ridge</h1><p class="line">Twenty-four villas around a private park, above the Pacific.</p>
+  <div class="kf"><div class="reveal d0"><b>24</b><span>villas</span></div><div class="reveal d1"><b>18</b><span>acres</span></div><div class="reveal d2"><b>3 and 5</b><span>bedrooms</span></div><div class="reveal d0"><b>Clubhouse</b><span>pool and courts</span></div></div>
+ </div></div>
+</section>
+
+<section class="sec"><div class="wrap two">
+ <div class="reveal"><span class="eyebrow">The development</span><h2 style="margin-top:18px">Space to breathe, and the ocean in view.</h2></div>
+ <div class="lead reveal d1"><p>Calder Ridge sits on eighteen acres of hillside in Malibu. A single gate leads to a ring road around a private park, with the clubhouse, main pool, courts and play garden at its centre.</p><p>Sixteen Garden Villas line the north, east and west edges. Along the south edge, eight Ridge Villas face the ocean, each with its own infinity pool.</p></div>
+</div></section>
+
+<section class="sec navy" id="model"><div class="wrap">
+ <div class="reveal"><span class="eyebrow" style="color:var(--ivory)">The architecture</span><h2 style="margin-top:18px;max-width:760px">See the whole of it before you choose a part of it.</h2></div>
+ <div class="modelwrap"><div class="modelimg reveal"><img src="../img/calder-model.webp" alt="Architectural scale model of Calder Ridge: villas around a central park" loading="lazy"></div><div class="pts"><div class="pt reveal"><span>01</span><h3>Built around a park</h3><p>Every villa opens onto the shared park at the front and its own garden at the back.</p></div><div class="pt reveal"><span>02</span><h3>Two kinds of villa</h3><p>Garden Villas with 3 bedrooms, and larger Ridge Villas with 5 bedrooms on the ocean side.</p></div><div class="pt reveal"><span>03</span><h3>Quiet by design</h3><p>Cars stay on the ring road, so the park belongs to people, children and dogs.</p></div></div></div>
+ <div class="wide reveal"><img class="px" src="../img/calder-clubhouse.webp" alt="Calder Ridge clubhouse and main pool at golden hour" loading="lazy"></div>
+</div></section>
+
+<section class="sec" id="homes"><div class="wrap">
+ <div class="two"><div class="reveal"><span class="eyebrow">The homes</span><h2 style="margin-top:18px">Every room, measured.</h2></div>
+ <div class="lead reveal d1"><p>These are the real plans for the homes in Calder Ridge, with every room and its size. Light comes from the blue window lines, and the gold door marks the way in.</p></div></div>
+ <div class="tabs reveal" role="tablist"><button role="tab" data-h="0" class="on" aria-selected="true">Garden Villa</button><button role="tab" data-h="1" class="" aria-selected="false">Ridge Villa</button></div><div class="home on" data-home="0"><div class="plan"><img src="img/plan-garden.webp" alt="Ground floor plan of the 3 bedroom Garden Villa" loading="lazy"></div><div class="spec"><h3>Garden Villa</h3><dl><div><dt>Bedrooms</dt><dd>3</dd></div><div><dt>Bathrooms</dt><dd>3.5</dd></div><div><dt>Inside area</dt><dd>2,720 sq ft</dd></div><div><dt>Ceilings</dt><dd>10 ft</dd></div><div><dt>Front door</dt><dd>Teak pivot door, 4 ft wide and 9 ft high</dd></div><div><dt>Outside</dt><dd>Private garden and two-car garage</dd></div></dl><p class="pnote">Ground floor shown. The bedrooms are upstairs.</p></div></div><div class="home" data-home="1"><div class="plan"><img src="img/plan-ridge.webp" alt="Ground floor plan of the 5 bedroom Ridge Villa" loading="lazy"></div><div class="spec"><h3>Ridge Villa</h3><dl><div><dt>Bedrooms</dt><dd>5</dd></div><div><dt>Bathrooms</dt><dd>5.5</dd></div><div><dt>Inside area</dt><dd>4,640 sq ft</dd></div><div><dt>Ceilings</dt><dd>11 ft</dd></div><div><dt>Front door</dt><dd>Bronze and walnut pivot door, 5 ft wide and 10 ft high</dd></div><div><dt>Outside</dt><dd>Infinity pool facing the ocean</dd></div></dl><p class="pnote">Ground floor shown. The primary suite and three bedrooms are upstairs.</p></div></div><div class="site"><div class="reveal"><span class="eyebrow">Site plan</span><h2 style="font-size:clamp(28px,3vw,42px);margin-top:16px">How the villas sit around the park.</h2><p style="color:var(--muted);margin-top:16px;max-width:460px">One gate at the north-west corner, a ring road, and the clubhouse, pool and courts in the middle. The eight Ridge Villas run along the ocean side to the south.</p></div><div class="plan reveal d1"><img src="img/site-calder.webp" alt="Site plan of Calder Ridge with 24 villas around a central park" loading="lazy"></div></div>
+</div></section>
+
+<section class="walk"><img class="px" src="../img/calder-hero-sunset.webp" alt="" loading="lazy"><div class="wrap">
+ <span class="eyebrow reveal">The walkthrough</span><h2 class="reveal d1">Walk through a Ridge Villa in 3D.</h2><p class="reveal d1">Choose one of the eight ocean-side plots, then scroll from the pivot door through the living room and kitchen, out to the infinity pool and back to the guest suite.</p><div class="reveal d2"><a class="btn gold" href="../calder/index.html">Start the 3D walkthrough<span class="ar"></span></a></div>
+</div></section>
+
+<section class="sec" id="amenities"><div class="wrap">
+ <div class="two"><div class="reveal"><span class="eyebrow">Amenities</span><h2 style="margin-top:18px">Life beyond the floor plan.</h2></div>
+ <div class="lead reveal d1"><p>One place we designed first, and the rest built around it.</p></div></div>
+ <figure class="sig reveal"><img src="../img/calder-clubhouse.webp" alt="Calder Ridge clubhouse and main pool at golden hour" loading="lazy"><figcaption><span>The heart of the park</span><h3>Clubhouse and main pool</h3><p>An 82 ft pool with cabanas beside the clubhouse restaurant, bar and terrace.</p></figcaption></figure>
+ <div class="amg"><div class="reveal"><h4>Clubhouse</h4><p>Restaurant, bar and a terrace in the middle of the park</p></div><div class="reveal"><h4>Main pool</h4><p>82 ft pool with cabanas beside the clubhouse</p></div><div class="reveal"><h4>Tennis and pickleball</h4><p>Two tennis courts and two pickleball courts</p></div><div class="reveal"><h4>Wellness house</h4><p>Gym, sauna and treatment rooms</p></div><div class="reveal"><h4>Children's garden</h4><p>Play area and splash pad</p></div><div class="reveal"><h4>Ridge trail</h4><p>A walking path around the whole site</p></div><div class="reveal"><h4>Gatehouse</h4><p>Staffed entrance, day and night</p></div><div class="reveal"><h4>Private to each villa</h4><p>Garden, garage and, for the Ridge Villas, an infinity pool facing the ocean</p></div></div>
+</div></section>
+
+<section class="sec mid"><div class="wrap">
+ <div class="two"><div class="reveal"><span class="eyebrow" style="color:var(--ivory)">The neighbourhood</span><h2 style="margin-top:18px">Malibu, on your doorstep.</h2></div>
+ <div class="lead reveal d1"><p>Times are approximate, by car outside rush hour.</p></div></div>
+ <div class="near"><div class="reveal"><b>Zuma Beach</b><span>about 6 min by car</span></div><div class="reveal"><b>Point Dume</b><span>about 8 min by car</span></div><div class="reveal"><b>Malibu Country Mart</b><span>about 12 min by car</span></div><div class="reveal"><b>Pepperdine</b><span>about 14 min by car</span></div></div>
+ <div class="cta" style="margin-top:90px"><h2 class="reveal" style="font-size:clamp(28px,3vw,44px)">See Calder Ridge in person at our sales gallery.</h2><a class="btn gold reveal d1" href="../index.html#visit-calder">Book a visit<span class="ar"></span></a></div>
+</div></section>
+
+<a class="nxt" href="zenara.html"><img src="../img/zenara-hero-dusk.webp" alt="" loading="lazy"><div class="wrap"><span class="eyebrow" style="color:var(--ivory)">Next development</span><h2>Zenara Towers</h2><p style="color:rgba(245,241,232,.85);margin-top:8px">Downtown Los Angeles</p></div></a>
+</main>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="../index.html" aria-label="Halden Estates, back to top"><svg viewBox="4 -4 321.726 104" role="img" aria-label="Halden Estates"><g><path fill="currentColor" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path fill="currentColor" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/></g><path fill="currentColor" d="M104 65V28H108.57V44.32H128.05V28H132.62V65H128.05V48.66H108.57V65ZM142.25 65 154.63 28H161.01L173.39 65H168.64L157.05 30.67H158.49L147 65ZM148.21 56.34V52.05H167.43V56.34ZM183.53 65V28H188.1V60.66H205.27V65ZM214.63 65V28H226.04Q226.6 28 228.01 28.03Q229.42 28.05 230.72 28.23Q235 28.8 237.89 31.35Q240.79 33.91 242.26 37.85Q243.72 41.79 243.72 46.5Q243.72 51.23 242.26 55.17Q240.79 59.1 237.89 61.65Q235 64.2 230.72 64.77Q229.43 64.94 228 64.97Q226.57 65 226.04 65ZM219.34 60.63H226.04Q227.01 60.63 228.22 60.57Q229.43 60.52 230.33 60.35Q233.37 59.8 235.24 57.81Q237.12 55.83 237.99 52.88Q238.86 49.93 238.86 46.5Q238.86 43.01 237.98 40.06Q237.09 37.11 235.21 35.15Q233.33 33.19 230.33 32.65Q229.43 32.47 228.2 32.42Q226.97 32.37 226.04 32.37H219.34ZM254.63 65V28H278.01V32.34H259.2V43.93H274.93V48.27H259.2V60.66H278.01V65ZM289.18 65V28H293.8L313.1 56.91V28H317.73V65H313.1L293.8 36.07V65Z"/><path fill="currentColor" d="M104 92V78H112.85V79.64H105.73V84.03H111.68V85.67H105.73V90.36H112.85V92ZM133.15 92.29Q131.66 92.29 130.47 91.79Q129.28 91.28 128.51 90.34Q127.73 89.41 127.5 88.12L129.29 87.84Q129.62 89.16 130.7 89.9Q131.77 90.65 133.24 90.65Q134.17 90.65 134.94 90.35Q135.7 90.06 136.15 89.5Q136.6 88.95 136.6 88.19Q136.6 87.73 136.44 87.39Q136.27 87.05 136 86.82Q135.72 86.58 135.37 86.41Q135.02 86.25 134.65 86.14L131.08 85.08Q130.49 84.91 129.95 84.64Q129.41 84.37 128.98 83.97Q128.55 83.57 128.3 82.99Q128.04 82.42 128.04 81.65Q128.04 80.41 128.69 79.52Q129.33 78.64 130.44 78.18Q131.55 77.71 132.94 77.72Q134.35 77.73 135.47 78.22Q136.58 78.71 137.31 79.62Q138.04 80.54 138.3 81.81L136.46 82.13Q136.32 81.28 135.82 80.66Q135.32 80.04 134.57 79.71Q133.81 79.37 132.93 79.36Q132.06 79.35 131.37 79.64Q130.68 79.92 130.28 80.42Q129.87 80.92 129.87 81.57Q129.87 82.21 130.24 82.61Q130.61 83 131.15 83.23Q131.69 83.45 132.21 83.6L134.87 84.37Q135.33 84.49 135.92 84.72Q136.52 84.94 137.09 85.35Q137.65 85.75 138.02 86.42Q138.39 87.08 138.39 88.09Q138.39 89.11 137.98 89.89Q137.58 90.68 136.86 91.21Q136.14 91.74 135.19 92.02Q134.24 92.29 133.15 92.29ZM157.04 92V79.64H152.26V78H163.54V79.64H158.77V92ZM177.12 92 181.81 78H184.22L188.91 92H187.11L182.72 79.01H183.27L178.92 92ZM179.38 88.72V87.1H186.65V88.72ZM207.27 92V79.64H202.49V78H213.77V79.64H209V92ZM228.32 92V78H237.17V79.64H230.06V84.03H236.01V85.67H230.06V90.36H237.17V92ZM257.47 92.29Q255.99 92.29 254.8 91.79Q253.6 91.28 252.83 90.34Q252.06 89.41 251.82 88.12L253.61 87.84Q253.95 89.16 255.02 89.9Q256.1 90.65 257.56 90.65Q258.5 90.65 259.26 90.35Q260.03 90.06 260.48 89.5Q260.92 88.95 260.92 88.19Q260.92 87.73 260.76 87.39Q260.6 87.05 260.32 86.82Q260.05 86.58 259.7 86.41Q259.35 86.25 258.97 86.14L255.4 85.08Q254.82 84.91 254.27 84.64Q253.73 84.37 253.3 83.97Q252.87 83.57 252.62 82.99Q252.37 82.42 252.37 81.65Q252.37 80.41 253.01 79.52Q253.66 78.64 254.77 78.18Q255.87 77.71 257.27 77.72Q258.68 77.73 259.79 78.22Q260.91 78.71 261.64 79.62Q262.37 80.54 262.63 81.81L260.79 82.13Q260.64 81.28 260.14 80.66Q259.64 80.04 258.89 79.71Q258.14 79.37 257.25 79.36Q256.39 79.35 255.7 79.64Q255.01 79.92 254.6 80.42Q254.2 80.92 254.2 81.57Q254.2 82.21 254.56 82.61Q254.93 83 255.47 83.23Q256.01 83.45 256.53 83.6L259.19 84.37Q259.65 84.49 260.25 84.72Q260.85 84.94 261.41 85.35Q261.97 85.75 262.34 86.42Q262.71 87.08 262.71 88.09Q262.71 89.11 262.31 89.89Q261.9 90.68 261.18 91.21Q260.46 91.74 259.51 92.02Q258.56 92.29 257.47 92.29Z"/></svg></a><p class="tag">The feeling of home starts here.</p></div>
+   <div><h4>Developments</h4><ul><li><a href="zenara.html">Zenara Towers</a></li><li><a href="ellery.html">Ellery Court</a></li><li><a href="calder.html">Calder Ridge</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#journal">The Journal</a></li><li><button data-visit>Book a visit</button></li></ul></div>
+   <div><h4>Sales gallery</h4>
+    <address>Halden Estates Sales Gallery<br>Downtown Los Angeles, CA 90017<br>(213) 555-0148<br>hello@halden-estates.example<br>Tuesday to Sunday, 10 am to 6 pm</address>
+    <div class="social">
+     <a href="../index.html" aria-label="Instagram (concept)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+     <a href="../index.html" aria-label="LinkedIn (concept)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3V20h-3.5v-5.2c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76V20H10z"/></svg></a>
+     <a href="../index.html" aria-label="YouTube (concept)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <div class="fine"><span>Halden Estates is a concept project for a design portfolio. It is not a real company, and nothing here is for sale.</span><span>© 2026 Halden Estates (concept)</span></div>
+ </div>
+</footer>
+<script src="../vendor/lenis.min.js"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis=null;if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();const y=t.getBoundingClientRect().top+scrollY-70;lenis?lenis.scrollTo(y,{duration:1.4}):scrollTo({top:y,behavior:'smooth'})}));
+// book a visit buttons go to the homepage form with this development picked
+$$('[data-visit]').forEach(b=>b.addEventListener('click',()=>location.href='../index.html#visit-calder'));
+const nav=$('#nav'),hero=$('.dhero');let lastY=0;
+const menuBtn=$('#menuBtn');menuBtn&&menuBtn.addEventListener('click',()=>{const o=document.body.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});$$('.reveal').forEach(r=>io.observe(r));
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.tabs button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});$$('.home').forEach(h=>h.classList.toggle('on',h.dataset.home===b.dataset.h))}));
+const hi=$('#heroImg'),px=$$('.px');
+function tick(){const y=scrollY,h=innerHeight,he=hero.offsetHeight;
+ nav.classList.toggle('dark',y>40&&y<he-80);nav.classList.toggle('solid',y>=he-80);
+ nav.classList.toggle('hide',y>he&&y>lastY+2&&!document.body.classList.contains('open'));if(y<lastY-2)nav.classList.remove('hide');lastY=y;
+ if(!reduce){if(y<he)hi.style.transform=`translate3d(0,${(y*.25).toFixed(1)}px,0) scale(${(1+y/he*.08).toFixed(4)})`;
+ px.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=(r.top+r.height/2-h/2)/h;im.style.transform=`translate3d(0,${(k*-8-4).toFixed(2)}%,0)`})}
+ requestAnimationFrame(tick)}requestAnimationFrame(tick);
+})();
+</script>
+</body></html>

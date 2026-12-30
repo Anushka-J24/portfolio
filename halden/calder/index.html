@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calder Ridge · Choose your villa · Halden Estates (concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3F;--mid:#071429;--deep:#1C3F73;--gold:#C9A35B;--ivory:#F5F1E8;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--mid);color:var(--ivory);font:400 15px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2{font-family:Manrope,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:rgba(7,20,41,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(245,241,232,.12)}
+.top{position:fixed;left:20px;right:20px;top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+.home{display:flex;align-items:center;gap:12px;border-radius:999px;padding:9px 18px 9px 14px;font-weight:500}
+.home svg.l{height:26px;width:auto}
+.crumbs{display:flex;gap:6px;align-items:center;border-radius:999px;padding:6px}
+.crumbs button{padding:8px 14px;border-radius:999px;font-size:13.5px;color:rgba(245,241,232,.72);transition:background .3s,color .3s}
+.crumbs button.on{background:var(--ivory);color:var(--navy)}
+.crumbs button:disabled{opacity:.35;cursor:default}
+.visit{height:42px;padding:0 20px;border-radius:999px;background:var(--gold);color:var(--mid);font-weight:600;display:inline-flex;align-items:center}
+.panel{position:fixed;left:20px;bottom:20px;width:min(400px,calc(100vw - 40px));border-radius:16px;padding:24px 24px 22px;z-index:5;transition:transform .7s var(--e),opacity .7s}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 11.5px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--gold)}
+.panel h1{font-size:32px;margin:12px 0 8px}
+.panel p{color:rgba(245,241,232,.84)}
+.choices{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.choices button{flex:1;min-width:0;padding:12px 10px;border-radius:10px;border:1px solid rgba(245,241,232,.22);text-align:left;transition:border-color .3s,background .3s}
+.choices button b{display:block;font:600 15px Manrope}.choices button span{font-size:12.5px;color:rgba(245,241,232,.7)}
+.choices button:hover,.choices button.on{border-color:var(--gold);background:rgba(201,163,91,.12)}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:16px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,241,232,.3);font-size:20px}
+.stepper output{font:600 26px Manrope;min-width:110px;text-align:center}
+.stepper .go{flex:1;height:44px;width:auto;border-radius:999px;background:var(--ivory);color:var(--navy);font:600 14px Inter;border:0}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(245,241,232,.16)}
+dt{font-size:12px;color:rgba(245,241,232,.7)}dd{font:600 15.5px/1.3 Manrope;margin-top:2px}
+.cta{display:flex;margin-top:18px;height:50px;border-radius:999px;background:var(--gold);color:var(--mid);font:600 15px Inter;align-items:center;justify-content:center;gap:12px;width:100%}
+.cta[hidden]{display:none}
+.back{margin-top:12px;font-size:13.5px;color:rgba(245,241,232,.75);border-bottom:1px solid rgba(245,241,232,.3)}
+.note{position:fixed;right:20px;bottom:20px;font-size:12px;color:rgba(245,241,232,.6);z-index:4}
+#tip{position:fixed;z-index:6;pointer-events:none;padding:8px 12px;border-radius:10px;font:600 13px Inter;opacity:0;transform:translate(14px,14px);transition:opacity .2s;white-space:nowrap}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:4}
+.lab{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .5s}
+.lab.show{opacity:1}
+.lab button{min-width:44px;height:44px;padding:0 14px;border-radius:999px;background:var(--ivory);color:var(--navy);font:700 16px Manrope;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);transition:background .25s,transform .25s}
+.lab button:hover,.lab.on button{background:var(--gold);color:var(--mid);transform:scale(1.08)}
+.lab i{width:1px;height:26px;background:linear-gradient(var(--ivory),transparent)}
+.lab small{font-size:11.5px;color:var(--ivory);background:rgba(7,20,41,.7);padding:2px 8px;border-radius:6px}
+#fade{position:fixed;inset:0;background:var(--ivory);opacity:0;pointer-events:none;z-index:9;transition:opacity .9s var(--e)}
+#load{position:fixed;inset:0;z-index:10;background:var(--mid);display:grid;place-items:center;transition:opacity .8s}
+#load.out{opacity:0;pointer-events:none}
+#load p{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(245,241,232,.7)}
+.hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(245,241,232,.75);z-index:4;transition:opacity .5s}
+@media (max-width:760px){
+ .top{left:10px;right:10px;top:10px;flex-wrap:wrap}.home span{display:none}.home{padding:9px 12px}.visit{height:38px;padding:0 14px;font-size:13px}
+ .crumbs{order:3;width:100%;justify-content:space-between}.crumbs button{flex:1;padding:7px 6px;font-size:12.5px}
+ .panel{left:10px;right:10px;bottom:10px;width:auto;padding:16px 16px 14px;max-height:52vh;overflow:auto}
+ .panel h1{font-size:24px;margin:8px 0 4px}.panel p{font-size:14px}
+ dl{gap:8px 12px;margin-top:10px;padding-top:10px}.note,.hint{display:none}
+ .stepper{margin-top:10px}.cta{height:46px;margin-top:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="3D site map of Calder Ridge. Choose a villa."></canvas>
+<div id="labels"></div>
+<div id="tip" class="glass"></div>
+<div class="top">
+ <a class="home glass" href="../dev/calder.html" aria-label="Back to Calder Ridge"><span aria-hidden="true">&larr;</span><svg class="l" viewBox="4 -4 82 100" aria-hidden="true"><path fill="#F5F1E8" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path fill="#F5F1E8" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/></svg><span>Calder Ridge</span></a>
+ <nav class="crumbs glass" aria-label="Steps"><button data-g="0" class="on">1 Site</button><button data-g="1" disabled>2 Villa</button></nav>
+ <a class="visit" href="../index.html#visit-calder">Book a visit</a>
+</div>
+<section class="panel glass" id="panel" aria-live="polite"></section>
+<p class="note">Concept project · illustrative 3D</p>
+<div class="hint" id="hint">Drag to turn · tap a Ridge Villa</div>
+<div id="fade"></div>
+<div id="load"><p>Loading Calder Ridge</p></div>
+
+<script src="walk/vendor/three.min.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// site: 1,000 x 784 ft. World units are feet, centred on the site. South (+z) is the Pacific.
+const OX=500,OZ=392;
+const PL=[];for(let i=0;i<6;i++)PL.push({x:190+i*110,y:0,w:110,h:140,t:'garden',rot:0});
+for(let i=0;i<5;i++)PL.push({x:860,y:60+i*100,w:140,h:100,t:'garden',rot:1});
+for(let i=0;i<8;i++)PL.push({x:875-i*125,y:612,w:125,h:172,t:'ridge',rot:2});
+for(let i=0;i<5;i++)PL.push({x:0,y:460-i*100,w:140,h:100,t:'garden',rot:3});
+PL.forEach((p,i)=>{p.n=i+1;p.cx=p.x+p.w/2-OX;p.cz=p.y+p.h/2-OZ});
+const S={mode:0,p:null};
+
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+// golden hour sky over the ocean
+{const W=2048,H=1024,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const gr=g.createLinearGradient(0,0,0,H/2);gr.addColorStop(0,'#2b4a86');gr.addColorStop(.5,'#6d86b8');gr.addColorStop(.8,'#e8b48c');gr.addColorStop(.95,'#ffcf96');gr.addColorStop(1,'#ffe2b0');
+ g.fillStyle=gr;g.fillRect(0,0,W,H/2);g.fillStyle='#2f5878';g.fillRect(0,H/2,W,H/2);
+ const sx=W*.30,rg=g.createRadialGradient(sx,H/2-30,6,sx,H/2-30,W*.3);rg.addColorStop(0,'rgba(255,236,190,1)');rg.addColorStop(.08,'rgba(255,200,140,.8)');rg.addColorStop(1,'rgba(255,170,120,0)');g.fillStyle=rg;g.fillRect(0,0,W,H/2);
+ let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let k=0;k<60;k++){const x=rn()*W,y=H*(.2+rn()*.25),w=140+rn()*360,h=6+rn()*12;const cg=g.createRadialGradient(x,y,0,x,y,w/2);const a=.06+rn()*.12;cg.addColorStop(0,`rgba(255,215,190,${a*1.4})`);cg.addColorStop(1,'rgba(0,0,0,0)');g.save();g.translate(x,y);g.scale(1,h/w);g.translate(-x,-y);g.fillStyle=cg;g.beginPath();g.arc(x,y,w/2,0,7);g.fill();g.restore()}
+ // Santa Monica mountains behind (north), soft and hazy
+ g.fillStyle='rgba(96,104,120,.75)';g.beginPath();g.moveTo(W*.5,H/2);for(let x=W*.5;x<=W;x+=8){const y=H/2-6-Math.abs(Math.sin(x*.005)*22+Math.sin(x*.013+1)*9+Math.sin(x*.03)*3);g.lineTo(x,y)}g.lineTo(W,H/2);g.fill();
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.mapping=THREE.EquirectangularReflectionMapping;scene.background=t;
+ const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromEquirectangular(t).texture;pm.dispose()}
+scene.fog=new THREE.Fog(0xe9c9a8,2600,8000);
+const cam=new THREE.PerspectiveCamera(38,1,2,9000);
+scene.add(new THREE.HemisphereLight(0xbfd0ee,0x5a4a3a,.55));
+const sun=new THREE.DirectionalLight(0xffc690,1.35);sun.position.set(-700,320,900);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-640,right:640,top:560,bottom:-560,near:100,far:3000});sun.shadow.bias=-.0005;scene.add(sun);
+
+// ---------- ground map (painted) ----------
+function mapTex(){const K=2,c=document.createElement('canvas');c.width=1000*K;c.height=784*K;const g=c.getContext('2d');g.scale(K,K);
+ g.fillStyle='#8fa36e';g.fillRect(0,0,1000,784);
+ let sd=9;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let i=0;i<9000;i++){g.fillStyle=`rgba(${70+rn()*40|0},${95+rn()*40|0},${50+rn()*30|0},.12)`;g.fillRect(rn()*1000,rn()*784,2+rn()*5,2+rn()*5)}
+ g.fillStyle='#9db57c';g.beginPath();g.roundRect(180,180,640,390,40);g.fill();
+ g.strokeStyle='#d9cfbd';g.lineWidth=28;g.lineJoin='round';g.beginPath();g.moveTo(0,35);g.lineTo(165,35);g.lineTo(165,165);g.lineTo(835,165);g.lineTo(835,585);g.lineTo(165,585);g.lineTo(165,165);g.stroke();
+ g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=1.2;g.setLineDash([10,10]);g.beginPath();g.moveTo(0,35);g.lineTo(165,35);g.lineTo(165,165);g.lineTo(835,165);g.lineTo(835,585);g.lineTo(165,585);g.lineTo(165,165);g.stroke();g.setLineDash([]);
+ // paths in the park
+ g.strokeStyle='#e6dcc8';g.lineWidth=5;g.beginPath();g.moveTo(180,375);g.bezierCurveTo(330,300,420,470,490,380);g.bezierCurveTo(560,300,680,470,820,375);g.stroke();g.beginPath();g.moveTo(490,180);g.lineTo(490,570);g.stroke();
+ // courts
+ g.fillStyle='#b8694a';[[640,240,60,110],[712,240,60,110],[640,366,60,50],[712,366,60,50]].forEach(r=>g.fillRect(...r));g.strokeStyle='#fff';g.lineWidth=1.5;[[640,240,60,110],[712,240,60,110],[640,366,60,50],[712,366,60,50]].forEach(r=>g.strokeRect(r[0]+4,r[1]+4,r[2]-8,r[3]-8));
+ g.fillStyle='#e9cf93';g.beginPath();g.arc(272,300,52,0,7);g.fill();
+ // plots: lawns and driveways
+ PL.forEach(p=>{g.fillStyle=p.t==='ridge'?'#a7bb86':'#9bb178';g.fillRect(p.x+3,p.y+3,p.w-6,p.h-6)});
+ // beach and cliff edge to the south
+ const bg=g.createLinearGradient(0,770,0,784);bg.addColorStop(0,'#c9b48a');bg.addColorStop(1,'#e2d1a6');g.fillStyle=bg;g.fillRect(0,776,1000,8);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+const world=new THREE.Group();scene.add(world);
+const box=(w,h,d,m,x,y,z,parent=world,cast=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o};
+const M={
+ stone:new THREE.MeshStandardMaterial({color:0xeae2d2,roughness:.75}),
+ stone2:new THREE.MeshStandardMaterial({color:0xd8cbb3,roughness:.8}),
+ roof:new THREE.MeshStandardMaterial({color:0xf3eee4,roughness:.6}),
+ glass:new THREE.MeshStandardMaterial({color:0x1b2a3c,metalness:.8,roughness:.08,envMapIntensity:1.3}),
+ wood:new THREE.MeshStandardMaterial({color:0x7a5536,roughness:.7}),
+ pool:new THREE.MeshStandardMaterial({color:0x48b8e0,emissive:0x1c88b8,emissiveIntensity:.55,roughness:.08,metalness:.2}),
+ tree:new THREE.MeshStandardMaterial({color:0x5c7444,roughness:.95}),
+ olive:new THREE.MeshStandardMaterial({color:0x8a9a6a,roughness:.95}),
+ trunk:new THREE.MeshStandardMaterial({color:0x6b5a44,roughness:.9}),
+ sea:new THREE.MeshStandardMaterial({color:0x1f4f78,metalness:.25,roughness:.3,envMapIntensity:.8}),
+ cliff:new THREE.MeshStandardMaterial({color:0xb69c76,roughness:.95}),
+ sand:new THREE.MeshStandardMaterial({color:0xe2cfa4,roughness:.95})};
+{const gnd=new THREE.Mesh(new THREE.PlaneGeometry(1000,784),new THREE.MeshStandardMaterial({map:mapTex(),roughness:.95}));gnd.rotation.x=-Math.PI/2;gnd.receiveShadow=true;world.add(gnd);
+ const out=new THREE.Mesh(new THREE.PlaneGeometry(8000,8000),new THREE.MeshStandardMaterial({color:0x7d8f5e,roughness:1}));out.rotation.x=-Math.PI/2;out.position.set(0,-.4,-3600);out.receiveShadow=true;world.add(out);
+ // bluff, beach and the Pacific to the south
+ box(9000,60,30,M.cliff,0,-30,OZ+14,world,false);box(9000,1,160,M.sand,0,-58,OZ+110,world,false);
+ const sea=new THREE.Mesh(new THREE.PlaneGeometry(9000,5000),M.sea);sea.rotation.x=-Math.PI/2;sea.position.set(0,-58.5,OZ+2690);world.add(sea)}
+// park amenities
+box(200,22,90,M.stone,490-OX,11,295-OZ);box(220,2,104,M.wood,490-OX,23,295-OZ);box(196,14,2,M.glass,490-OX,9,341-OZ,world,false);
+box(180,1.2,54,M.pool,490-OX,.8,399-OZ,world,false);box(196,.8,70,M.stone2,490-OX,.4,399-OZ,world,false);
+box(120,14,70,M.stone,280-OX,7,445-OZ);box(124,1.5,74,M.wood,280-OX,14.7,445-OZ);
+box(34,12,58,M.wood,37-OX,6,35-OZ);
+// trees
+function tree(x,z,s=1,m=M.tree){const t=new THREE.Mesh(new THREE.CylinderGeometry(.8*s,1.1*s,10*s,6),M.trunk);t.position.set(x,5*s,z);world.add(t);const c=new THREE.Mesh(new THREE.IcosahedronGeometry(9*s,1),m);c.position.set(x,15*s,z);c.scale.y=.75;c.castShadow=true;world.add(c)}
+{let sd=21;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+ for(let i=0;i<70;i++){const x=200+rn()*600,z=195+rn()*360;if(x>370&&x<610&&z>230&&z<440)continue;if(x>630&&x<785&&z>230&&z<430)continue;if(x>210&&x<350&&z>400&&z<490)continue;tree(x-OX,z-OZ,.8+rn()*.5,rn()<.5?M.tree:M.olive)}
+ for(let i=0;i<60;i++){const a=rn();const x=a<.5?rn()*1000:(rn()<.5?-60-rn()*300:1060+rn()*300),z=a<.5?-40-rn()*300:rn()*700;tree(x-OX,z-OZ,1+rn()*.6,M.tree)}}
+// ---------- villas ----------
+const villas=[],plotTiles=[];
+function villa(p,i){const g=new THREE.Group();g.position.set(p.cx,0,p.cz);g.rotation.y=-p.rot*Math.PI/2;world.add(g);
+ const r=p.t==='ridge';
+ // local frame: front door faces +z (south) before rotation, like the plans
+ if(r){ // Ridge Villa: 68 x 42 ground, 58 x 46 upper, infinity pool on the garden side
+  const lz=-10; // villa a little to the street side of the plot
+  box(68,12,42,M.stone,0,6,lz,g);box(70,1.2,44,M.roof,0,12.6,lz,g);
+  box(64,9,.6,M.glass,0,5,lz-21.2,g,false);
+  box(58,11,46,M.stone2,-5,18.4,lz+2,g);box(60,1.2,48,M.roof,-5,24.6,lz+2,g);
+  box(54,8,.6,M.glass,-5,18.4,lz-21.2,g,false);box(30,8,.6,M.glass,-2,18.4,lz+25.2,g,false);
+  box(5,10,.6,M.wood,2.5,5,lz+21.2,g,false);
+  const pm=M.pool.clone();const pool=box(40,1,13,pm,0,.6,lz-21-20,g,false);box(46,.6,19,M.stone2,0,.3,lz-21-20,g,false);
+  [-30,30].forEach(x=>{const t=new THREE.Mesh(new THREE.IcosahedronGeometry(6,1),M.olive);t.position.set(x,10,lz-36);t.castShadow=true;g.add(t)});
+ }else{ // Garden Villa: 52 x 36, two storeys
+  box(52,11,36,M.stone,0,5.5,0,g);box(54,1.2,38,M.roof,0,11.6,0,g);box(44,10,32,M.stone2,-3,17,-1,g);box(46,1.2,34,M.roof,-3,22.6,-1,g);
+  box(40,8,.6,M.glass,0,5,-18.2,g,false);box(30,7,.6,M.glass,-3,17,-17.2,g,false);box(4,9,.6,M.wood,0,4.5,18.2,g,false)}
+ // invisible hit tile over the whole plot
+ const hm=new THREE.MeshBasicMaterial({color:0xc9a35b,transparent:true,opacity:0,depthWrite:false});
+ const tile=new THREE.Mesh(new THREE.BoxGeometry(p.rot%2?p.h-8:p.w-8,1.5,p.rot%2?p.w-8:p.h-8),hm);tile.position.set(0,1.2,0);tile.userData={i};g.add(tile);
+ // gold ring on selected / hovered
+ const ring=new THREE.Mesh(new THREE.BoxGeometry(p.rot%2?p.h-6:p.w-6,.8,p.rot%2?p.w-6:p.h-6),new THREE.MeshBasicMaterial({color:0xc9a35b,transparent:true,opacity:0,depthWrite:false}));ring.position.y=.5;g.add(ring);
+ villas.push({g,tile,ring,p});plotTiles.push(tile)}
+PL.forEach(villa);
+
+// ---------- labels ----------
+const labels=$('labels');
+const labs=PL.map((p,i)=>{if(p.t!=='ridge')return null;const d=document.createElement('div');d.className='lab';const b=document.createElement('button');b.textContent=p.n;b.setAttribute('aria-label',`Plot ${p.n}, Ridge Villa`);const sm=document.createElement('small');sm.textContent='Ridge Villa';const ii=document.createElement('i');d.append(b,sm,ii);labels.appendChild(d);b.addEventListener('click',()=>pick(i));return d});
+
+// ---------- camera ----------
+const camPos=new THREE.Vector3(),camTgt=new THREE.Vector3(),fromP=new THREE.Vector3(),fromT=new THREE.Vector3(),toP=new THREE.Vector3(),toT=new THREE.Vector3();
+let tw0=0,twDur=1,tweening=false,onDone=null;
+let orbit={yaw:Math.PI+.22,pitch:.5,dist:1250,tgt:new THREE.Vector3(0,0,60)};
+function orbitPos(o,out){out.set(o.tgt.x+Math.sin(o.yaw)*Math.cos(o.pitch)*o.dist,o.tgt.y+Math.sin(o.pitch)*o.dist,o.tgt.z+Math.cos(o.yaw)*Math.cos(o.pitch)*o.dist);return out}
+function flyTo(o,dur=1.8,done){fromP.copy(camPos);fromT.copy(camTgt);orbit=o;orbitPos(o,toP);toT.copy(o.tgt);tw0=performance.now();twDur=reduce?.01:dur*1000;tweening=true;onDone=done||null}
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function view(){const mob=innerWidth<760;
+ if(S.mode===0)flyTo({yaw:Math.PI+.22,pitch:mob?.8:.5,dist:mob?1700:1150,tgt:new THREE.Vector3(mob?0:-60,0,mob?40:60)},1.8);
+ if(S.mode===1){const p=PL[S.p];flyTo({yaw:p.t==='ridge'?1.2:Math.atan2(p.cx,p.cz),pitch:.42,dist:mob?380:300,tgt:new THREE.Vector3(p.cx,8,p.cz+(mob?30:10))},1.6)}
+ ui()}
+
+// ---------- interaction ----------
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let hover=null;
+function setMouse(e){const r=cv.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1)}
+function hit(){ray.setFromCamera(mouse,cam);const h=ray.intersectObjects(plotTiles,false)[0];return h?h.object.userData.i:null}
+let down=null,dragged=false;
+cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};dragged=false;cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{setMouse(e);
+ if(down&&!tweening){const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>6)dragged=true;
+  if(dragged){orbit.yaw=down.yaw-dx*.005;orbit.pitch=Math.max(.12,Math.min(1.35,down.pitch+dy*.003));$('hint').style.opacity=0}}
+ if(e.pointerType==='mouse'){hover=hit();tip(e)}});
+cv.addEventListener('pointerup',e=>{setMouse(e);const wd=dragged;down=null;if(wd||tweening)return;const h=hit();if(h!=null)pick(h)});
+cv.addEventListener('pointerleave',()=>{hover=null;$('tip').style.opacity=0});
+cv.addEventListener('wheel',e=>{if(tweening)return;orbit.dist=Math.max(120,Math.min(2200,orbit.dist*(1+e.deltaY*.001)))},{passive:true});
+function tip(e){const t=$('tip');if(hover==null){t.style.opacity=0;cv.style.cursor='grab';return}cv.style.cursor='pointer';const p=PL[hover];
+ t.textContent=`Plot ${p.n} · ${p.t==='ridge'?'Ridge Villa, 5 bed':'Garden Villa, 3 bed'}`;t.style.left=e.clientX+'px';t.style.top=e.clientY+'px';t.style.opacity=1}
+function pick(i){S.p=i;S.mode=1;view()}
+function enter(){const p=PL[S.p];if(p.t!=='ridge')return;
+ // fly to the front door (north side of a Ridge Villa), then into the walkthrough
+ flyTo({yaw:Math.PI,pitch:.08,dist:34,tgt:new THREE.Vector3(p.cx,7,p.cz-12)},1.6);
+ $('fade').style.opacity=1;setTimeout(()=>{location.href=`walk/index.html?plot=${p.n}`},reduce?100:1500)}
+
+// ---------- panel ----------
+const DN={N:'North',E:'East',S:'South',W:'West'};
+function faces(rot,d){const o=['N','E','S','W'];return DN[o[(o.indexOf(d)+rot)%4]]}
+function ui(){document.querySelectorAll('.crumbs button').forEach(b=>{const g=+b.dataset.g;b.classList.toggle('on',g===S.mode);b.disabled=g>S.mode});
+ $('hint').style.opacity=S.mode===0?1:0;let h='';
+ if(S.mode===0)h=`<span class="eyebrow">Step 1 of 2</span><h1>Choose a villa</h1><p>24 villas on 18 acres around a central park, with the clubhouse, pool and courts in the middle. The eight Ridge Villas, plots 12 to 19, line the south edge above the Pacific. Tap one to see it, then step inside.</p><div class="choices">${PL.map((p,i)=>p.t==='ridge'?`<button data-p="${i}" style="flex:0 0 calc(25% - 6px)"><b>${p.n}</b><span>Ridge</span></button>`:'').join('')}</div>`;
+ else{const p=PL[S.p],r=p.t==='ridge';
+  h=`<span class="eyebrow">Step 2 of 2 · Plot ${p.n}</span><h1>${r?'Ridge Villa':'Garden Villa'}</h1><p>${r?'Five bedrooms over two floors, with an infinity pool and the living rooms facing the ocean.':'Three bedrooms over two floors, facing the park. The 3D walkthrough shows a Ridge Villa, the larger ocean-side home.'}</p>
+  <dl><div><dt>Home</dt><dd>${r?'5 bed, 5.5 bath':'3 bed, 3.5 bath'}</dd></div><div><dt>Inside area</dt><dd>${r?'4,640':'2,720'} sq ft</dd></div><div><dt>Front door faces</dt><dd>${faces(p.rot,'S')}</dd></div><div><dt>${r?'Pool faces':'Garden faces'}</dt><dd>${faces(p.rot,'N')}</dd></div></dl>
+  ${r?`<button class="cta" data-enter>Step inside plot ${p.n} <span aria-hidden="true">&rarr;</span></button>`:''}<button class="back" data-back>See the whole site</button>`}
+ $('panel').innerHTML=h}
+$('panel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)pick(+b.dataset.p);if(b.hasAttribute('data-enter'))enter();if(b.hasAttribute('data-back')){S.mode=0;S.p=null;view()}});
+document.querySelector('.crumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S.mode=+b.dataset.g;if(!S.mode)S.p=null;view()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.mode>0){S.mode=0;S.p=null;view()}});
+
+// ---------- loop ----------
+const tmp=new THREE.Vector3();
+function frame(now){
+ if(tweening){const k=Math.min(1,(now-tw0)/twDur),e=ease(k);camPos.lerpVectors(fromP,toP,e);camTgt.lerpVectors(fromT,toT,e);if(k>=1){tweening=false;onDone&&onDone()}}
+ else{if(S.mode===0&&!down)orbit.yaw+=.0003;orbitPos(orbit,tmp);camPos.lerp(tmp,.12);camTgt.lerp(orbit.tgt,.12)}
+ cam.position.copy(camPos);cam.lookAt(camTgt);
+ villas.forEach((v,i)=>{const on=S.p===i,hv=hover===i;const o=v.ring.material;o.opacity+=((on?.9:hv?.55:0)-o.opacity)*.15});
+ labs.forEach((l,i)=>{if(!l)return;const show=!tweening&&(S.mode===0||S.p===i);l.classList.toggle('show',show);l.classList.toggle('on',S.p===i);if(show){const p=PL[i];tmp.set(p.cx,38,p.cz+10).project(cam);l.style.left=(tmp.x*.5+.5)*innerWidth+'px';l.style.top=(-tmp.y*.5+.5)*innerHeight+'px'}});
+ R.render(scene,cam);requestAnimationFrame(frame)}
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<760?66:38;const W=innerWidth,H=innerHeight;if(W>=760){const pw=Math.min(400,W-40)+20;cam.setViewOffset(W,H,-Math.round(pw/2),0,W,H)}else{cam.setViewOffset(W,H,0,Math.round(H*.08),W,H)}cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+orbitPos({yaw:Math.PI+.6,pitch:.9,dist:2600,tgt:new THREE.Vector3(0,0,0)},camPos);camTgt.set(0,0,0);
+ui();
+const q=new URLSearchParams(location.search);
+requestAnimationFrame(t=>{frame(t);$('load').classList.add('out');const pl=+q.get('plot');const i=PL.findIndex(p=>p.n===pl&&p.t==='ridge');if(i>=0)pick(i);else view()});
+window.__S=S;
+})();
+</script>
+</body>
+</html>

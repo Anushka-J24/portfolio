@@ -174,7 +174,7 @@ const SETS={
 };
 const SHELF=p=>SETS[p.name]?`<div class="shelf${p.name==='Halden Estates'?' navy':''}">${SETS[p.name].map(([f,l,h,r,c],j)=>{const u=O+f;return `<div class="it${c?' '+c:''}" style="left:${l}%;height:${(h*.72).toFixed(2)}%;--d:${(.3+j*.12).toFixed(2)}s;--r:${r};--m:url(${u})"><div class="f"><div class="sh"></div><img src="${u}" alt="" loading="lazy"><div class="gl"></div></div></div>`}).join('')}</div>`:'';
 const LINKS={'Pet R Pals':{site:'pet-r-pals/',app:'pet-r-pals-app/',dot:'#2F5A4E',what:'Brand, packaging, online shop and a companion app for a pet lifestyle brand.'},
- 'Halden Estates':{site:null,app:null,dot:'#0B1F3F',what:'Brand, floor plans, a 3D home picker and room-by-room walkthroughs for a Los Angeles developer.'},
+ 'Halden Estates':{site:'halden/',app:null,dot:'#0B1F3F',what:'Brand, floor plans, a 3D home picker and room-by-room walkthroughs for a Los Angeles developer.'},
  'Yearbloom':{site:'yearbloom/',app:'yearbloom/app/',dot:'#C65FD4',what:'Name, logo, website and a working year planner app that grows a garden as you finish things.'},
  'Tiffin':{site:'tiffin/',app:'tiffin/app/',dot:'#FFC02E',what:'Brand and six original games, playable on the website and in the app.'}};
 const P=ACovers('g');

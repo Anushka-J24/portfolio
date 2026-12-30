@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calder Ridge villa walkthrough · Halden Estates (concept)</title>
+<meta name="claude:search" content="Scroll walkthrough of a 5-bedroom Ridge Villa at Calder Ridge by Halden Estates, a fictional Los Angeles developer. Live 3D from the main door through every room, with room sizes, ceiling heights and facing directions that change with the tower and corner you pick. Concept project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3F;--mid:#071429;--blue:#1C3F73;--gold:#C9A35B;--gold-d:#8A6A2E;--ivory:#F5F1E8;--paper:#FBF9F4;--line:#E2DACB;--muted:#5A6577}
+*{box-sizing:border-box;margin:0}
+html{background:#E9E3D7;color:var(--navy);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#track{position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#view{position:absolute;inset:0;background:#E9E3D7}
+#view canvas{display:block;width:100%;height:100%}
+.glass{background:rgba(245,241,232,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 30px rgba(7,20,41,.12)}
+.top{position:absolute;left:18px;right:18px;top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:3;pointer-events:none}
+.top>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:12px;border-radius:14px;padding:10px 14px}
+.brand img{height:26px;width:auto}
+.tag{font:600 10px/1 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);border:1px solid #D9C59A;border-radius:99px;padding:6px 8px;white-space:nowrap}
+.pickw{position:relative}
+#msum{border-radius:99px;padding:10px 16px;font:600 13px Inter;color:var(--navy);display:flex;gap:8px;align-items:center}
+#msum:after{content:'';width:7px;height:7px;border-right:1.6px solid var(--navy);border-bottom:1.6px solid var(--navy);transform:rotate(45deg) translateY(-2px)}
+.pick{position:absolute;right:0;top:calc(100% + 8px);border-radius:16px;padding:14px 16px;display:grid;gap:9px;font-size:13px;min-width:290px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:.25s}
+.pickw.open .pick{opacity:1;transform:none;pointer-events:auto}
+.pick p{font-size:12px;color:var(--muted);max-width:30ch}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row>span{width:46px;color:var(--muted);font-size:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--paper)}
+.seg button{padding:5px 11px;border-radius:99px;font-size:12.5px;font-weight:500;color:var(--muted);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--ivory)}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:99px;background:var(--paper)}
+.step button{width:30px;height:28px;font-size:16px;color:var(--navy)}
+.step output{min-width:28px;text-align:center;font-weight:600;font-size:13px}
+.cp{display:none}@media (max-width:899px){.cp{display:inline}}
+.cap{position:absolute;left:18px;bottom:18px;z-index:3;border-radius:18px;padding:16px 20px 15px;width:min(380px,calc(100vw - 36px))}
+.stop{display:none}
+.stop.on{display:block;animation:capin .5s both}
+@keyframes capin{from{opacity:0;transform:translateY(8px)}}
+.num{font:600 10.5px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d)}
+.stop h2{font:700 30px/1.1 Manrope;letter-spacing:-.02em;margin-top:6px}
+.size{font:600 14px Manrope;color:var(--blue);margin-top:3px}
+.stop p{color:#2C3A52;font-size:13.5px;margin-top:6px}
+.dots{display:flex;gap:4px;margin-top:12px}
+.dots button{flex:1;height:3px;border-radius:2px;background:#D8CFBE;padding:0;position:relative}
+.dots button:before{content:'';position:absolute;inset:-8px 0}
+.dots button.on{background:var(--gold)}
+.mini{position:absolute;right:18px;bottom:18px;z-index:3;border-radius:16px;padding:10px 12px 8px;width:178px}
+#plan{width:100%;height:auto;display:block}
+.note{font-size:10px;color:var(--muted);line-height:1.35;margin-top:4px}
+#ann{position:absolute;inset:0;z-index:2;pointer-events:none}
+#ann svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.al{opacity:0;transition:opacity .35s}
+.al.on{opacity:1}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:600 12.5px/1.2 Manrope;color:var(--ivory);background:rgba(11,31,63,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(201,163,91,.55);border-radius:99px;padding:7px 12px 7px 11px;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .4s,transform .45s cubic-bezier(.2,1.4,.4,1);display:flex;align-items:center;gap:7px}
+.lb small{font:500 11px Inter;color:#D9C9A6}
+.lb.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.lb.dim{background:rgba(245,241,232,.92);color:var(--navy);border-color:rgba(11,31,63,.25)}
+.lb.dim small{color:var(--gold-d)}
+.lb.edge{background:var(--gold);color:var(--mid);border-color:var(--gold)}
+.hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font:600 12px Inter;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(7,20,41,.45);backdrop-filter:blur(8px);padding:9px 15px;border-radius:99px;transition:opacity .5s;pointer-events:none;z-index:3}
+#load{position:fixed;inset:0;z-index:9;background:var(--ivory);display:grid;place-items:center;transition:opacity .7s}
+#load div{display:grid;gap:18px;justify-items:center;text-align:center;padding:24px}
+#load img{width:min(260px,60vw)}
+#load .bar{width:220px;height:2px;background:var(--line);overflow:hidden}
+#load .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+#load p{font-size:13px;color:var(--muted)}
+@media (max-width:899px){
+ .top{left:10px;right:10px;top:10px}
+ .brand{padding:8px 10px;gap:8px}.brand img{height:19px}.tag{display:none}
+ #msum{padding:9px 12px;font-size:11.5px;white-space:nowrap}
+ .cap{left:10px;bottom:10px;width:calc(100vw - 20px);padding:12px 15px 12px}
+ .stop h2{font-size:22px}.stop p{font-size:12.5px}
+ .hint{bottom:150px}
+ .mini{display:none}
+ .lb{font-size:11px;padding:5px 9px}.lb small{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){.stop.on{animation:none}.lb{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div id="load"><div><img src="logo.svg" alt="Halden Estates"><div class="bar"><i id="bar"></i></div><p id="lmsg">Loading the home</p></div></div>
+<div id="track">
+ <div id="stage">
+  <div id="view"></div>
+  <div id="ann"><svg id="annsvg"></svg></div>
+  <div class="top">
+   <a class="brand glass" id="backPick" href="../index.html" style="pointer-events:auto;color:inherit;text-decoration:none" aria-label="Back to the site map"><span aria-hidden="true" style="font-size:18px;line-height:1">&larr;</span><img src="logo.svg" alt="Halden Estates"><span class="tag">Calder Ridge</span></a>
+   <div class="pickw" id="pickw"><button id="msum" class="glass" aria-expanded="false" aria-controls="pick"></button>
+    <div class="pick glass" id="pick">
+     <div class="row"><span>Plot</span><div class="seg" id="ptower"></div></div>
+     <p id="sub"></p>
+    </div></div>
+  </div>
+  <div class="cap glass"><div id="card" aria-live="polite"></div><div class="dots" id="dots"></div></div>
+  <div class="mini glass"><svg id="plan" viewBox="0 0 100 100" role="img" aria-label="Small floor plan showing where you are"></svg><p class="note">Illustrative 3D of a concept project. Furniture and finishes are examples.</p></div>
+  <div class="hint" id="hint">Scroll to step inside</div>
+ </div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/Reflector.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+
+<script>{const p=new URLSearchParams(location.search).get("plot");const a=document.getElementById("backPick");if(a&&p)a.href="../index.html?plot="+p}</script>
+</body>
+</html>

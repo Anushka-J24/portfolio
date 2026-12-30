@@ -75,7 +75,7 @@ window.ACovers = function (key) {
 
   return [
     { name: 'Pet R Pals', kind: 'Pet lifestyle brand, USA', tags: 'Brand identity · Live website and app · Social and ads in progress', svg: pet, bg: '#DCE5CE', url: 'pet-r-pals/', cs: 'work/pet-r-pals.html', pill: 'Case study · live shop and app' },
-    { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand identity · Floor plans · 3D home picker and walkthroughs · Website', svg: hal, bg: '#0B1F3F', cs: 'work/halden.html', pill: 'Case study · 3D home tours' },
+    { name: 'Halden Estates', kind: 'Real estate developer, Los Angeles', tags: 'Brand identity · Floor plans · 3D home picker and walkthroughs · Website', svg: hal, bg: '#0B1F3F', url: 'halden/', cs: 'work/halden.html', pill: 'Case study · 3D home tours' },
     { name: 'Yearbloom', kind: 'Year planner app, India and global', tags: 'Positioning · Brand identity · Live website and planner demo · Phone app in progress', svg: plan, bg: '#EFE7FB', url: 'yearbloom/', cs: 'work/yearbloom.html', pill: 'Case study · live site and demo' },
     { name: 'Tiffin', kind: 'Daily games, website and app', tags: 'Positioning · Brand identity · Six original games · Live website and app', svg: tif, bg: '#A9E4DC', url: 'tiffin/', cs: 'work/tiffin.html', pill: 'Case study · live site and app' }
   ];

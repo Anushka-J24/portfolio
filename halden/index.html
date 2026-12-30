@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halden Estates · The feeling of home starts here (concept)</title>
+<meta name="claude:search" content="Homepage for Halden Estates, a fictional Los Angeles residential developer: a model gallery of Zenara Towers, Ellery Court and Calder Ridge, amenities, the Halden way, the Journal and a Book a visit form. Portfolio concept project.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/zenara-model.webp">
+<style>
+:root{--navy:#0B1F3F;--mid:#071429;--deep:#1C3F73;--gold:#C9A35B;--ivory:#F5F1E8;--ink:#0B1F3F;--muted:#4A5872;--line:rgba(11,31,63,.14);--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4{font-family:Manrope,Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 26px;border-radius:999px;font:600 15px/1 Inter;letter-spacing:.01em;transition:background .35s var(--e),color .35s var(--e),border-color .35s,transform .35s var(--e)}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:var(--gold);color:var(--mid)}.btn.gold:hover{background:#d8b56f}
+.btn.line{border:1px solid rgba(245,241,232,.5);color:var(--ivory)}.btn.line:hover{background:var(--ivory);color:var(--navy)}
+.btn.navy{background:var(--navy);color:var(--ivory)}.btn.navy:hover{background:var(--deep)}
+.btn .ar{width:16px;height:1px;background:currentColor;position:relative;transition:width .35s var(--e)}
+.btn .ar:after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.btn:hover .ar{width:24px}
+
+/* splash */
+#splash{position:fixed;inset:0;z-index:100;background:var(--mid);display:grid;place-items:center;transition:opacity .9s var(--e),visibility .9s}
+#splash.out{opacity:0;visibility:hidden}
+#splash svg{width:min(420px,72vw);height:auto;color:var(--ivory);overflow:visible}
+#splash .hz{position:absolute;left:0;right:0;top:calc(50% + min(420px,72vw)*.135);height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:hz 1s .1s var(--e) forwards}
+#splash #s-l,#splash #s-r{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);animation:rise .9s var(--e) forwards}
+#splash #s-l{animation-delay:.55s}#splash #s-r{animation-delay:.7s}
+#splash #s-b{opacity:0;animation:fade .5s 1.25s forwards}
+#splash .word{opacity:0;animation:word .8s 1.35s var(--e) forwards}
+@keyframes hz{to{transform:scaleX(1)}}@keyframes rise{to{transform:scaleY(1)}}@keyframes fade{to{opacity:1}}
+@keyframes word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.skip #splash{display:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;color:var(--ivory);transition:background .5s var(--e),color .5s,box-shadow .5s,transform .5s var(--e)}
+.nav .wrap{height:78px;display:flex;align-items:center;gap:40px}
+.nav .logo svg{height:34px;width:auto;display:block}
+.nav ul{display:flex;gap:34px;list-style:none;margin-left:auto}
+.nav ul a{font:500 15px/1 Inter;position:relative;padding:8px 0}
+.nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .4s var(--e)}
+.nav ul a:hover:after{right:0}
+.nav .btn{height:44px;padding:0 22px}
+.nav.solid{background:rgba(245,241,232,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--navy);box-shadow:0 1px 0 var(--line)}
+.nav.solid .btn.gold{background:var(--navy);color:var(--ivory)}
+.nav.dark{background:rgba(7,20,41,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav.hide{transform:translateY(-100%)}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid currentColor;position:relative}
+.menu-btn i,.menu-btn:before,.menu-btn:after{content:"";position:absolute;left:13px;right:13px;height:1.5px;background:currentColor;transition:transform .4s var(--e),opacity .3s}
+.menu-btn:before{top:16px}.menu-btn i{top:21px}.menu-btn:after{top:26px}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--mid);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;padding:96px 28px 40px;gap:8px;opacity:0;visibility:hidden;transition:opacity .45s var(--e),visibility .45s}
+.mnav a{font:600 34px/1.3 Manrope}
+.mnav .btn{margin-top:24px;align-self:flex-start;font-size:16px}
+.open .mnav{opacity:1;visibility:visible}
+.open .menu-btn:before{transform:translateY(5px) rotate(45deg)}.open .menu-btn:after{transform:translateY(-5px) rotate(-45deg)}.open .menu-btn i{opacity:0}
+
+/* hero: model gallery */
+#gallery{position:relative;height:400vh;background:var(--mid);color:var(--ivory)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.model{position:absolute;inset:0;will-change:clip-path,filter}.model img{will-change:transform}
+.model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 40%}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 64% 45%,transparent 30%,rgba(7,20,41,.55) 68%,rgba(7,20,41,.92) 100%),linear-gradient(90deg,rgba(7,20,41,.85) 0%,rgba(7,20,41,.35) 38%,transparent 60%)}
+.beam{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:.0;background:radial-gradient(38% 60% at var(--bx,64%) 38%,rgba(255,226,170,.16),transparent 70%);transition:none}
+.copy{position:absolute;z-index:3;left:max(24px,calc((100vw - 1240px)/2));top:50%;transform:translateY(-50%);width:min(500px,calc(100vw - 48px))}
+.card{position:absolute;left:0;top:50%;width:100%;opacity:0;transform:translateY(calc(-50% + 30px));pointer-events:none}
+.card.on{pointer-events:auto}
+.card h1{font-size:clamp(44px,6.2vw,88px);font-weight:600;margin:22px 0 22px}
+.card h2{font-size:clamp(40px,5vw,72px);margin:18px 0 16px}
+.card p{font-size:18px;line-height:1.6;color:rgba(245,241,232,.86);max-width:440px}
+.card .eyebrow{color:var(--ivory)}
+.facts{display:flex;gap:30px;margin:28px 0 30px;padding-top:24px;border-top:1px solid rgba(245,241,232,.22)}
+.facts b{display:block;font:600 30px/1 Manrope;color:var(--ivory)}
+.facts span{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:rgba(245,241,232,.78)}
+.card .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.idx{position:absolute;z-index:3;right:max(24px,calc((100vw - 1240px)/2));bottom:40px;display:flex;gap:28px;font:500 13px/1 Inter;letter-spacing:.06em}
+.idx button{display:flex;flex-direction:column;gap:12px;opacity:.55;transition:opacity .4s}
+.idx button.on{opacity:1}
+.idx button i{display:block;width:96px;height:1px;background:rgba(245,241,232,.3);position:relative;overflow:hidden}
+.idx button i b{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.note{position:absolute;z-index:3;left:max(24px,calc((100vw - 1240px)/2));bottom:40px;font-size:12px;letter-spacing:.04em;color:rgba(245,241,232,.7)}
+.cue{position:absolute;z-index:3;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(245,241,232,.85);transition:opacity .5s}
+.cue i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:cue 2s infinite var(--e);transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* coast map */
+.coast{position:absolute;inset:0;z-index:4;display:grid;place-items:center;opacity:0;pointer-events:none;background:radial-gradient(80% 80% at 50% 50%,#0d2448 0%,var(--mid) 75%)}
+.coast.on{pointer-events:auto}
+.coast .in{width:min(1100px,92vw);text-align:center}
+.coast h2{font-size:clamp(36px,4.6vw,64px);margin:16px 0 8px}
+.coast p{color:rgba(245,241,232,.82);font-size:17px}
+.coast svg{width:100%;height:auto;margin:18px 0 6px;overflow:visible}
+.coast .shore{fill:none;stroke:rgba(245,241,232,.55);stroke-width:1.4;stroke-dasharray:1600;stroke-dashoffset:var(--d,1600)}
+.coast .land{fill:rgba(28,63,115,.28)}
+.coast .pin{opacity:var(--o,0);transition:opacity .5s}
+.coast .pin circle.r{fill:none;stroke:var(--gold);stroke-width:1;animation:ping 2.4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.4);opacity:0}}
+.coast .pin text{fill:var(--ivory);font:600 15px Manrope}.coast .pin text.s{font:400 12.5px Inter;fill:rgba(245,241,232,.75)}
+.coast .lbl{fill:rgba(245,241,232,.45);font:500 11px Inter;letter-spacing:.2em}
+.coast .cta{display:flex;gap:12px;justify-content:center;margin-top:8px}
+
+/* sections */
+section.s{padding:140px 0}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--e),transform 1.1s var(--e)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+#about .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:end}
+#about h2{font-size:clamp(38px,4.4vw,64px);margin-top:22px}
+#about p{font-size:19px;color:var(--muted);max-width:520px}
+#about .eyebrow{color:var(--navy)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--line)}
+.nums div{padding:34px 0 0}
+.nums div+div{padding-left:34px;border-left:1px solid var(--line)}
+.nums b{display:block;font:500 clamp(64px,8vw,120px)/.9 Manrope;letter-spacing:-.04em;color:var(--navy)}
+.nums span{display:block;margin-top:14px;font-size:15px;color:var(--muted)}
+.tlink{display:inline-flex;gap:10px;align-items:center;margin-top:26px;font-weight:600;border-bottom:1px solid var(--gold);padding-bottom:4px}
+
+#developments{background:var(--navy);color:var(--ivory)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.head h2{font-size:clamp(38px,4.4vw,64px);margin-top:20px}
+.head p{max-width:380px;color:rgba(245,241,232,.8)}
+.dv{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(32px,5vw,80px);align-items:center;padding:56px 0;border-top:1px solid rgba(245,241,232,.14)}
+.dv:first-of-type{border-top:0}
+.dv.rev .dv-img{order:2}
+.dv-img{display:block;border-radius:6px;overflow:hidden;aspect-ratio:4/3}
+.dv-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 1.6s var(--e)}
+.dv-img:hover img{transform:scale(1.06)}
+.dv .area{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.dv h3{font-size:clamp(34px,3.4vw,52px);margin:14px 0 10px}
+.dv .dv-line{font:500 20px/1.4 Manrope;color:var(--ivory);margin-bottom:14px}
+.dv p{color:rgba(245,241,232,.84);max-width:520px}
+.dv dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:26px 0 22px;max-width:460px}
+.dv dt{font-size:12px;color:rgba(245,241,232,.66);letter-spacing:.04em}
+.dv dd{font:600 18px/1.3 Manrope;margin-top:4px}
+.dv .near{font-size:15px;margin-bottom:26px}.dv .near b{color:var(--gold);font-weight:600;margin-right:6px}
+
+#life .head p{color:var(--muted)}#life .eyebrow{color:var(--navy)}
+.life{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr;gap:14px;height:min(86vh,780px)}
+.tile{position:relative;overflow:hidden;border-radius:6px}
+.tile:first-child{grid-row:span 2}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,20,41,.82))}
+.tile .tc{position:absolute;z-index:2;left:26px;right:26px;bottom:24px;color:var(--ivory)}
+.tile .tc span{font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase}
+.tile .tc h3{font-size:26px;margin-top:10px}
+.tile .tc p{font-size:15px;color:rgba(245,241,232,.86);margin-top:6px;max-width:420px}
+
+#way{background:#ECE6D9}
+#way .eyebrow{color:var(--navy)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.pillar{background:var(--ivory);border-radius:6px;padding:34px 30px 36px;min-height:300px;display:flex;flex-direction:column;transition:transform .6s var(--e),box-shadow .6s var(--e)}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(11,31,63,.35)}
+.pillar svg{width:44px;height:44px;color:var(--navy)}
+.pillar h3{font-size:23px;margin:auto 0 12px;padding-top:60px}
+.pillar p{font-size:15.5px;color:var(--muted)}
+
+#journal .eyebrow{color:var(--navy)}#journal .head p{color:var(--muted)}
+.posts{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:28px 22px}
+.post{display:block}
+.post .ph{aspect-ratio:4/3;overflow:hidden;border-radius:6px}
+.post:first-child{grid-row:span 2}
+.post:first-child .ph{aspect-ratio:auto;height:calc(100% - 120px);min-height:420px}
+.post .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e)}
+.post:hover .ph img{transform:scale(1.05)}
+.post .cat{display:block;margin-top:18px;font:600 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--deep)}
+.post h3{font-size:22px;margin-top:10px;line-height:1.25}
+.post:first-child h3{font-size:30px}
+.post small{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+
+#invite{position:relative;min-height:92vh;display:grid;align-items:end;color:var(--ivory);overflow:hidden}
+#invite img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;will-change:transform}
+#invite:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,41,.25),rgba(7,20,41,.85))}
+#invite .wrap{position:relative;z-index:2;padding:0 0 110px}
+#invite h2{font-size:clamp(40px,5.4vw,80px);max-width:900px;margin:20px 0 34px}
+#invite .eyebrow{color:var(--ivory)}
+
+footer{background:var(--mid);color:var(--ivory);padding:100px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:40px}
+footer .logo svg{height:44px;width:auto;color:var(--ivory)}
+footer .tag{margin-top:20px;font:500 18px Manrope;color:rgba(245,241,232,.86)}
+footer h4{font:600 12px/1 Inter;letter-spacing:.16em;text-transform:uppercase;margin-bottom:22px;color:var(--gold)}
+footer ul{list-style:none;display:grid;gap:12px;font-size:15px;color:rgba(245,241,232,.86)}
+footer ul a:hover{color:var(--ivory)}
+footer address{font-style:normal;font-size:15px;line-height:1.8;color:rgba(245,241,232,.86)}
+.social{display:flex;gap:10px;margin-top:20px}
+.social a{width:40px;height:40px;border-radius:50%;border:1px solid rgba(245,241,232,.3);display:grid;place-items:center;transition:background .3s,border-color .3s}
+.social a:hover{background:rgba(245,241,232,.08);border-color:var(--ivory)}
+.social svg{width:16px;height:16px}
+.fine{margin-top:80px;padding-top:28px;border-top:1px solid rgba(245,241,232,.14);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:rgba(245,241,232,.72)}
+
+/* visit drawer */
+.drawer{position:fixed;inset:0;z-index:80;visibility:hidden}
+.drawer .bg{position:absolute;inset:0;background:rgba(7,20,41,.55);opacity:0;transition:opacity .5s var(--e)}
+.drawer .sheet{position:absolute;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--ivory);transform:translateX(100%);transition:transform .7s var(--e);display:flex;flex-direction:column}
+.drawer.open{visibility:visible}.drawer.open .bg{opacity:1}.drawer.open .sheet{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:26px 36px;border-bottom:1px solid var(--line)}
+.dh b{font:600 20px Manrope}
+.x{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);position:relative}
+.x:before,.x:after{content:"";position:absolute;left:12px;right:12px;top:20px;height:1.5px;background:var(--navy);transform:rotate(45deg)}.x:after{transform:rotate(-45deg)}
+.steps{display:flex;gap:8px;padding:22px 36px 0}
+.steps i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative}
+.steps i:after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.steps i.on:after{transform:scaleX(1)}
+.db{flex:1;overflow:auto;padding:26px 36px 30px}
+.step{display:none}.step.on{display:block;animation:stepin .6s var(--e)}
+@keyframes stepin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.step h3{font-size:28px;margin-bottom:8px}
+.step>p{color:var(--muted);font-size:15px;margin-bottom:22px}
+.lab{display:block;font:600 13px/1 Inter;margin:20px 0 10px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:15px;transition:border-color .3s,box-shadow .3s;cursor:pointer}
+.opt span img{width:58px;height:42px;object-fit:cover;border-radius:3px}
+.opt span em{font-style:normal;display:block;font-size:13px;color:var(--muted)}
+.opt input:checked+span{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.opt input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.f{display:block;width:100%;height:50px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 14px;font:400 15px Inter;color:var(--navy)}
+textarea.f{height:96px;padding:12px 14px;resize:vertical}
+.f:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:13.5px;color:var(--muted)}
+.chk input{margin-top:3px;accent-color:var(--navy)}
+.err{color:#9b2d20;font-size:13px;margin-top:12px;min-height:18px}
+.df{display:flex;justify-content:space-between;gap:12px;padding:20px 36px;border-top:1px solid var(--line)}
+.df .btn{height:48px}
+.btn.back{border:1px solid var(--line)}
+.done{text-align:left}
+.done .tick{width:60px;height:60px;border-radius:50%;background:var(--navy);display:grid;place-items:center;margin-bottom:22px}
+.done .tick svg{width:26px;height:26px;color:var(--gold)}
+.sum{margin-top:22px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.sum div{display:flex;justify-content:space-between;gap:18px;padding:12px 16px;font-size:14.5px}
+.sum div+div{border-top:1px solid var(--line)}
+.sum dt{color:var(--muted)}.sum dd{font-weight:600;text-align:right}
+.cnote{margin-top:18px;font-size:13px;color:var(--muted);padding:12px 14px;background:#ECE6D9;border-radius:6px}
+
+@media (max-width:980px){
+ .nav ul,.nav .btn{display:none}.menu-btn{display:block}
+ #about .grid{grid-template-columns:1fr;gap:28px}
+ .head{flex-direction:column;align-items:flex-start;gap:18px}
+ .dv{grid-template-columns:1fr;padding:40px 0}.dv.rev .dv-img{order:0}
+ .life{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+ .tile,.tile:first-child{grid-row:auto;height:58vh;min-height:360px}
+ .pillars{grid-template-columns:1fr 1fr}
+ .posts{grid-template-columns:1fr 1fr}
+ .post:first-child{grid-column:span 2;grid-row:auto}.post:first-child .ph{height:auto;aspect-ratio:16/10;min-height:0}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ body{font-size:16px}
+ section.s{padding:96px 0}
+ .nav .wrap{height:66px}.nav .logo svg{height:28px}
+ .stage:after{background:linear-gradient(180deg,rgba(7,20,41,.2) 0%,rgba(7,20,41,.35) 40%,rgba(7,20,41,.92) 78%)}
+ .model img{object-position:58% 40%}
+ .copy{top:auto;bottom:96px;transform:none}
+ .card{top:auto;bottom:0;transform:translateY(30px)}
+ .card h1{font-size:42px;margin:16px 0 14px}.card h2{font-size:38px;margin:12px 0 10px}
+ .card p{font-size:16px}
+ .facts{gap:18px;margin:18px 0 0;padding-top:16px}.facts b{font-size:22px}.facts span{font-size:12px}
+ .card .cta{margin-top:20px}
+ .idx{left:24px;right:24px;bottom:30px;gap:12px}.idx button{flex:1;font-size:12px}.idx button i{width:100%}
+ .note{display:none}
+ .nums{grid-template-columns:1fr}.nums div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}.nums div{padding:24px 0}
+ .pillars{grid-template-columns:1fr}.pillar{min-height:0}.pillar h3{padding-top:28px}
+ .posts{grid-template-columns:1fr}.post:first-child{grid-column:auto}
+ .fgrid{grid-template-columns:1fr}
+ .opts.three{grid-template-columns:1fr}.row2{grid-template-columns:1fr}
+ .dh,.db,.df,.steps{padding-left:22px;padding-right:22px}
+ .coast .pin text{font-size:32px}.coast .pin text.s{font-size:23px}.coast .lbl{font-size:20px}
+ .coast .cta{flex-wrap:wrap}.coast .cta .btn{white-space:nowrap;padding:0 20px}
+ .model img{inset:auto;top:8vh;left:-30%;width:160%;max-width:none;height:auto;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 60% at 50% 50%,#000 55%,transparent 100%)}
+ .coast .pin text.s{transform:translateY(14px)}
+ .cue{display:none}
+}
+#homeOpts span{flex-direction:column;align-items:flex-start;gap:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+<script>try{if(sessionStorage.getItem('hs'))document.documentElement.classList.add('skip'),document.body.classList.remove('locked')}catch(e){}</script>
+
+<div id="splash" aria-hidden="true">
+ <i class="hz"></i>
+ <svg viewBox="4 -4 321.726 104"><path id="s-l" fill="currentColor" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path id="s-r" fill="currentColor" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path id="s-b" fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/><g class="word"><path id="halden" fill="currentColor" d="M104 65V28H108.57V44.32H128.05V28H132.62V65H128.05V48.66H108.57V65ZM142.25 65 154.63 28H161.01L173.39 65H168.64L157.05 30.67H158.49L147 65ZM148.21 56.34V52.05H167.43V56.34ZM183.53 65V28H188.1V60.66H205.27V65ZM214.63 65V28H226.04Q226.6 28 228.01 28.03Q229.42 28.05 230.72 28.23Q235 28.8 237.89 31.35Q240.79 33.91 242.26 37.85Q243.72 41.79 243.72 46.5Q243.72 51.23 242.26 55.17Q240.79 59.1 237.89 61.65Q235 64.2 230.72 64.77Q229.43 64.94 228 64.97Q226.57 65 226.04 65ZM219.34 60.63H226.04Q227.01 60.63 228.22 60.57Q229.43 60.52 230.33 60.35Q233.37 59.8 235.24 57.81Q237.12 55.83 237.99 52.88Q238.86 49.93 238.86 46.5Q238.86 43.01 237.98 40.06Q237.09 37.11 235.21 35.15Q233.33 33.19 230.33 32.65Q229.43 32.47 228.2 32.42Q226.97 32.37 226.04 32.37H219.34ZM254.63 65V28H278.01V32.34H259.2V43.93H274.93V48.27H259.2V60.66H278.01V65ZM289.18 65V28H293.8L313.1 56.91V28H317.73V65H313.1L293.8 36.07V65Z"/><path id="estates" fill="currentColor" d="M104 92V78H112.85V79.64H105.73V84.03H111.68V85.67H105.73V90.36H112.85V92ZM133.15 92.29Q131.66 92.29 130.47 91.79Q129.28 91.28 128.51 90.34Q127.73 89.41 127.5 88.12L129.29 87.84Q129.62 89.16 130.7 89.9Q131.77 90.65 133.24 90.65Q134.17 90.65 134.94 90.35Q135.7 90.06 136.15 89.5Q136.6 88.95 136.6 88.19Q136.6 87.73 136.44 87.39Q136.27 87.05 136 86.82Q135.72 86.58 135.37 86.41Q135.02 86.25 134.65 86.14L131.08 85.08Q130.49 84.91 129.95 84.64Q129.41 84.37 128.98 83.97Q128.55 83.57 128.3 82.99Q128.04 82.42 128.04 81.65Q128.04 80.41 128.69 79.52Q129.33 78.64 130.44 78.18Q131.55 77.71 132.94 77.72Q134.35 77.73 135.47 78.22Q136.58 78.71 137.31 79.62Q138.04 80.54 138.3 81.81L136.46 82.13Q136.32 81.28 135.82 80.66Q135.32 80.04 134.57 79.71Q133.81 79.37 132.93 79.36Q132.06 79.35 131.37 79.64Q130.68 79.92 130.28 80.42Q129.87 80.92 129.87 81.57Q129.87 82.21 130.24 82.61Q130.61 83 131.15 83.23Q131.69 83.45 132.21 83.6L134.87 84.37Q135.33 84.49 135.92 84.72Q136.52 84.94 137.09 85.35Q137.65 85.75 138.02 86.42Q138.39 87.08 138.39 88.09Q138.39 89.11 137.98 89.89Q137.58 90.68 136.86 91.21Q136.14 91.74 135.19 92.02Q134.24 92.29 133.15 92.29ZM157.04 92V79.64H152.26V78H163.54V79.64H158.77V92ZM177.12 92 181.81 78H184.22L188.91 92H187.11L182.72 79.01H183.27L178.92 92ZM179.38 88.72V87.1H186.65V88.72ZM207.27 92V79.64H202.49V78H213.77V79.64H209V92ZM228.32 92V78H237.17V79.64H230.06V84.03H236.01V85.67H230.06V90.36H237.17V92ZM257.47 92.29Q255.99 92.29 254.8 91.79Q253.6 91.28 252.83 90.34Q252.06 89.41 251.82 88.12L253.61 87.84Q253.95 89.16 255.02 89.9Q256.1 90.65 257.56 90.65Q258.5 90.65 259.26 90.35Q260.03 90.06 260.48 89.5Q260.92 88.95 260.92 88.19Q260.92 87.73 260.76 87.39Q260.6 87.05 260.32 86.82Q260.05 86.58 259.7 86.41Q259.35 86.25 258.97 86.14L255.4 85.08Q254.82 84.91 254.27 84.64Q253.73 84.37 253.3 83.97Q252.87 83.57 252.62 82.99Q252.37 82.42 252.37 81.65Q252.37 80.41 253.01 79.52Q253.66 78.64 254.77 78.18Q255.87 77.71 257.27 77.72Q258.68 77.73 259.79 78.22Q260.91 78.71 261.64 79.62Q262.37 80.54 262.63 81.81L260.79 82.13Q260.64 81.28 260.14 80.66Q259.64 80.04 258.89 79.71Q258.14 79.37 257.25 79.36Q256.39 79.35 255.7 79.64Q255.01 79.92 254.6 80.42Q254.2 80.92 254.2 81.57Q254.2 82.21 254.56 82.61Q254.93 83 255.47 83.23Q256.01 83.45 256.53 83.6L259.19 84.37Q259.65 84.49 260.25 84.72Q260.85 84.94 261.41 85.35Q261.97 85.75 262.34 86.42Q262.71 87.08 262.71 88.09Q262.71 89.11 262.31 89.89Q261.9 90.68 261.18 91.21Q260.46 91.74 259.51 92.02Q258.56 92.29 257.47 92.29Z"/></g></svg>
+</div>
+
+<header class="nav" id="nav"><div class="wrap">
+ <a class="logo" href="#top" aria-label="Halden Estates, home"><svg viewBox="4 -4 321.726 104" role="img" aria-label="Halden Estates"><g><path fill="currentColor" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path fill="currentColor" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/></g><path fill="currentColor" d="M104 65V28H108.57V44.32H128.05V28H132.62V65H128.05V48.66H108.57V65ZM142.25 65 154.63 28H161.01L173.39 65H168.64L157.05 30.67H158.49L147 65ZM148.21 56.34V52.05H167.43V56.34ZM183.53 65V28H188.1V60.66H205.27V65ZM214.63 65V28H226.04Q226.6 28 228.01 28.03Q229.42 28.05 230.72 28.23Q235 28.8 237.89 31.35Q240.79 33.91 242.26 37.85Q243.72 41.79 243.72 46.5Q243.72 51.23 242.26 55.17Q240.79 59.1 237.89 61.65Q235 64.2 230.72 64.77Q229.43 64.94 228 64.97Q226.57 65 226.04 65ZM219.34 60.63H226.04Q227.01 60.63 228.22 60.57Q229.43 60.52 230.33 60.35Q233.37 59.8 235.24 57.81Q237.12 55.83 237.99 52.88Q238.86 49.93 238.86 46.5Q238.86 43.01 237.98 40.06Q237.09 37.11 235.21 35.15Q233.33 33.19 230.33 32.65Q229.43 32.47 228.2 32.42Q226.97 32.37 226.04 32.37H219.34ZM254.63 65V28H278.01V32.34H259.2V43.93H274.93V48.27H259.2V60.66H278.01V65ZM289.18 65V28H293.8L313.1 56.91V28H317.73V65H313.1L293.8 36.07V65Z"/><path fill="currentColor" d="M104 92V78H112.85V79.64H105.73V84.03H111.68V85.67H105.73V90.36H112.85V92ZM133.15 92.29Q131.66 92.29 130.47 91.79Q129.28 91.28 128.51 90.34Q127.73 89.41 127.5 88.12L129.29 87.84Q129.62 89.16 130.7 89.9Q131.77 90.65 133.24 90.65Q134.17 90.65 134.94 90.35Q135.7 90.06 136.15 89.5Q136.6 88.95 136.6 88.19Q136.6 87.73 136.44 87.39Q136.27 87.05 136 86.82Q135.72 86.58 135.37 86.41Q135.02 86.25 134.65 86.14L131.08 85.08Q130.49 84.91 129.95 84.64Q129.41 84.37 128.98 83.97Q128.55 83.57 128.3 82.99Q128.04 82.42 128.04 81.65Q128.04 80.41 128.69 79.52Q129.33 78.64 130.44 78.18Q131.55 77.71 132.94 77.72Q134.35 77.73 135.47 78.22Q136.58 78.71 137.31 79.62Q138.04 80.54 138.3 81.81L136.46 82.13Q136.32 81.28 135.82 80.66Q135.32 80.04 134.57 79.71Q133.81 79.37 132.93 79.36Q132.06 79.35 131.37 79.64Q130.68 79.92 130.28 80.42Q129.87 80.92 129.87 81.57Q129.87 82.21 130.24 82.61Q130.61 83 131.15 83.23Q131.69 83.45 132.21 83.6L134.87 84.37Q135.33 84.49 135.92 84.72Q136.52 84.94 137.09 85.35Q137.65 85.75 138.02 86.42Q138.39 87.08 138.39 88.09Q138.39 89.11 137.98 89.89Q137.58 90.68 136.86 91.21Q136.14 91.74 135.19 92.02Q134.24 92.29 133.15 92.29ZM157.04 92V79.64H152.26V78H163.54V79.64H158.77V92ZM177.12 92 181.81 78H184.22L188.91 92H187.11L182.72 79.01H183.27L178.92 92ZM179.38 88.72V87.1H186.65V88.72ZM207.27 92V79.64H202.49V78H213.77V79.64H209V92ZM228.32 92V78H237.17V79.64H230.06V84.03H236.01V85.67H230.06V90.36H237.17V92ZM257.47 92.29Q255.99 92.29 254.8 91.79Q253.6 91.28 252.83 90.34Q252.06 89.41 251.82 88.12L253.61 87.84Q253.95 89.16 255.02 89.9Q256.1 90.65 257.56 90.65Q258.5 90.65 259.26 90.35Q260.03 90.06 260.48 89.5Q260.92 88.95 260.92 88.19Q260.92 87.73 260.76 87.39Q260.6 87.05 260.32 86.82Q260.05 86.58 259.7 86.41Q259.35 86.25 258.97 86.14L255.4 85.08Q254.82 84.91 254.27 84.64Q253.73 84.37 253.3 83.97Q252.87 83.57 252.62 82.99Q252.37 82.42 252.37 81.65Q252.37 80.41 253.01 79.52Q253.66 78.64 254.77 78.18Q255.87 77.71 257.27 77.72Q258.68 77.73 259.79 78.22Q260.91 78.71 261.64 79.62Q262.37 80.54 262.63 81.81L260.79 82.13Q260.64 81.28 260.14 80.66Q259.64 80.04 258.89 79.71Q258.14 79.37 257.25 79.36Q256.39 79.35 255.7 79.64Q255.01 79.92 254.6 80.42Q254.2 80.92 254.2 81.57Q254.2 82.21 254.56 82.61Q254.93 83 255.47 83.23Q256.01 83.45 256.53 83.6L259.19 84.37Q259.65 84.49 260.25 84.72Q260.85 84.94 261.41 85.35Q261.97 85.75 262.34 86.42Q262.71 87.08 262.71 88.09Q262.71 89.11 262.31 89.89Q261.9 90.68 261.18 91.21Q260.46 91.74 259.51 92.02Q258.56 92.29 257.47 92.29Z"/></svg></a>
+ <ul>
+  <li><a href="#about">About</a></li>
+  <li><a href="#developments">Developments</a></li>
+  <li><a href="#journal">The Journal</a></li>
+ </ul>
+ <button class="btn gold" data-visit>Book a visit</button>
+ <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i></button>
+</div></header>
+<nav class="mnav" aria-label="Mobile">
+ <a href="#about">About</a><a href="#developments">Developments</a><a href="#journal">The Journal</a>
+ <button class="btn gold" data-visit>Book a visit<span class="ar"></span></button>
+</nav>
+
+<main id="top">
+<section id="gallery" aria-label="The Halden developments as architectural models">
+ <div class="stage" id="stage">
+  <div class="model" data-m="0"><img src="img/zenara-model.webp" alt="Architectural scale model of Zenara Towers: two slender towers joined by a glass sky bridge, lit on a dark stone plinth"></div>
+  <div class="model" data-m="1"><img src="img/ellery-model.webp" alt="Architectural scale model of Ellery Court: three white five-storey buildings around a courtyard garden" loading="lazy"></div>
+  <div class="model" data-m="2"><img src="img/calder-model.webp" alt="Architectural scale model of Calder Ridge: villas around a central park with clubhouse, pool and courts, and a row of ocean-front villas with pools" loading="lazy"></div>
+
+  <div class="copy">
+   <div class="card" data-c="0">
+    <span class="eyebrow">Halden Estates · Los Angeles</span>
+    <h1>The feeling of home starts here.</h1>
+    <p>Three Los Angeles addresses, each designed around how a home should feel long before you arrive.</p>
+   </div>
+   <div class="card" data-c="1">
+    <span class="eyebrow">Downtown Los Angeles</span>
+    <h2>Zenara Towers</h2>
+    <p>Two towers joined by a glass sky bridge, with a pool twenty floors above the city.</p>
+    <div class="facts"><div><b>38 &amp; 32</b><span>floors</span></div><div><b>3 bed</b><span>homes</span></div><div><b>1,728</b><span>sq ft each</span></div></div>
+    <a class="btn line" href="dev/zenara.html">Explore Zenara Towers<span class="ar"></span></a>
+   </div>
+   <div class="card" data-c="2">
+    <span class="eyebrow">Santa Monica</span>
+    <h2>Ellery Court</h2>
+    <p>Sixty homes in three low buildings around a quiet garden, ten minutes from the ocean.</p>
+    <div class="facts"><div><b>3</b><span>buildings</span></div><div><b>60</b><span>homes</span></div><div><b>2 bed</b><span>1,140 sq ft</span></div></div>
+    <a class="btn line" href="dev/ellery.html">Explore Ellery Court<span class="ar"></span></a>
+   </div>
+   <div class="card" data-c="3">
+    <span class="eyebrow">Malibu</span>
+    <h2>Calder Ridge</h2>
+    <p>Twenty-four villas around a private park on eighteen acres above the Pacific, with a clubhouse, pool and courts at its heart.</p>
+    <div class="facts"><div><b>24</b><span>villas</span></div><div><b>18</b><span>acres</span></div><div><b>3 &amp; 5</b><span>bedrooms</span></div></div>
+    <a class="btn line" href="dev/calder.html">Explore Calder Ridge<span class="ar"></span></a>
+   </div>
+  </div>
+
+  <div class="idx" id="idx">
+   <button data-go="1"><i><b></b></i>Zenara Towers</button>
+   <button data-go="2"><i><b></b></i>Ellery Court</button>
+   <button data-go="3"><i><b></b></i>Calder Ridge</button>
+  </div>
+  <p class="note">Concept project · illustrative images</p>
+  <div class="cue" id="cue">Scroll<i></i></div>
+
+ </div>
+</section>
+
+<section class="s" id="about">
+ <div class="wrap">
+  <div class="grid">
+   <div class="reveal"><span class="eyebrow">Who we are</span><h2>A home begins long before you walk through its door.</h2></div>
+   <div class="reveal d1"><p>Halden Estates is a Los Angeles developer of considered homes. We design every building around light, calm and the way people actually live, and we show you all of it honestly before you decide.</p><a class="tlink" href="#way">The Halden way<span class="ar" style="width:16px;height:1px;background:currentColor;display:inline-block"></span></a></div>
+  </div>
+  <div class="nums">
+   <div class="reveal"><b data-n="3">0</b><span>developments across Los Angeles</span></div>
+   <div class="reveal d1"><b data-n="1">0</b><span>coastline, from downtown to Malibu</span></div>
+   <div class="reveal d2"><b>0</b><span>pressure, from first look to keys</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="developments">
+ <div class="wrap">
+  <div class="head">
+   <div class="reveal"><span class="eyebrow" style="color:var(--ivory)">Our developments</span><h2>Three ways to live in Los Angeles.</h2></div>
+   <p class="reveal d1">A tower above downtown, a garden court by the ocean and a private ridge in Malibu. Each one is designed around a different pace of life.</p>
+  </div>
+  <article class="dv">
+   <a class="dv-img reveal" href="dev/zenara.html" aria-label="Explore Zenara Towers"><img src="img/zenara-hero-dusk.webp" alt="Zenara Towers at blue hour above Downtown Los Angeles" loading="lazy"></a>
+   <div class="dv-t reveal d1">
+    <span class="area">Downtown Los Angeles</span>
+    <h3>Zenara Towers</h3>
+    <p class="dv-line">For people who want the city at their feet.</p>
+    <p>Two glass towers of 38 and 32 floors, joined on the 20th floor by a sky bridge with a pool and lounge. Every home is a corner home, with windows on two sides and a balcony that catches the evening light.</p>
+    <dl><div><dt>Homes</dt><dd>3 bedrooms</dd></div><div><dt>Size</dt><dd>1,728 sq ft</dd></div><div><dt>Ceilings</dt><dd>10 ft</dd></div><div><dt>Signature</dt><dd>Sky bridge pool</dd></div></dl>
+    <p class="near"><b>Nearby</b> Grand Park, The Broad and the Arts District</p>
+    <a class="btn gold" href="dev/zenara.html">Explore Zenara Towers<span class="ar"></span></a>
+   </div>
+  </article>
+  <article class="dv rev">
+   <a class="dv-img reveal" href="dev/ellery.html" aria-label="Explore Ellery Court"><img src="img/ellery-hero-dusk.webp" alt="Ellery Court at dusk on a palm-lined Santa Monica street" loading="lazy"></a>
+   <div class="dv-t reveal d1">
+    <span class="area">Santa Monica</span>
+    <h3>Ellery Court</h3>
+    <p class="dv-line">For people who want the ocean in their week.</p>
+    <p>Sixty homes in three five-storey buildings around a shaded garden. Mornings start in the courtyard, evenings end on the rooftop deck, and the beach is a short bike ride away.</p>
+    <dl><div><dt>Homes</dt><dd>60, 2 bedrooms</dd></div><div><dt>Size</dt><dd>1,140 sq ft</dd></div><div><dt>Ceilings</dt><dd>9 ft</dd></div><div><dt>Signature</dt><dd>Rooftop deck</dd></div></dl>
+    <p class="near"><b>Nearby</b> Main Street, Palisades Park and the Santa Monica Pier</p>
+    <a class="btn gold" href="dev/ellery.html">Explore Ellery Court<span class="ar"></span></a>
+   </div>
+  </article>
+  <article class="dv">
+   <a class="dv-img reveal" href="dev/calder.html" aria-label="Explore Calder Ridge"><img src="img/calder-hero-sunset.webp" alt="Calder Ridge at sunset: a ring of villas around a central park above the Pacific" loading="lazy"></a>
+   <div class="dv-t reveal d1">
+    <span class="area">Malibu</span>
+    <h3>Calder Ridge</h3>
+    <p class="dv-line">For people who want space, quiet and a view.</p>
+    <p>Twenty-four villas on eighteen acres, set around a private park with a clubhouse, pool and courts. The eight Ridge Villas sit on the ocean side, each with its own infinity pool.</p>
+    <dl><div><dt>Villas</dt><dd>3 and 5 bedrooms</dd></div><div><dt>Size</dt><dd>2,720 to 4,640 sq ft</dd></div><div><dt>Ceilings</dt><dd>10 to 11 ft</dd></div><div><dt>Signature</dt><dd>Clubhouse and pool</dd></div></dl>
+    <p class="near"><b>Nearby</b> Zuma Beach, Point Dume and the Malibu Country Mart</p>
+    <a class="btn gold" href="dev/calder.html">Explore Calder Ridge<span class="ar"></span></a>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="s" id="life">
+ <div class="wrap">
+  <div class="head">
+   <div class="reveal"><span class="eyebrow">Life beyond the floor plan</span><h2>One place in every development, made to remember.</h2></div>
+   <p class="reveal d1">Each development has one shared space we designed first, then built the rest around it.</p>
+  </div>
+  <div class="life">
+   <figure class="tile reveal"><img src="img/zenara-skybridge.webp" alt="Pool inside the Zenara sky bridge at sunset, overlooking Los Angeles" loading="lazy"><figcaption class="tc"><span>Zenara Towers · 20th floor</span><h3>The sky bridge pool</h3><p>A glass bridge between the towers, with a pool and lounge looking over the city.</p></figcaption></figure>
+   <figure class="tile reveal d1"><img src="img/ellery-rooftop.webp" alt="Ellery Court rooftop deck with fire pit and ocean view at sunset" loading="lazy"><figcaption class="tc"><span>Ellery Court</span><h3>The rooftop deck</h3><p>Fire pit, pergola and a view to the Pacific.</p></figcaption></figure>
+   <figure class="tile reveal d2"><img src="img/calder-clubhouse.webp" alt="Calder Ridge clubhouse and main infinity pool at golden hour" loading="lazy"><figcaption class="tc"><span>Calder Ridge</span><h3>Clubhouse and main pool</h3><p>An infinity pool on the hill, for the whole community.</p></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="way">
+ <div class="wrap">
+  <div class="head"><div class="reveal"><span class="eyebrow">The Halden way</span><h2>How we build, and how we sell.</h2></div></div>
+  <div class="pillars">
+   <div class="pillar reveal"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 22s6-11 16-11 16 11 16 11-6 11-16 11S6 22 6 22Z"/><circle cx="22" cy="22" r="5"/></svg><h3>Experience before arrival</h3><p>Walk through your home from the front door, room by room, before you visit.</p></div>
+   <div class="pillar reveal d1"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 36h32M10 36V18l12-9 12 9v18"/><path d="M18 36v-9h8v9"/></svg><h3>Life beyond the floor plan</h3><p>Shared spaces, light and views designed as carefully as the rooms.</p></div>
+   <div class="pillar reveal d2"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="8" y="8" width="28" height="28" rx="2"/><path d="M8 18h28M18 18v18"/></svg><h3>Nothing left to guess</h3><p>Every size, ceiling height and facing direction shown clearly, on every plan.</p></div>
+   <div class="pillar reveal d3"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 30c6 0 6-8 12-8s6 8 12 8 6-8 8-8"/><circle cx="36" cy="14" r="3"/></svg><h3>A journey without pressure</h3><p>Visit when you are ready. One contact from first look to keys.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="s" id="journal">
+ <div class="wrap">
+  <div class="head">
+   <div class="reveal"><span class="eyebrow">From the Journal</span><h2>Notes on living well in Los Angeles.</h2></div>
+   <a class="tlink reveal d1" href="#journal">All stories</a>
+  </div>
+  <div class="posts">
+   <a class="post reveal" href="#journal"><div class="ph"><img src="img/zenara-street.webp" alt="Zenara Towers lobby glowing at dusk behind a stone colonnade" loading="lazy"></div><span class="cat">Notes from Home</span><h3>How light moves through a Zenara home, from sunrise to the city at night</h3><small>6 min read</small></a>
+   <a class="post reveal d1" href="#journal"><div class="ph"><img src="img/ellery-aerial-s.webp" alt="Aerial view of Ellery Court and Santa Monica at golden hour" loading="lazy"></div><span class="cat">Field Notes</span><h3>A weekend in Santa Monica, ten minutes from Ellery Court</h3><small>5 min read</small></a>
+   <a class="post reveal d2" href="#journal"><div class="ph"><img src="img/zenara-model-s.webp" alt="Scale model of Zenara Towers in a gallery" loading="lazy"></div><span class="cat">The Journal</span><h3>Buying a home before it’s built: what to ask</h3><small>8 min read</small></a>
+   <a class="post reveal d1" href="#journal"><div class="ph"><img src="img/calder-clubhouse-s.webp" alt="Calder Ridge pool terrace at golden hour" loading="lazy"></div><span class="cat">Notes from Home</span><h3>Designing a villa around the sunset</h3><small>4 min read</small></a>
+   <a class="post reveal d2" href="#journal"><div class="ph"><img src="img/ellery-model-s.webp" alt="Scale model of Ellery Court in a gallery" loading="lazy"></div><span class="cat">Field Notes</span><h3>Why we start every building with a model you can walk around</h3><small>5 min read</small></a>
+  </div>
+ </div>
+</section>
+
+<section id="invite">
+ <img src="img/zenara-street.webp" alt="" loading="lazy" id="inviteImg">
+ <div class="wrap">
+  <span class="eyebrow reveal">Book a visit</span>
+  <h2 class="reveal d1">When you’re ready, we’d love to show you around.</h2>
+  <div class="reveal d2"><button class="btn gold" data-visit>Book a visit<span class="ar"></span></button></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="#top" aria-label="Halden Estates, back to top"><svg viewBox="4 -4 321.726 104" role="img" aria-label="Halden Estates"><g><path fill="currentColor" d="M12 35L38 28V92H31.07V37.87L28.47 38.57V92H21.53V40.43L18.93 41.13V92H12Z"/><path fill="currentColor" d="M58 11L84 4V92H77.07V13.87L74.47 14.57V92H67.53V16.43L64.93 17.13V92H58Z"/><path fill="#C9A35B" d="M38 54H58V57H38ZM38 60.5H58V63.5H38Z"/></g><path fill="currentColor" d="M104 65V28H108.57V44.32H128.05V28H132.62V65H128.05V48.66H108.57V65ZM142.25 65 154.63 28H161.01L173.39 65H168.64L157.05 30.67H158.49L147 65ZM148.21 56.34V52.05H167.43V56.34ZM183.53 65V28H188.1V60.66H205.27V65ZM214.63 65V28H226.04Q226.6 28 228.01 28.03Q229.42 28.05 230.72 28.23Q235 28.8 237.89 31.35Q240.79 33.91 242.26 37.85Q243.72 41.79 243.72 46.5Q243.72 51.23 242.26 55.17Q240.79 59.1 237.89 61.65Q235 64.2 230.72 64.77Q229.43 64.94 228 64.97Q226.57 65 226.04 65ZM219.34 60.63H226.04Q227.01 60.63 228.22 60.57Q229.43 60.52 230.33 60.35Q233.37 59.8 235.24 57.81Q237.12 55.83 237.99 52.88Q238.86 49.93 238.86 46.5Q238.86 43.01 237.98 40.06Q237.09 37.11 235.21 35.15Q233.33 33.19 230.33 32.65Q229.43 32.47 228.2 32.42Q226.97 32.37 226.04 32.37H219.34ZM254.63 65V28H278.01V32.34H259.2V43.93H274.93V48.27H259.2V60.66H278.01V65ZM289.18 65V28H293.8L313.1 56.91V28H317.73V65H313.1L293.8 36.07V65Z"/><path fill="currentColor" d="M104 92V78H112.85V79.64H105.73V84.03H111.68V85.67H105.73V90.36H112.85V92ZM133.15 92.29Q131.66 92.29 130.47 91.79Q129.28 91.28 128.51 90.34Q127.73 89.41 127.5 88.12L129.29 87.84Q129.62 89.16 130.7 89.9Q131.77 90.65 133.24 90.65Q134.17 90.65 134.94 90.35Q135.7 90.06 136.15 89.5Q136.6 88.95 136.6 88.19Q136.6 87.73 136.44 87.39Q136.27 87.05 136 86.82Q135.72 86.58 135.37 86.41Q135.02 86.25 134.65 86.14L131.08 85.08Q130.49 84.91 129.95 84.64Q129.41 84.37 128.98 83.97Q128.55 83.57 128.3 82.99Q128.04 82.42 128.04 81.65Q128.04 80.41 128.69 79.52Q129.33 78.64 130.44 78.18Q131.55 77.71 132.94 77.72Q134.35 77.73 135.47 78.22Q136.58 78.71 137.31 79.62Q138.04 80.54 138.3 81.81L136.46 82.13Q136.32 81.28 135.82 80.66Q135.32 80.04 134.57 79.71Q133.81 79.37 132.93 79.36Q132.06 79.35 131.37 79.64Q130.68 79.92 130.28 80.42Q129.87 80.92 129.87 81.57Q129.87 82.21 130.24 82.61Q130.61 83 131.15 83.23Q131.69 83.45 132.21 83.6L134.87 84.37Q135.33 84.49 135.92 84.72Q136.52 84.94 137.09 85.35Q137.65 85.75 138.02 86.42Q138.39 87.08 138.39 88.09Q138.39 89.11 137.98 89.89Q137.58 90.68 136.86 91.21Q136.14 91.74 135.19 92.02Q134.24 92.29 133.15 92.29ZM157.04 92V79.64H152.26V78H163.54V79.64H158.77V92ZM177.12 92 181.81 78H184.22L188.91 92H187.11L182.72 79.01H183.27L178.92 92ZM179.38 88.72V87.1H186.65V88.72ZM207.27 92V79.64H202.49V78H213.77V79.64H209V92ZM228.32 92V78H237.17V79.64H230.06V84.03H236.01V85.67H230.06V90.36H237.17V92ZM257.47 92.29Q255.99 92.29 254.8 91.79Q253.6 91.28 252.83 90.34Q252.06 89.41 251.82 88.12L253.61 87.84Q253.95 89.16 255.02 89.9Q256.1 90.65 257.56 90.65Q258.5 90.65 259.26 90.35Q260.03 90.06 260.48 89.5Q260.92 88.95 260.92 88.19Q260.92 87.73 260.76 87.39Q260.6 87.05 260.32 86.82Q260.05 86.58 259.7 86.41Q259.35 86.25 258.97 86.14L255.4 85.08Q254.82 84.91 254.27 84.64Q253.73 84.37 253.3 83.97Q252.87 83.57 252.62 82.99Q252.37 82.42 252.37 81.65Q252.37 80.41 253.01 79.52Q253.66 78.64 254.77 78.18Q255.87 77.71 257.27 77.72Q258.68 77.73 259.79 78.22Q260.91 78.71 261.64 79.62Q262.37 80.54 262.63 81.81L260.79 82.13Q260.64 81.28 260.14 80.66Q259.64 80.04 258.89 79.71Q258.14 79.37 257.25 79.36Q256.39 79.35 255.7 79.64Q255.01 79.92 254.6 80.42Q254.2 80.92 254.2 81.57Q254.2 82.21 254.56 82.61Q254.93 83 255.47 83.23Q256.01 83.45 256.53 83.6L259.19 84.37Q259.65 84.49 260.25 84.72Q260.85 84.94 261.41 85.35Q261.97 85.75 262.34 86.42Q262.71 87.08 262.71 88.09Q262.71 89.11 262.31 89.89Q261.9 90.68 261.18 91.21Q260.46 91.74 259.51 92.02Q258.56 92.29 257.47 92.29Z"/></svg></a><p class="tag">The feeling of home starts here.</p></div>
+   <div><h4>Developments</h4><ul><li><a href="dev/zenara.html">Zenara Towers</a></li><li><a href="dev/ellery.html">Ellery Court</a></li><li><a href="dev/calder.html">Calder Ridge</a></li></ul></div>
+   <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#journal">The Journal</a></li><li><button data-visit>Book a visit</button></li></ul></div>
+   <div><h4>Sales gallery</h4>
+    <address>Halden Estates Sales Gallery<br>Downtown Los Angeles, CA 90017<br>(213) 555-0148<br>hello@halden-estates.example<br>Tuesday to Sunday, 10 am to 6 pm</address>
+    <div class="social">
+     <a href="#top" aria-label="Instagram (concept)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+     <a href="#top" aria-label="LinkedIn (concept)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6h.05c.46-.87 1.6-1.8 3.3-1.8 3.5 0 4.15 2.3 4.15 5.3V20h-3.5v-5.2c0-1.25-.02-2.85-1.74-2.85-1.74 0-2 1.36-2 2.76V20H10z"/></svg></a>
+     <a href="#top" aria-label="YouTube (concept)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15V9l5.2 3z"/></svg></a>
+    </div>
+   </div>
+  </div>
+  <div class="fine"><span>Halden Estates is a concept project for a design portfolio. It is not a real company, and nothing here is for sale.</span><span>© 2026 Halden Estates (concept)</span></div>
+ </div>
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt">
+ <div class="bg" data-close></div>
+ <div class="sheet">
+  <div class="dh"><b id="dt">Book a visit</b><button class="x" data-close aria-label="Close"></button></div>
+  <div class="steps" id="bars"><i class="on"></i><i></i><i></i></div>
+  <form class="db" id="vf" novalidate>
+   <div class="step on" data-s="0">
+    <h3>Where would you like to visit?</h3><p>Choose a development and the home you have in mind.</p>
+    <div class="opts" id="devOpts">
+     <label class="opt"><input type="radio" name="dev" value="Zenara Towers" checked><span><img src="img/zenara-hero-dusk-s.webp" alt="">Zenara Towers<em>Downtown Los Angeles</em></span></label>
+     <label class="opt"><input type="radio" name="dev" value="Ellery Court"><span><img src="img/ellery-hero-dusk-s.webp" alt="">Ellery Court<em>Santa Monica</em></span></label>
+     <label class="opt"><input type="radio" name="dev" value="Calder Ridge"><span><img src="img/calder-hero-sunset-s.webp" alt="">Calder Ridge<em>Malibu</em></span></label>
+    </div>
+    <span class="lab">Home type</span>
+    <div class="opts two" id="homeOpts"></div>
+   </div>
+   <div class="step" data-s="1">
+    <h3>How and when?</h3><p>Visit our sales gallery, or take a private video tour from home.</p>
+    <div class="opts two">
+     <label class="opt"><input type="radio" name="how" value="At the sales gallery" checked><span>At the sales gallery</span></label>
+     <label class="opt"><input type="radio" name="how" value="Video tour"><span>Video tour</span></label>
+    </div>
+    <span class="lab">Preferred date</span><input class="f" type="date" name="date" id="date">
+    <span class="lab">Time of day</span>
+    <div class="opts three">
+     <label class="opt"><input type="radio" name="slot" value="Morning" checked><span>Morning</span></label>
+     <label class="opt"><input type="radio" name="slot" value="Afternoon"><span>Afternoon</span></label>
+     <label class="opt"><input type="radio" name="slot" value="Evening"><span>Evening</span></label>
+    </div>
+   </div>
+   <div class="step" data-s="2">
+    <h3>Your details</h3><p>We’ll confirm your visit within one working day.</p>
+    <div class="row2"><div><span class="lab">Full name</span><input class="f" name="name" autocomplete="name"></div><div><span class="lab">Phone</span><input class="f" name="phone" type="tel" autocomplete="tel"></div></div>
+    <span class="lab">Email</span><input class="f" name="email" type="email" autocomplete="email">
+    <span class="lab">How did you hear about us?</span>
+    <select class="f" name="src"><option>Instagram</option><option>A friend</option><option>Search</option><option>Driving past</option><option>Other</option></select>
+    <span class="lab">Anything we should know?</span><textarea class="f" name="note"></textarea>
+    <label class="chk"><input type="checkbox" name="ok"> I agree to be contacted about this visit. This is a concept project, so nothing is sent.</label>
+   </div>
+   <div class="step done" data-s="3">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>Thank you. Your visit is requested.</h3><p>Here is what you asked for.</p>
+    <dl class="sum" id="sum"></dl>
+    <p class="cnote">Halden Estates is a concept project, so this request was not sent anywhere.</p>
+   </div>
+   <p class="err" id="err" role="alert"></p>
+  </form>
+  <div class="df"><button class="btn back" id="back" type="button">Back</button><button class="btn navy" id="next" type="button">Continue<span class="ar"></span></button></div>
+ </div>
+</div>
+
+<script src="vendor/lenis.min.js"></script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>1-Math.pow(1-t,3),smooth=t=>t*t*(3-2*t);
+
+/* splash */
+const html=document.documentElement;
+function endSplash(){document.body.classList.remove('locked');$('#splash').classList.add('out');try{sessionStorage.setItem('hs',1)}catch(e){}}
+if(!html.classList.contains('skip')) setTimeout(endSplash,reduce?200:2500);
+
+/* smooth scroll */
+let lenis=null;
+if(!reduce&&window.Lenis){lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+const go=(y)=>lenis?lenis.scrollTo(y,{duration:1.6}):scrollTo({top:y,behavior:'smooth'});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id==='#top'?document.body:$(id);if(!t)return;e.preventDefault();closeMenu();go(id==='#top'?0:t.getBoundingClientRect().top+scrollY-(id==='#developments'?0:10))}));
+
+/* nav */
+const nav=$('#nav'),gal=$('#gallery');let lastY=0;
+function navState(y){const gEnd=gal.offsetTop+gal.offsetHeight-innerHeight;
+ nav.classList.toggle('solid',y>gEnd+40);nav.classList.toggle('dark',y>40&&y<=gEnd+40);
+ nav.classList.toggle('hide',y>gEnd+300&&y>lastY+2&&!document.body.classList.contains('open'));if(y<lastY-2)nav.classList.remove('hide');lastY=y}
+const menuBtn=$('#menuBtn');
+function closeMenu(){document.body.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}
+menuBtn.addEventListener('click',()=>{const o=document.body.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+
+/* gallery */
+const models=$$('.model'),cards=$$('.card'),idxB=$$('#idx button'),cue=$('#cue');
+const T=[.30,.62],W=.18; // transition starts and width
+let gp=0,gpS=0;
+function gallery(p){
+ const r=[1,smooth(clamp((p-T[0])/W)),smooth(clamp((p-T[1])/W))];
+ models.forEach((m,i)=>{
+  const shown=r[i],cover=i<2?r[i+1]:0;
+  m.style.clipPath=i?`inset(${((1-shown)*100).toFixed(2)}% 0 0 0)`:'none';
+  m.style.visibility=shown<=0?'hidden':'visible';
+  m.style.filter=`brightness(${(1-.55*cover).toFixed(3)})`;
+  m.firstElementChild.style.transform=`translate3d(0,${(-4*cover).toFixed(2)}%,0) scale(${(1.06-.06*shown).toFixed(4)})`;
+ });
+ const mob=innerWidth<=640;
+ const ca=[
+  1-smooth(clamp((p-.06)/.06)),
+  smooth(clamp((p-.12)/.07))*(1-smooth(clamp((p-T[0])/.05))),
+  smooth(clamp((p-(T[0]+W*.7))/.07))*(1-smooth(clamp((p-T[1])/.05))),
+  smooth(clamp((p-(T[1]+W*.7))/.07))
+ ];
+ cards.forEach((c,i)=>{const a=ca[i],off=(1-a)*24;c.style.opacity=a.toFixed(3);
+  c.style.transform=mob?`translateY(${off}px)`:`translateY(calc(-50% + ${off}px))`;c.classList.toggle('on',a>.6)});
+ const bounds=[[.12,T[0]+W/2],[T[0]+W/2,T[1]+W/2],[T[1]+W/2,1]];
+ idxB.forEach((b,i)=>{const [l,rr]=bounds[i];b.classList.toggle('on',p>=l&&p<rr);b.querySelector('b').style.transform=`scaleX(${clamp((p-l)/(rr-l)).toFixed(3)})`});
+ $('#idx').style.opacity=smooth(clamp((p-.08)/.06)).toFixed(3);
+ cue.style.opacity=(1-clamp(p/.04)).toFixed(2);
+}
+idxB.forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.go;const mid=[0,.2,T[0]+W+.06,T[1]+W+.08][k];go(gal.offsetTop+mid*(gal.offsetHeight-innerHeight))}));
+
+/* reveals + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);const n=e.target.querySelector('[data-n]');if(n){const to=+n.dataset.n;let s=null;const f=t=>{s=s||t;const k=clamp((t-s)/1200);n.textContent=Math.round(to*ease(k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}}),{rootMargin:'0px 0px -12% 0px'});
+$$('.reveal').forEach(r=>io.observe(r));
+
+/* parallax */
+const tiles=$$('.tile img'),inv=$('#inviteImg'),invS=$('#invite');
+function para(){const h=innerHeight;
+ tiles.forEach(im=>{const r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=(r.top+r.height/2-h/2)/h;im.style.transform=`translate3d(0,${(k*-6).toFixed(2)}%,0) scale(1.12)`});
+ const r=invS.getBoundingClientRect();if(r.bottom>0&&r.top<h){const k=(r.top+r.height/2-h/2)/h;inv.style.transform=`translate3d(0,${(k*-7).toFixed(2)}%,0)`}}
+
+/* loop */
+function tick(){
+ const y=scrollY;navState(y);
+ const len=gal.offsetHeight-innerHeight;gp=clamp((y-gal.offsetTop)/len);
+ gpS=gp;
+ gallery(gpS);para();requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+/* visit drawer */
+const dr=$('#drawer'),f=$('#vf'),steps=$$('.step'),bars=$$('#bars i'),next=$('#next'),back=$('#back'),err=$('#err');let st=0,lastFocus=null;
+const homes={'Zenara Towers':[['3 bedroom','1,728 sq ft']],'Ellery Court':[['2 bedroom','1,140 sq ft']],'Calder Ridge':[['Garden Villa, 3 bed','2,720 sq ft'],['Ridge Villa, 5 bed','4,640 sq ft']]};
+function fillHomes(){const d=f.dev.value;$('#homeOpts').innerHTML='';homes[d].forEach((h,i)=>{const l=document.createElement('label');l.className='opt';const inp=document.createElement('input');inp.type='radio';inp.name='home';inp.value=h[0];if(!i)inp.checked=true;const sp=document.createElement('span');sp.textContent=h[0];const em=document.createElement('em');em.textContent=h[1];sp.appendChild(em);l.append(inp,sp);$('#homeOpts').appendChild(l)})}
+$$('input[name=dev]').forEach(i=>i.addEventListener('change',fillHomes));fillHomes();
+const dIn=$('#date');const t0=new Date();t0.setDate(t0.getDate()+2);dIn.min=t0.toISOString().slice(0,10);dIn.value=dIn.min;
+function show(n){st=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n));bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,2)));err.textContent='';
+ back.style.visibility=n>0&&n<3?'visible':'hidden';next.firstChild.textContent=n===2?'Request visit':n===3?'Close':'Continue';$('.db').scrollTop=0}
+function openVisit(dev){lastFocus=document.activeElement;closeMenu();if(dev){const r=$(`input[name=dev][value="${dev}"]`);if(r){r.checked=true;fillHomes()}}show(0);dr.classList.add('open');document.body.classList.add('locked');lenis&&lenis.stop();setTimeout(()=>$('.x').focus(),300)}
+function closeVisit(){dr.classList.remove('open');document.body.classList.remove('locked');lenis&&lenis.start();if(st===3){f.reset();fillHomes();dIn.value=dIn.min}lastFocus&&lastFocus.focus()}
+$$('[data-visit]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openVisit(null)}));
+$$('[data-close]').forEach(b=>b.addEventListener('click',closeVisit));
+{const V={'#visit-zenara':'Zenara Towers','#visit-ellery':'Ellery Court','#visit-calder':'Calder Ridge'}[location.hash];if(V)setTimeout(()=>openVisit(V),html.classList.contains('skip')?300:2700)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contains('open'))closeVisit()});
+back.addEventListener('click',()=>show(Math.max(0,st-1)));
+next.addEventListener('click',()=>{
+ if(st===1&&!f.date.value){err.textContent='Please choose a date.';return}
+ if(st===2){const v=f.name.value.trim(),em=f.email.value.trim();
+  if(!v){err.textContent='Please add your name.';f.name.focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please add a valid email.';f.email.focus();return}
+  if(!f.ok.checked){err.textContent='Please tick the box to continue.';return}
+  const rows=[['Development',f.dev.value],['Home',f.home.value],['Visit',f.how.value],['Date',new Date(f.date.value+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'})],['Time',f.slot.value],['Name',v],['Email',em]];
+  const sum=$('#sum');sum.innerHTML='';rows.forEach(([a,b])=>{const d=document.createElement('div');const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');dd.textContent=b;d.append(dt,dd);sum.appendChild(d)})}
+ if(st===3){closeVisit();return}
+ show(st+1)});
+})();
+</script>
+</body>
+</html>
