@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anushka Jadhav · Designer &amp; marketer</title>
-<meta name="description" content="Anushka Jadhav designs and grows brands: websites, apps, brand identities, social media and performance marketing.">
+<meta name="description" content="Anushka Jadhav designs and grows brands: websites, apps, brand identities and performance marketing.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -304,7 +304,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
   <div class="eyebrow fade"><span>Designer &amp; marketer</span><span><i class="dot"></i>Available for new projects</span><span>Mumbai, working worldwide</span></div>
   <div class="heroTop">
     <h1><span class="ln"><span>I design, build &amp; grow <span class="serif">brands</span>.</span></span></h1>
-    <p class="fade">Websites, apps, brands, social and ads, from first sketch to first customer.</p>
+    <p class="fade">Websites, apps, brands and ads, from first sketch to first customer.</p>
   </div>
 </div></header>
 
@@ -322,18 +322,16 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
       <li><small>01</small>Website design &amp; build<span class="bar"><i></i></span></li>
       <li><small>02</small>App design<span class="bar"><i></i></span></li>
       <li><small>03</small>Brand development<span class="bar"><i></i></span></li>
-      <li><small>04</small>Social media<span class="bar"><i></i></span></li>
-      <li><small>05</small>Performance marketing<span class="bar"><i></i></span></li>
+      <li><small>04</small>Performance marketing<span class="bar"><i></i></span></li>
     </ul>
     <div class="desc" id="desc">
       <div><h3>Websites that win you clients.</h3><p>Designed around your brand, built by my developer partners to load fast, rank on Google and turn visitors into enquiries.</p><a class="more" href="work/pet-r-pals.html#website">See the Pet R Pals shop →</a></div>
       <div><h3>Apps people love to use.</h3><p>Clean, intuitive screens from first idea to clickable prototype, ready for your developers.</p><a class="more" href="work/yearbloom.html#product">See the Yearbloom planner →</a></div>
       <div><h3>A brand people remember.</h3><p>Logo, colours, typography and voice, built as one system that looks right everywhere.</p><a class="more" href="work/pet-r-pals.html#brand">See the Pet R Pals branding →</a></div>
-      <div><h3>Content that stops the scroll.</h3><p>Strategy, post design and a monthly calendar, so your brand shows up consistently.</p></div>
       <div><h3>Ads that bring real returns.</h3><p>Meta and Google campaigns, tested and tracked, so every rupee is accountable.</p></div>
     </div>
   </div>
-  <div class="stageWrap"><div class="stage" id="stage"><span class="big" id="sbig">01</span><span class="count" id="scount">01 / 05</span><div class="shot" id="sShot"><canvas id="cStory"></canvas><img id="sImg" alt=""></div><span class="mine" id="sMine"><i></i><span>My work</span></span></div></div>
+  <div class="stageWrap"><div class="stage" id="stage"><span class="big" id="sbig">01</span><span class="count" id="scount">01 / 04</span><div class="shot" id="sShot"><canvas id="cStory"></canvas><img id="sImg" alt=""></div><span class="mine" id="sMine"><i></i><span>My work</span></span></div></div>
 </div></section>
 
 <section class="projects" id="work"><div class="pin" id="ppin">
@@ -351,8 +349,7 @@ footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin
     <a class="row" href="work/pet-r-pals.html#website"><small>01</small><h4>Website design &amp; build</h4><p>Strategy, design, build and launch · see Pet R Pals</p><span class="ar">→</span></a>
     <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=App%20design%20inquiry"><small>02</small><h4>App design</h4><p>Flows, screens and clickable prototypes</p><span class="ar">→</span></a>
     <a class="row" href="work/pet-r-pals.html#brand"><small>03</small><h4>Brand development</h4><p>Positioning, logo, packaging and voice · see Pet R Pals</p><span class="ar">→</span></a>
-    <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Social%20media%20inquiry"><small>04</small><h4>Social media</h4><p>Strategy, post design and content calendars</p><span class="ar">→</span></a>
-    <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Performance%20marketing%20inquiry"><small>05</small><h4>Performance marketing</h4><p>Meta and Google campaigns that are tracked and tested</p><span class="ar">→</span></a>
+    <a class="row" href="mailto:jadhavanushka96@gmail.com?subject=Performance%20marketing%20inquiry"><small>04</small><h4>Performance marketing</h4><p>Meta and Google campaigns that are tracked and tested</p><span class="ar">→</span></a>
   </div>
 </div></section>
 
@@ -412,18 +409,18 @@ const SHELF=p=>SETS[p.name]?`<div class="shelf${p.name==='Halden Estates'?' navy
   /* projects gallery */
   const prow=$('prow');
   prow.innerHTML=G.map((p,i)=>`<a class="pj" href="${p.cs||'mailto:jadhavanushka96@gmail.com?subject=Case%20study%20-%20'+encodeURIComponent(p.name)}" data-view><div class="img"><span class="mine${p.soon?' soon':''}"><b>My work</b>0${i+1} · ${p.name}</span><div class="in">${p.svg}${SHELF(p)}</div></div><div class="meta"><div><h4><small>0${i+1}</small>${p.name}</h4><p>${p.tags}</p></div><span class="pill${p.url?' live':p.ready?' ready':p.soon?' soon':''}">${p.pill||'Concept · case study soon'}</span></div></a>`).join('')+
-    `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands, social and ads</p></div></div></a>`;
+    `<a class="pj end" href="mailto:jadhavanushka96@gmail.com?subject=Project%20inquiry"><div class="img"><b>Your brand<br><em>could be next.</em></b><span>Send an inquiry<i>→</i></span></div><div class="meta"><div><h4>Taking on new work</h4><p>Websites, apps, brands and ads</p></div></div></a>`;
   {const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.35});prow.querySelectorAll('.pj').forEach(c=>io.observe(c));}
   const pjs=[...prow.querySelectorAll('.pj')],pins=pjs.map(p=>p.querySelector('.in')).filter(Boolean);
 
   /* marquee */
-  const words=['Websites','<em>Apps</em>','Brands','<em>Social</em>','Performance'];
+  const words=['Websites','<em>Apps</em>','Brands','Performance'];
   $('mtrack').innerHTML=Array(4).fill(words.map(w=>`<span>${w}</span>`).join('')).join('');
 
   /* services screens */
   const SW=1024,SH=640,K=Math.min(2,Math.max(1.25,devicePixelRatio||1));let S;
-  const names=['sceneSite','sceneApp','sceneBrand','sceneSocial','scenePerf'];
-  const REAL=[['assets/work/websites-trio.webp','My work · Pet R Pals, Yearbloom and Halden websites'],['assets/work/apps-trio.webp','My work · Pet R Pals, Yearbloom and Tiffin apps'],['assets/work/brand-board.webp','My work · logos and packaging from all four brands'],[null,'Sample layout · Pet R Pals posts in progress'],[null,'Sample layout · sample data']];
+  const names=['sceneSite','sceneApp','sceneBrand','scenePerf'];
+  const REAL=[['assets/work/websites-trio.webp','My work · Pet R Pals, Yearbloom and Halden websites'],['assets/work/apps-trio.webp','My work · Pet R Pals, Yearbloom and Tiffin apps'],['assets/work/brand-board.webp','My work · logos and packaging from all four brands'],[null,'Sample layout · sample data']];
   REAL.forEach(r=>{if(r[0])new Image().src=r[0]});
   const setReal=i=>{const r=REAL[i],img=$('sImg'),sh=$('sShot');if(r[0]){img.src=r[0];sh.classList.add('real')}else sh.classList.remove('real');$('sMine').lastChild.textContent=r[1];$('sMine').classList.toggle('soon',!r[0])};
   Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(()=>{const cv=$('cStory');cv.width=SW*K;cv.height=SH*K;const c=cv.getContext('2d');c.setTransform(K,0,0,K,0,0);S=AScreens(c,SW,SH);S.sceneSite(1.4)});
@@ -473,10 +470,10 @@ const SHELF=p=>SETS[p.name]?`<div class="shelf${p.name==='Halden Estates'?' navy
     {if(Math.abs(vel)>.5)mdir=vel>0?1:-1;mx-=(1+Math.min(18,Math.abs(vel)*.9))*mdir;const half=mtrack.scrollWidth/2;if(half){mx=((mx%half)+half)%half-half}
      mtrack.style.transform=`translateX(${mx}px) skewX(${clamp(-vel*.25,-10,10)}deg)`}
     /* services story */
-    {const r=story.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh)),f=p*5,i=Math.min(4,Math.floor(f)),q=f-i;
+    {const r=story.getBoundingClientRect(),p=clamp(-r.top/(r.height-vh)),f=p*4,i=Math.min(3,Math.floor(f)),q=f-i;
      const enter=clamp((vh-r.top)/vh),ex=1-eio(enter);stage.style.transform=`rotateX(${ex*18}deg) rotateY(${-ex*14}deg) translateY(${ex*120}px) scale(${1-ex*.12})`;
      lis.forEach((l,k)=>{l.classList.toggle('on',k===i);l.querySelector('i').style.transform=`scaleX(${k<i?1:k===i?q:0})`});
-     if(i!==idx){const first=idx<0;idx=i;if(first)setReal(i);descs.forEach((d,k)=>d.classList.toggle('on',k===i));scount.textContent=`0${i+1} / 05`;sbig.textContent='0'+(i+1);
+     if(i!==idx){const first=idx<0;idx=i;if(first)setReal(i);descs.forEach((d,k)=>d.classList.toggle('on',k===i));scount.textContent=`0${i+1} / 04`;sbig.textContent='0'+(i+1);
        sbig.animate([{transform:'translateY(40%)',opacity:0},{transform:'none',opacity:1}],{duration:700,easing:'cubic-bezier(.2,1,.3,1)'});
        if(S&&!first){sShot.animate([{transform:'none',clipPath:'inset(0 0 0 0)'},{transform:'translateY(-30px) rotateX(12deg) scale(.96)',clipPath:'inset(0 0 100% 0)'}],{duration:340,easing:'cubic-bezier(.7,0,.8,.3)'}).onfinish=()=>{S[names[idx]](0);setReal(idx);swapT=now;sShot.animate([{transform:'translateY(60px) rotateX(-14deg) scale(.94)',clipPath:'inset(100% 0 0 0)'},{transform:'none',clipPath:'inset(0 0 0 0)'}],{duration:800,easing:'cubic-bezier(.2,1.25,.4,1)'})}}}
      if(S&&swapT&&now-swapT<2600){S[names[idx]](Math.min(1.4,(now-swapT)/1700))}}
